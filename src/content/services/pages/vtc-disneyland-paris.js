@@ -45,7 +45,7 @@ export default {
           'Vos bagages dans la limite de la capacité du véhicule.',
           'Les péages, l’eau à bord et la facture de la course.',
         ], paras: [
-          'Aucun paiement n’est demandé sur le site. CDG TRANSFERT VTC est un service de transport indépendant, sans lien avec Disneyland Paris.',
+          'Votre réservation est confirmée après le paiement d’un acompte de 30 % (virement ou lien de paiement envoyé par le chauffeur) ; le solde se règle à bord en espèces ou par carte bancaire. Prix TTC, TVA 10 % incluse. CDG TRANSFERT VTC est un service de transport indépendant, sans lien avec Disneyland Paris.',
         ] },
       ],
       faq: [
@@ -97,7 +97,7 @@ export default {
           'Your luggage within the vehicle’s capacity.',
           'Tolls, water on board and an invoice for the ride.',
         ], paras: [
-          'No payment is taken on the website. CDG TRANSFERT VTC is an independent transport service, not affiliated with Disneyland Paris.',
+          'Your booking is confirmed once a 30% deposit is paid (bank transfer or payment link sent by the chauffeur); the balance is paid on board in cash or by card. Prices include 10% VAT. CDG TRANSFERT VTC is an independent transport service, not affiliated with Disneyland Paris.',
         ] },
       ],
       faq: [
@@ -201,7 +201,7 @@ export default {
           'Bagajele în limita capacității vehiculului.',
           'Taxele de autostradă, apa la bord și factura cursei.',
         ], paras: [
-          'Site-ul nu cere nicio plată. CDG TRANSFERT VTC este un serviciu de transport independent, fără legătură cu Disneyland Paris.',
+          'Rezervarea este confirmată după plata unui avans de 30 % (transfer bancar sau link de plată trimis de șofer); restul se plătește la bord în numerar sau cu cardul. Prețuri cu TVA 10 % inclus. CDG TRANSFERT VTC este un serviciu de transport independent, fără legătură cu Disneyland Paris.',
         ] },
       ],
       faq: [

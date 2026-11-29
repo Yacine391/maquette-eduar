@@ -48,10 +48,10 @@ export default {
           'Le van Mercedes Classe V avec son chauffeur.',
           'Le prix confirmé avant la course, selon le tableau des tarifs.',
           'Jusqu’à 6 passagers et 6 valises.',
-          'Les péages, l’eau à bord, la facture et jusqu’à 1 h d’attente après l’atterrissage ou l’arrivée du train.',
+          'Les péages, l’eau à bord, la facture et jusqu’à 1 h d’attente après l’atterrissage à l’aéroport (20 min à une gare, un hôtel ou une adresse).',
           'La confirmation de votre course par téléphone ou WhatsApp.',
         ], paras: [
-          'Aucun paiement n’est demandé sur le site : vous envoyez une demande de réservation et le prix vous est confirmé avant le départ. Besoin du van pour plusieurs heures ? Consultez notre service de mise à disposition, facturé 80 € de l’heure en Classe V (minimum 3 h).',
+          'Vous envoyez une demande de réservation et le prix vous est confirmé avant le départ. Votre réservation est confirmée après le paiement d’un acompte de 30 % (virement ou lien de paiement envoyé par le chauffeur) ; le solde se règle à bord en espèces ou par carte bancaire. Prix TTC, TVA 10 % incluse. Besoin du van pour plusieurs heures ? Consultez notre service de mise à disposition, facturé 80 € de l’heure en Classe V (minimum 3 h).',
         ] },
       ],
       faq: [
@@ -103,10 +103,10 @@ export default {
           'The Mercedes V-Class van with its driver.',
           'The fare confirmed before the ride, based on the price list.',
           'Up to 6 passengers and 6 suitcases.',
-          'Tolls, water on board, an invoice and up to 1 hour of waiting after landing or after the train arrives.',
+          'Tolls, water on board, an invoice and up to 1 hour of waiting after landing at the airport (20 minutes at a station, a hotel or an address).',
           'Confirmation of your ride by phone or WhatsApp.',
         ], paras: [
-          'No payment is taken on the website: you send a booking request and the fare is confirmed before departure. Need the van for several hours? See our chauffeur-by-the-hour service, charged at €80 per hour for the V-Class (3-hour minimum).',
+          'You send a booking request and the fare is confirmed before departure. Your booking is confirmed once a 30% deposit is paid (bank transfer or payment link sent by the chauffeur); the balance is paid on board in cash or by card. Prices include 10% VAT. Need the van for several hours? See our chauffeur-by-the-hour service, charged at €80 per hour for the V-Class (3-hour minimum).',
         ] },
       ],
       faq: [
@@ -158,7 +158,7 @@ export default {
           'Минивэн Mercedes V-класса с водителем.',
           'Цена, подтверждённая до поездки, согласно таблице тарифов.',
           'До 6 пассажиров и 6 чемоданов.',
-          'Платные дороги, вода в салоне, счёт и до 1 часа ожидания после посадки самолёта или прибытия поезда.',
+          'Платные дороги, вода в салоне, счёт и до 1 часа ожидания после посадки самолёта в аэропорту (20 минут на вокзале, у отеля или по адресу).',
           'Подтверждение поездки по телефону или в WhatsApp.',
         ], paras: [
           'На сайте ничего не нужно оплачивать: вы отправляете заявку на бронирование, а цена подтверждается до выезда. Нужен минивэн на несколько часов? Посмотрите нашу услугу «водитель на час»: 80 € в час за V-класс (минимум 3 часа).',
@@ -213,10 +213,10 @@ export default {
           'Van-ul Mercedes Clasa V cu șoferul său.',
           'Prețul confirmat înainte de cursă, conform tabelului de tarife.',
           'Până la 6 pasageri și 6 valize.',
-          'Taxele de autostradă, apa la bord, factura și până la 1 oră de așteptare după aterizare sau după sosirea trenului.',
+          'Taxele de autostradă, apa la bord, factura și până la 1 oră de așteptare după aterizare la aeroport (20 de minute la o gară, la un hotel sau la o adresă).',
           'Confirmarea cursei prin telefon sau WhatsApp.',
         ], paras: [
-          'Site-ul nu cere nicio plată: trimiteți o cerere de rezervare, iar prețul vă este confirmat înainte de plecare. Aveți nevoie de van pentru mai multe ore? Consultați serviciul nostru de șofer la dispoziție: 80 € pe oră pentru Clasa V (minimum 3 ore).',
+          'Trimiteți o cerere de rezervare, iar prețul vă este confirmat înainte de plecare. Rezervarea este confirmată după plata unui avans de 30 % (transfer bancar sau link de plată trimis de șofer); restul se plătește la bord în numerar sau cu cardul. Prețuri cu TVA 10 % inclus. Aveți nevoie de van pentru mai multe ore? Consultați serviciul nostru de șofer la dispoziție: 80 € pe oră pentru Clasa V (minimum 3 ore).',
         ] },
       ],
       faq: [

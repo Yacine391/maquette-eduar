@@ -58,7 +58,7 @@ Le principe est le même dans toutes les gares parisiennes :
 2. **descendez du train** et dirigez-vous vers la sortie principale ;
 3. **appelez votre chauffeur**, qui vous donne un point de repère précis.
 
-Nous suivons votre train en temps réel : un retard n’est jamais facturé, même de 4 ou 5 heures. L’attente est incluse jusqu’à 1 h après l’arrivée du train ; au-delà, elle est facturée au tarif horaire de la catégorie du véhicule.
+Nous suivons votre train en temps réel : un retard n’est jamais facturé, même de 4 ou 5 heures. L’attente est incluse jusqu’à 20 min après l’arrivée du train ; au-delà, elle est facturée au tarif horaire de la catégorie du véhicule.
 
 ## Les trajets les plus fréquents
 

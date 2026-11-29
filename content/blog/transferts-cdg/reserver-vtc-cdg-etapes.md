@@ -15,16 +15,16 @@ faq:
   - question: "Comment réserver un VTC pour l’aéroport CDG ?"
     answer: "Remplissez le formulaire de réservation du site (date, heure, adresses, véhicule) ou appelez le +33 6 65 69 96 78. Votre course est ensuite confirmée par téléphone ou WhatsApp."
   - question: "Ma réservation est-elle confirmée dès l’envoi du formulaire ?"
-    answer: "Non, le formulaire envoie une demande de réservation. La course est confirmée ensuite par téléphone ou WhatsApp, avec le prix."
-  - question: "Faut-il payer en ligne ?"
-    answer: "Non, le site ne demande aucun paiement en ligne. Vous envoyez une demande, et le prix vous est confirmé avant la course."
+    answer: "Non, le formulaire envoie une demande de réservation. La course est confirmée ensuite par téléphone ou WhatsApp, avec le prix, après le paiement d’un acompte de 30 %."
+  - question: "Comment se passe le paiement ?"
+    answer: "Le site ne demande aucun paiement : vous envoyez une demande, et le prix TTC vous est confirmé avant la course. La réservation est confirmée après le paiement d’un acompte de 30 % (virement ou lien de paiement envoyé par le chauffeur) ; le solde se règle à bord en espèces ou par carte."
   - question: "Combien de temps à l’avance faut-il réserver ?"
     answer: "Le plus tôt possible, surtout pour un vol très tôt le matin, une arrivée de nuit ou pendant les vacances scolaires."
   - question: "Comment modifier ou annuler une réservation ?"
     answer: "Contactez-nous par téléphone ou WhatsApp en indiquant la date et l’heure de votre course. L’annulation est gratuite jusqu’à 24 h avant la prise en charge ; moins de 24 h avant, la course est facturée à 100 %."
 ---
 
-Pour réserver un VTC pour l’aéroport Charles-de-Gaulle, remplissez le formulaire de réservation du site ou appelez-nous : vous obtenez une estimation du prix, puis votre course est confirmée par téléphone ou WhatsApp. Aucun paiement n’est demandé en ligne, et le prix vous est confirmé avant la course.
+Pour réserver un VTC pour l’aéroport Charles-de-Gaulle, remplissez le formulaire de réservation du site ou appelez-nous : vous obtenez une estimation du prix, puis le prix vous est confirmé par téléphone ou WhatsApp. La course est réservée dès le paiement d’un acompte de 30 %.
 
 La réservation prend quelques minutes. Voici chaque étape en détail, les informations utiles à donner et ce qui se passe le jour du trajet, pour que vous sachiez exactement à quoi vous attendre.
 
@@ -59,7 +59,7 @@ Après l’envoi, un message s’affiche à l’écran pour vous indiquer que vo
 
 ## 3. La confirmation par téléphone ou WhatsApp
 
-L’envoi du formulaire est une demande de réservation, pas une réservation confirmée. Nous vous contactons ensuite par téléphone ou WhatsApp pour confirmer la course. C’est le bon moment pour préciser :
+L’envoi du formulaire est une demande de réservation, pas une réservation confirmée. Nous vous contactons ensuite par téléphone ou WhatsApp pour confirmer la course et vous envoyer le lien d’acompte (30 % du prix) ; la réservation est confirmée dès ce paiement. C’est le bon moment pour préciser :
 
 - **votre numéro de vol** et votre terminal, à l’arrivée comme au départ ;
 - **le nombre de passagers et de bagages**, et les objets volumineux comme une poussette ou des skis ;
@@ -106,4 +106,4 @@ L’annulation est gratuite jusqu’à 24 h avant l’heure de prise en charge. 
 - Envoyez une demande avec le formulaire ou appelez le +33 6 65 69 96 78.
 - L’estimation affichée est un tarif indicatif, confirmé avant la course.
 - La course est confirmée par téléphone ou WhatsApp : donnez alors votre numéro de vol, votre terminal et vos bagages.
-- Aucun paiement n’est demandé en ligne ; l’annulation est gratuite jusqu’à 24 h avant la prise en charge.
+- La réservation est confirmée après un acompte de 30 % (virement ou lien de paiement) ; l’annulation gratuite jusqu’à 24 h avant la prise en charge donne lieu au remboursement de l’acompte.

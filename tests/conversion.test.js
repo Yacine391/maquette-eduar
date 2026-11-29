@@ -63,10 +63,11 @@ test('formulaire : nouveaux paramètres EmailJS, WhatsApp de secours et d’acc�
   assert.match(form, /Passagers : .* Bagages :/)
   assert.match(form, /Vol \/ train :/)
   assert.match(form, /success: +\{ fr: 'Demande envoyée !'/)
+  assert.ok(form.includes('Nous vous envoyons la confirmation et le lien d’acompte rapidement par téléphone ou WhatsApp.'))
   assert.match(form, /whatsappLink\(whatsappRequest\(lbl\('waIntro'\)\)\)/)
   assert.ok(form.includes("track('Formulaire envoyé'"))
   // Rassurance : informations officielles uniquement + lien Google direct
-  for (const s of ['Classe E conduite par le responsable', '1 h d’attente incluse', 'Péages inclus', 'Annulation gratuite jusqu’à 24 h avant', 'Lire les avis Google', 'BUSINESS.googleProfile'])
+  for (const s of ['Classe E conduite par le responsable', '1 h d’attente incluse à l’aéroport, 20 min ailleurs', 'Péages inclus', 'Annulation gratuite jusqu’à 24 h avant', 'Lire les avis Google', 'BUSINESS.googleProfile'])
     assert.ok(form.includes(s), s)
 })
 
@@ -78,11 +79,15 @@ test('hero : titre concret dans un seul h1, sous-titre officiel, bouton « Rése
     const t = translations[l]
     assert.match(t.hero_h1, /CDG/, l)
     assert.match(t.hero_sub, /1 (h|час)/, l)
+    assert.match(t.hero_sub, /20 (min|минут)/, l)
+    assert.match(t.booking_note, /30/, `acompte dans la note du formulaire (${l})`)
     assert.ok(!t.hero_headline, `ancien titre (${l})`)
   }
   assert.equal(translations.fr.hero_h1, 'Votre chauffeur privé VTC pour CDG et Orly')
-  assert.equal(translations.fr.hero_sub, 'Prix fixe annoncé avant la course · péages inclus · 1 h d’attente incluse · 24h/24')
+  assert.equal(translations.fr.hero_sub, 'Prix fixe annoncé avant la course · péages inclus · 1 h d’attente incluse à l’aéroport, 20 min ailleurs · 24h/24')
   assert.equal(translations.fr.hero_cta, 'Réserver mon trajet')
+  assert.ok(translations.fr.booking_note.includes('Votre réservation est confirmée après le paiement d’un acompte de 30 % (lien de paiement envoyé après validation). Solde à bord en espèces ou par carte.'))
+  assert.doesNotMatch(translations.fr.booking_note, /aucun paiement/i)
 })
 
 test('mobile : barre Réserver / Appeler / WhatsApp, bouton flottant seulement à partir de 768 px', () => {

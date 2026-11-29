@@ -54,7 +54,8 @@ test('CGV : règles confirmées par le client et tarifs du tableau', () => {
   const t = text('cgv', 'fr')
   const h = rateTable.find(r => r.unit === 'hour')
   for (const s of ['réservation préalable', 'péages sont toujours inclus', 'jamais facturé', 'jusqu’à 1 h', 'jusqu’à 24 h', '100 %', 'sièges auto et rehausseurs sont fournis sur demande', 'Durée minimale : 3 heures', '20 km',
-    `${h.business} €`, `${h.luxe} €`, `${h.van} €`, `${h.eco} €`, 'facture', 'prix TTC est indiqué avant la course', 'modalités de paiement sont précisées lors de la confirmation', 'droit français']) assert.ok(t.includes(s), s)
+    `${h.business} €`, `${h.luxe} €`, `${h.van} €`, `${h.eco} €`, 'facture', 'prix TTC est indiqué avant la course', 'TVA 10 % incluse', 'jusqu’à 20 minutes après l’heure de prise en charge prévue', 'sans nouvelles du client 20 minutes après l’heure prévue',
+    'acompte d’au moins 30 %', 'virement bancaire ou par un lien de paiement', 'Aucune réservation n’est confirmée sans acompte', 'en espèces ou par carte bancaire', 'l’acompte versé est remboursé', 'la course est due à 100 %', 'droit français']) assert.ok(t.includes(s), s)
   // Médiateur non encore désigné : aucune clause ni nom de médiateur pour l'instant
   for (const lang of LANGS) assert.doesNotMatch(text('cgv', lang), /médiat|mediat|медиатор/i, lang)
 })

@@ -42,7 +42,7 @@ export default {
           'Les péages, l’eau à bord, la facture et jusqu’à 1 h d’attente après l’atterrissage ; un retard de vol n’est jamais facturé.',
           'La confirmation de votre course par téléphone ou WhatsApp.',
         ], paras: [
-          'Aucun paiement n’est demandé sur le site : vous envoyez simplement une demande de réservation, et le prix vous est confirmé avant le départ.',
+          'Vous envoyez simplement une demande de réservation, et le prix vous est confirmé avant le départ. Votre réservation est confirmée après le paiement d’un acompte de 30 % (virement ou lien de paiement envoyé par le chauffeur) ; le solde se règle à bord en espèces ou par carte bancaire. Prix TTC, TVA 10 % incluse.',
         ] },
         { h2: 'Quel véhicule choisir pour aller à Roissy ?', paras: [
           'Seul ou à deux avec des bagages standards, la Tesla, 100 % électrique, ou la Mercedes Classe E conviennent parfaitement. Pour un voyage d’affaires, la Mercedes Classe S offre le plus haut niveau de confort de notre flotte. En famille ou en groupe, le van Mercedes Classe V accueille jusqu’à 6 passagers et 6 valises, ce qui évite de réserver deux voitures.',
@@ -95,7 +95,7 @@ export default {
           'Tolls, water on board, an invoice and up to 1 hour of waiting after landing; flight delays are never charged.',
           'Confirmation of your ride by phone or WhatsApp.',
         ], paras: [
-          'No payment is taken on the website: you simply send a booking request, and the fare is confirmed before departure.',
+          'You simply send a booking request, and the fare is confirmed before departure. Your booking is confirmed once a 30% deposit is paid (bank transfer or payment link sent by the chauffeur); the balance is paid on board in cash or by card. Prices include 10% VAT.',
         ] },
         { h2: 'Which vehicle should you choose for Roissy?', paras: [
           'Travelling alone or as a couple with standard luggage, the fully electric Tesla or the Mercedes E-Class are ideal. For a business trip, the Mercedes S-Class offers the highest level of comfort in our fleet. For families or groups, the Mercedes V-Class van seats up to 6 passengers with 6 suitcases, so there is no need to book two cars.',
@@ -148,7 +148,7 @@ export default {
           'Платные дороги, вода в салоне, счёт и до 1 часа ожидания после посадки; задержка рейса не оплачивается.',
           'Подтверждение поездки по телефону или в WhatsApp.',
         ], paras: [
-          'На сайте оплата не взимается: вы просто отправляете заявку на бронирование, а цена подтверждается до отправления.',
+          'Вы просто отправляете заявку на бронирование, а цена подтверждается до отправления. Бронирование подтверждается после предоплаты 30 % (банковский перевод или ссылка на оплату от водителя); остаток оплачивается в машине наличными или картой. Цены указаны с НДС 10 %.',
         ] },
         { h2: 'Какой автомобиль выбрать для поездки в Руасси?', paras: [
           'Одному или вдвоём со стандартным багажом идеально подойдут полностью электрическая Tesla или Mercedes E-класса. Для деловой поездки Mercedes S-класса предлагает максимальный уровень комфорта в нашем автопарке. Для семьи или группы минивэн Mercedes V-класса вмещает до 6 пассажиров и 6 чемоданов — не нужно бронировать две машины.',
@@ -201,7 +201,7 @@ export default {
           'Taxele de autostradă, apa la bord, factura și până la 1 oră de așteptare după aterizare; întârzierea zborului nu se facturează.',
           'Confirmarea cursei prin telefon sau WhatsApp.',
         ], paras: [
-          'Pe site nu se cere nicio plată: trimiteți doar o cerere de rezervare, iar prețul vă este confirmat înainte de plecare.',
+          'Trimiteți doar o cerere de rezervare, iar prețul vă este confirmat înainte de plecare. Rezervarea este confirmată după plata unui avans de 30 % (transfer bancar sau link de plată trimis de șofer); restul se plătește la bord în numerar sau cu cardul. Prețuri cu TVA 10 % inclus.',
         ] },
         { h2: 'Ce vehicul să alegeți pentru Roissy?', paras: [
           'Singur sau în doi, cu bagaje obișnuite, Tesla, 100 % electrică, sau Mercedes Clasa E sunt alegeri ideale. Pentru o călătorie de afaceri, Mercedes Clasa S oferă cel mai înalt nivel de confort din flota noastră. Pentru familii sau grupuri, vanul Mercedes Clasa V primește până la 6 pasageri și 6 valize, fără să fie nevoie de două mașini.',

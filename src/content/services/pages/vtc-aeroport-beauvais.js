@@ -43,7 +43,7 @@ export default {
           'Les péages, l’eau à bord, la facture et jusqu’à 1 h d’attente après l’atterrissage ; un retard de vol n’est jamais facturé.',
           'La confirmation de votre course par téléphone ou WhatsApp.',
         ], paras: [
-          'Aucun paiement n’est demandé sur le site : vous envoyez une demande de réservation et le prix vous est confirmé avant le départ.',
+          'Vous envoyez une demande de réservation et le prix vous est confirmé avant le départ. Votre réservation est confirmée après le paiement d’un acompte de 30 % (virement ou lien de paiement envoyé par le chauffeur) ; le solde se règle à bord en espèces ou par carte bancaire. Prix TTC, TVA 10 % incluse.',
         ] },
         { h2: 'Pourquoi choisir un VTC pour aller à Beauvais ?', paras: [
           'Pour un vol à 6 h ou 7 h du matin, rejoindre Beauvais en transports en commun impose souvent de partir en pleine nuit. Un chauffeur vient vous chercher à l’heure convenue, à votre porte, et vous dépose directement à l’aéroport. Au retour, il vous ramène à votre adresse sans changement ni correspondance, même tard le soir.',
@@ -98,7 +98,7 @@ export default {
           'Tolls, water on board, an invoice and up to 1 hour of waiting after landing; flight delays are never charged.',
           'Confirmation of your ride by phone or WhatsApp.',
         ], paras: [
-          'No payment is taken on the website: you send a booking request and the fare is confirmed before departure.',
+          'You send a booking request and the fare is confirmed before departure. Your booking is confirmed once a 30% deposit is paid (bank transfer or payment link sent by the chauffeur); the balance is paid on board in cash or by card. Prices include 10% VAT.',
         ] },
         { h2: 'Why choose a private chauffeur for Beauvais?', paras: [
           'For a 6 or 7 am flight, getting to Beauvais by public transport often means leaving in the middle of the night. A chauffeur picks you up at the agreed time, at your door, and drops you off right at the airport. On the way back, you are driven to your address with no changes or connections, even late at night.',
@@ -208,7 +208,7 @@ export default {
           'Taxele de autostradă, apa la bord, factura și până la 1 oră de așteptare după aterizare; întârzierea zborului nu se facturează.',
           'Confirmarea cursei prin telefon sau WhatsApp.',
         ], paras: [
-          'Site-ul nu cere nicio plată: trimiteți o cerere de rezervare, iar prețul vă este confirmat înainte de plecare.',
+          'Trimiteți o cerere de rezervare, iar prețul vă este confirmat înainte de plecare. Rezervarea este confirmată după plata unui avans de 30 % (transfer bancar sau link de plată trimis de șofer); restul se plătește la bord în numerar sau cu cardul. Prețuri cu TVA 10 % inclus.',
         ] },
         { h2: 'De ce să alegeți un șofer privat pentru Beauvais?', paras: [
           'Pentru un zbor la 6 sau 7 dimineața, a ajunge la Beauvais cu transportul public înseamnă adesea să plecați în miez de noapte. Un șofer vă ia de la ușă la ora convenită și vă lasă direct la aeroport. La întoarcere, vă duce la adresa dumneavoastră fără schimbări, chiar și seara târziu.',

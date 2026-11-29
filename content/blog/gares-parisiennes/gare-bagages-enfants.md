@@ -65,7 +65,7 @@ Nos guides par gare indiquent les repères principaux : [Gare de Lyon : où retr
 
 Une fois arrivés dans le hall, appelez votre chauffeur au numéro communiqué lors de la confirmation. Précisez que vous êtes avec des enfants et des bagages : le point de rendez-vous peut en tenir compte. Les sièges enfants demandés lors de la réservation sont prévus dans le véhicule.
 
-Nous suivons votre train en temps réel : un retard n’est jamais facturé, même de 4 ou 5 heures. L’attente est incluse jusqu’à 1 h après l’arrivée du train ; au-delà, elle est facturée au tarif horaire de la catégorie du véhicule.
+Nous suivons votre train en temps réel : un retard n’est jamais facturé, même de 4 ou 5 heures. L’attente est incluse jusqu’à 20 min après l’arrivée du train ; au-delà, elle est facturée au tarif horaire de la catégorie du véhicule.
 
 ## Pendant le trajet
 

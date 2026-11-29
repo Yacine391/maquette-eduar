@@ -6,7 +6,9 @@
 // llms.txt sont aussi générés à partir de ce tableau. Si un prix change,
 // vérifier les FAQ qui citent des prix (tests/seo.test.js les contrôle).
 // Ligne `unit: 'hour'` : mise à disposition, prix par heure (conditions :
-// HOURLY ci-dessous) ; c'est aussi le tarif de l'attente au-delà de 1 h.
+// HOURLY ci-dessous) ; c'est aussi le tarif de l'attente au-delà du temps
+// inclus (WAITING) et de l'attente demandée par un client en retard.
+// Tous les prix sont TTC, TVA 10 % incluse (PAYMENT.vatRate).
 // ────────────────────────────────────────────────────────────────────
 
 export const rateTable = [
@@ -57,6 +59,22 @@ export const rateTable = [
 // Minimum 3 h ; 20 km inclus par heure réservée (ex. 5 h → 100 km), quelle
 // que soit la catégorie ; au-delà : sur devis.
 export const HOURLY = { minHours: 3, kmPerHour: 20 }
+
+// ── Attente incluse (données du client) ──────────────────────────────
+// Aéroports : 1 h après l'atterrissage (vol suivi, retard jamais facturé).
+// Hôtel, domicile, gare : 20 min après l'heure prévue. Au-delà : tarif
+// horaire de la catégorie (ligne « Mise à disposition »).
+// Client absent : sans nouvelles 20 min après l'heure prévue → course due à
+// 100 % ; s'il demande d'attendre, attente au tarif horaire.
+export const WAITING = { airportHours: 1, otherMinutes: 20, noShowMinutes: 20 }
+
+// ── TVA et paiement (données du client) ──────────────────────────────
+// Prix TTC, TVA 10 % incluse. Réservation confirmée seulement après un
+// acompte d'au moins 30 % (virement ou lien de paiement envoyé par le
+// chauffeur) ; solde à bord en espèces ou par carte, ou totalité à l'avance.
+// Futur paiement en ligne (Stripe, non codé) : acompte de 30 % ou total,
+// montants calculés à partir de ces valeurs — voir CLAUDE.md « Paiement ».
+export const PAYMENT = { vatRate: 10, depositRate: 30 }
 
 // Suffixe des prix à l'heure, par langue (« 70 €/h »)
 export const PER_HOUR = { fr: '/h', en: '/h', ru: '/ч', ro: '/oră' }

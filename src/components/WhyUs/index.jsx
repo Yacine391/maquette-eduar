@@ -14,10 +14,10 @@ const PILLARS = [
     ),
     title: { fr: 'Suivi en temps réel', en: 'Real-time tracking', ru: 'Отслеживание в реальном времени', ro: 'Urmărire în timp real' },
     desc: {
-      fr: 'Votre vol ou votre train est suivi en temps réel : un retard n\'est jamais facturé, et l\'attente est incluse jusqu\'à 1 h après l\'arrivée.',
-      en: 'Your flight or train is tracked in real time: delays are never charged, and waiting is included for up to 1 hour after arrival.',
-      ru: 'Мы отслеживаем рейс или поезд в реальном времени: задержка не оплачивается, ожидание до 1 часа после прибытия включено.',
-      ro: 'Zborul sau trenul este urmărit în timp real: întârzierile nu se facturează, iar așteptarea este inclusă până la 1 oră după sosire.',
+      fr: 'Votre vol ou votre train est suivi en temps réel : un retard n\'est jamais facturé, et l\'attente est incluse : 1 h après l\'atterrissage à l\'aéroport, 20 min après l\'heure prévue ailleurs (gare, hôtel, domicile).',
+      en: 'Your flight or train is tracked in real time: delays are never charged, and waiting is included: 1 hour after landing at the airport, 20 minutes after the scheduled time elsewhere (station, hotel, home).',
+      ru: 'Мы отслеживаем рейс или поезд в реальном времени: задержка не оплачивается, ожидание включено: 1 час после посадки в аэропорту, 20 минут после назначенного времени в других местах (вокзал, отель, дом).',
+      ro: 'Zborul sau trenul este urmărit în timp real: întârzierile nu se facturează, iar așteptarea este inclusă: 1 oră după aterizare la aeroport, 20 de minute după ora programată în rest (gară, hotel, domiciliu).',
     },
   },
   {

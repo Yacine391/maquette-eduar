@@ -51,7 +51,7 @@ export default {
         { h2: 'Quel véhicule pour votre mise à disposition ?', paras: [
           'Pour des rendez-vous d’affaires, la Mercedes Classe E est notre véhicule de référence, et la Mercedes Classe S offre le plus haut niveau de confort de notre flotte pour accueillir un client important. La Tesla, 100 % électrique, convient aux déplacements en ville. Pour une délégation ou une famille, le van Mercedes Classe V accueille jusqu’à 6 passagers et 6 valises.',
           'Vous hésitez ? Décrivez-nous votre programme et le nombre de participants : nous vous proposons le véhicule le plus adapté.',
-          'Aucun paiement n’est demandé sur le site : le prix vous est confirmé avant la prestation.',
+          'Le prix vous est confirmé avant la prestation. Votre réservation est confirmée après le paiement d’un acompte de 30 % (virement ou lien de paiement envoyé par le chauffeur) ; le solde se règle à bord en espèces ou par carte bancaire. Prix TTC, TVA 10 % incluse.',
         ] },
       ],
       faq: [
@@ -110,7 +110,7 @@ export default {
         { h2: 'Which vehicle for your chauffeur hire?', paras: [
           'For business meetings, the Mercedes E-Class is our reference vehicle, and the Mercedes S-Class offers the highest level of comfort in our fleet to welcome an important client. The fully electric Tesla suits trips around town. For a delegation or a family, the Mercedes V-Class van seats up to 6 passengers with 6 suitcases.',
           'Not sure? Describe your schedule and the number of people: we will suggest the most suitable vehicle.',
-          'No payment is taken on the website: the price is confirmed before the service.',
+          'The price is confirmed before the service. Your booking is confirmed once a 30% deposit is paid (bank transfer or payment link sent by the chauffeur); the balance is paid on board in cash or by card. Prices include 10% VAT.',
         ] },
       ],
       faq: [
@@ -228,7 +228,7 @@ export default {
         { h2: 'Ce vehicul să alegeți?', paras: [
           'Pentru întâlnirile de afaceri, Mercedes Clasa E este vehiculul nostru de referință, iar Mercedes Clasa S oferă cel mai înalt nivel de confort din flota noastră pentru a primi un client important. Tesla, 100 % electrică, este potrivită pentru deplasările prin oraș. Pentru o delegație sau o familie, van-ul Mercedes Clasa V primește până la 6 pasageri și 6 valize.',
           'Nu sunteți sigur? Descrieți-ne programul și numărul de participanți: vă propunem vehiculul cel mai potrivit.',
-          'Site-ul nu cere nicio plată: prețul vă este confirmat înainte de serviciu.',
+          'Prețul vă este confirmat înainte de serviciu. Rezervarea este confirmată după plata unui avans de 30 % (transfer bancar sau link de plată trimis de șofer); restul se plătește la bord în numerar sau cu cardul. Prețuri cu TVA 10 % inclus.',
         ] },
       ],
       faq: [

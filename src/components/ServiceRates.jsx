@@ -59,7 +59,7 @@ export default function ServiceRates({ rows, cols = ALL_COLS, lang, t }) {
           </tbody>
         </table>
       </div>
-      <p className="mt-3 text-xs text-silver-dim italic">{ui.ratesNote}</p>
+      <p className="mt-3 text-xs text-silver-dim italic">{ui.ratesNote} {CONDITIONS[lang].vat}</p>
       {tripRows.some(r => r.unit === 'hour') && <p className="mt-2 text-xs text-silver-dim italic">{CONDITIONS[lang].hourly}</p>}
     </div>
   )
