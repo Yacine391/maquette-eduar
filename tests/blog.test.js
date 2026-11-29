@@ -99,8 +99,9 @@ test('blog : prix = prix du tableau, aucune mention non confirmée, conditions o
     const m = all.match(re)
     assert.equal(m, null, `mention interdite ${re} : « ${m && all.slice(Math.max(0, m.index - 40), m.index + 40)} »`)
   }
-  // Attente incluse : toujours « 1 h » ; annulation gratuite : toujours « 24 h »
-  for (const m of all.matchAll(/[^.;]*attente (?:est |est ensuite )?incluse[^.;]*/gi)) assert.match(m[0], /1 h/, `attente incluse sans « 1 h » : ${m[0]}`)
+  // Attente incluse : toujours « 1 h » (aéroport) ou « 20 min » (gare, hôtel, domicile) ;
+  // annulation gratuite : toujours « 24 h »
+  for (const m of all.matchAll(/[^.;]*attente (?:est |est ensuite )?incluse[^.;]*/gi)) assert.match(m[0], /1 h|20 min/, `attente incluse sans « 1 h » ni « 20 min » : ${m[0]}`)
   for (const m of all.matchAll(/[^.;]*annulation (?:est )?gratuite[^.;]*/gi)) assert.match(m[0], /24 h/, `annulation sans « 24 h » : ${m[0]}`)
   // Anciennes capacités (3 bagages en berline, 6 bagages en van)
   assert.doesNotMatch(all, /\b[36] bagages\b|4 passagers et 3|Jusqu’à 3 \|/, 'ancienne capacité de bagages')

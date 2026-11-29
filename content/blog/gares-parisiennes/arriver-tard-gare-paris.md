@@ -16,7 +16,7 @@ faq:
   - question: "Un chauffeur peut-il m’attendre à minuit à la gare ?"
     answer: "Oui, CDG TRANSFERT VTC est disponible 24 h/24 et 7 j/7. Réservez à l’avance en indiquant le numéro de votre train."
   - question: "Que se passe-t-il si mon train du soir arrive très en retard ?"
-    answer: "Nous suivons votre train en temps réel : un retard n’est jamais facturé, même de 4 ou 5 heures. L’attente est incluse jusqu’à 1 h après l’arrivée du train."
+    answer: "Nous suivons votre train en temps réel : un retard n’est jamais facturé, même de 4 ou 5 heures. L’attente est incluse jusqu’à 20 min après l’arrivée du train."
   - question: "Le prix est-il plus élevé la nuit ?"
     answer: "Le prix d’un trajet entre une gare et une adresse dans Paris figure dans le tableau des tarifs, de 50 € à 100 € selon le véhicule : tarif indicatif, confirmé avant la course."
 ---
@@ -55,7 +55,7 @@ CDG TRANSFERT VTC est disponible 24 h/24 et 7 j/7. La course est confirmée par 
 
 ## Un train du soir en retard
 
-Les trains du soir sont souvent les plus exposés aux retards accumulés dans la journée. Un retard n’est jamais facturé, même de 4 ou 5 heures. L’attente est incluse jusqu’à 1 h après l’arrivée du train ; au-delà, elle est facturée au tarif horaire de la catégorie du véhicule. Notre article [Train en retard : que se passe-t-il avec votre chauffeur ?](/blog/gares-parisiennes/train-retarde-chauffeur) détaille toutes les situations, y compris un train supprimé ou détourné.
+Les trains du soir sont souvent les plus exposés aux retards accumulés dans la journée. Un retard n’est jamais facturé, même de 4 ou 5 heures. L’attente est incluse jusqu’à 20 min après l’arrivée du train ; au-delà, elle est facturée au tarif horaire de la catégorie du véhicule. Notre article [Train en retard : que se passe-t-il avec votre chauffeur ?](/blog/gares-parisiennes/train-retarde-chauffeur) détaille toutes les situations, y compris un train supprimé ou détourné.
 
 ## Sécurité et bon sens
 
@@ -95,5 +95,5 @@ Avec des enfants endormis et des bagages, un seul véhicule simplifie l’arriv�
 
 - Le métro s’arrête en général vers 1 h du matin en semaine ; les taxis peuvent manquer à l’arrivée de plusieurs trains.
 - Réservez votre chauffeur à l’avance avec le numéro de votre train.
-- Un retard n’est jamais facturé ; l’attente est incluse jusqu’à 1 h après l’arrivée du train.
+- Un retard n’est jamais facturé ; l’attente est incluse jusqu’à 20 min après l’arrivée du train.
 - Le prix depuis une gare figure dans le tableau des tarifs, de jour comme de nuit.

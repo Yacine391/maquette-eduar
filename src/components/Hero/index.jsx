@@ -8,7 +8,7 @@
 // Bandeau sous le hero : uniquement des informations confirmées par le
 // client, aucun chiffre inventé. Cohérentes avec le reste du site :
 // disponibilité 24/7, flotte (constants/vehicles.js), prix fixe péages
-// inclus, suivi des arrivées et 1 h d'attente incluse (content/conditions.js).
+// inclus, suivi des arrivées et attente incluse (1 h à l'aéroport, 20 min ailleurs) (content/conditions.js).
 const STATS = [
   {
     value: { fr: '24/7', en: '24/7', ru: '24/7', ro: '24/7' },
@@ -24,7 +24,7 @@ const STATS = [
   },
   {
     value: { fr: 'Suivi de vol', en: 'Flight tracking', ru: 'Следим за рейсом', ro: 'Urmărire zbor' },
-    label: { fr: 'Retard jamais facturé, 1 h d’attente incluse', en: 'Delays never charged, 1 h of waiting included', ru: 'Задержка не оплачивается, 1 час ожидания включён', ro: 'Întârzierea nu se facturează, 1 oră de așteptare inclusă' },
+    label: { fr: 'Retard jamais facturé, 1 h d’attente incluse à l’aéroport, 20 min ailleurs', en: 'Delays never charged, 1 h of waiting included at the airport, 20 min elsewhere', ru: 'Задержка не оплачивается; ожидание: 1 час в аэропорту, 20 минут в других местах', ro: 'Întârzierea nu se facturează, 1 oră de așteptare inclusă la aeroport, 20 min în rest' },
   },
 ]
 

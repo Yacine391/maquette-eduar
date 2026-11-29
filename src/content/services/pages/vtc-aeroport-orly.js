@@ -42,7 +42,7 @@ export default {
           'Les péages, l’eau à bord, la facture et jusqu’à 1 h d’attente après l’atterrissage ; un retard de vol n’est jamais facturé.',
           'La confirmation de votre course par téléphone ou WhatsApp.',
         ], paras: [
-          'Le site ne demande aucun paiement : vous envoyez une demande de réservation, et le prix vous est confirmé avant le départ.',
+          'Vous envoyez une demande de réservation, et le prix vous est confirmé avant le départ. Votre réservation est confirmée après le paiement d’un acompte de 30 % (virement ou lien de paiement envoyé par le chauffeur) ; le solde se règle à bord en espèces ou par carte bancaire. Prix TTC, TVA 10 % incluse.',
         ] },
         { h2: 'Orly ou Roissy : un même service, deux trajets différents', paras: [
           'Orly est plus proche de Paris que Roissy-Charles-de-Gaulle, et le trajet y est en général plus court, notamment depuis la rive gauche et le sud de la capitale. Le tarif reste toutefois le même depuis Paris intra-muros. Vous vous rendez à Roissy ? Consultez notre page dédiée à l’aéroport CDG ; vous arrivez en train avant de prendre l’avion ? Nous assurons aussi les transferts entre les gares parisiennes et Orly.',
@@ -95,7 +95,7 @@ export default {
           'Tolls, water on board, an invoice and up to 1 hour of waiting after landing; flight delays are never charged.',
           'Confirmation of your ride by phone or WhatsApp.',
         ], paras: [
-          'The website takes no payment: you send a booking request, and the fare is confirmed before departure.',
+          'You send a booking request, and the fare is confirmed before departure. Your booking is confirmed once a 30% deposit is paid (bank transfer or payment link sent by the chauffeur); the balance is paid on board in cash or by card. Prices include 10% VAT.',
         ] },
         { h2: 'Orly or Roissy: the same service, two different trips', paras: [
           'Orly is closer to Paris than Roissy-Charles de Gaulle, and the drive is usually shorter, especially from the Left Bank and the south of the city. The fare from central Paris is nonetheless the same. Heading to Roissy? See our page dedicated to CDG airport. Arriving by train before your flight? We also provide transfers between the Paris railway stations and Orly.',
@@ -201,7 +201,7 @@ export default {
           'Taxele de autostradă, apa la bord, factura și până la 1 oră de așteptare după aterizare; întârzierea zborului nu se facturează.',
           'Confirmarea cursei prin telefon sau WhatsApp.',
         ], paras: [
-          'Site-ul nu cere nicio plată: trimiteți o cerere de rezervare, iar prețul vă este confirmat înainte de plecare.',
+          'Trimiteți o cerere de rezervare, iar prețul vă este confirmat înainte de plecare. Rezervarea este confirmată după plata unui avans de 30 % (transfer bancar sau link de plată trimis de șofer); restul se plătește la bord în numerar sau cu cardul. Prețuri cu TVA 10 % inclus.',
         ] },
         { h2: 'Orly sau Roissy: același serviciu, două trasee diferite', paras: [
           'Orly este mai aproape de Paris decât Roissy-Charles de Gaulle, iar drumul este în general mai scurt, mai ales din malul stâng și din sudul capitalei. Tariful din Paris rămâne totuși același. Mergeți la Roissy? Consultați pagina noastră dedicată aeroportului CDG. Ajungeți cu trenul înainte de zbor? Asigurăm și transferuri între gările din Paris și Orly.',

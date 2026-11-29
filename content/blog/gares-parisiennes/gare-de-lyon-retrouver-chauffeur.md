@@ -16,12 +16,12 @@ faq:
   - question: "La gare de Lyon a-t-elle plusieurs halls ?"
     answer: "Oui, la gare compte plusieurs halls, dont les halls 1 et 2, assez éloignés les uns des autres. Le numéro du hall et de la voie s’affiche sur les écrans et dans l’application du transporteur."
   - question: "Le chauffeur attend-il si mon TGV est en retard ?"
-    answer: "Oui. Nous suivons votre train en temps réel : un retard n’est jamais facturé, même de 4 ou 5 heures, et l’attente est incluse jusqu’à 1 h après l’arrivée du train."
+    answer: "Oui. Nous suivons votre train en temps réel : un retard n’est jamais facturé, même de 4 ou 5 heures, et l’attente est incluse jusqu’à 20 min après l’arrivée du train."
   - question: "Combien coûte un VTC de la gare de Lyon à Orly ?"
     answer: "Entre une gare parisienne et Orly, le prix figure dans le tableau des tarifs : de 65 € en Tesla à 170 € en Mercedes Classe S. Tarif indicatif, confirmé avant la course."
 ---
 
-À la gare de Lyon, appelez votre chauffeur une fois descendu du train : il vous confirme le lieu exact de rendez-vous, selon le hall où vous arrivez et la circulation autour de la gare. Nous suivons votre train en temps réel : un retard n’est jamais facturé, et l’attente est incluse jusqu’à 1 h après l’arrivée du train.
+À la gare de Lyon, appelez votre chauffeur une fois descendu du train : il vous confirme le lieu exact de rendez-vous, selon le hall où vous arrivez et la circulation autour de la gare. Nous suivons votre train en temps réel : un retard n’est jamais facturé, et l’attente est incluse jusqu’à 20 min après l’arrivée du train.
 
 La gare de Lyon accueille les TGV venant du sud-est de la France, de la Côte d’Azur, des Alpes, mais aussi de Suisse et d’Italie. C’est une gare très fréquentée, organisée en plusieurs halls parfois éloignés les uns des autres. Bien s’y repérer fait gagner un temps précieux, surtout avec des bagages.
 
@@ -49,7 +49,7 @@ Le lieu exact dépend de la circulation et des règles d’arrêt autour de la g
 
 Les TGV qui viennent du sud-est parcourent de longues distances : un retard est toujours possible. Indiquez le numéro de votre train dans le formulaire de réservation ou lors de la confirmation de la course. Nous suivons votre train en temps réel et le chauffeur adapte son arrivée. Un retard n’est jamais facturé, même de 4 ou 5 heures.
 
-L’attente est incluse jusqu’à 1 h après l’arrivée du train ; au-delà, elle est facturée au tarif horaire de la catégorie du véhicule, de 55 € à 100 € de l’heure selon le tableau. Si votre train est supprimé, prévenez-nous par téléphone ou WhatsApp. Notre article [Train en retard : que se passe-t-il avec votre chauffeur ?](/blog/gares-parisiennes/train-retarde-chauffeur) détaille chaque cas.
+L’attente est incluse jusqu’à 20 min après l’arrivée du train ; au-delà, elle est facturée au tarif horaire de la catégorie du véhicule, de 55 € à 100 € de l’heure selon le tableau. Si votre train est supprimé, prévenez-nous par téléphone ou WhatsApp. Notre article [Train en retard : que se passe-t-il avec votre chauffeur ?](/blog/gares-parisiennes/train-retarde-chauffeur) détaille chaque cas.
 
 ## Les trajets depuis la gare de Lyon
 
@@ -98,5 +98,5 @@ Pour un rendez-vous professionnel à l’arrivée d’un TGV, le chauffeur vous 
 
 - La gare de Lyon compte plusieurs halls, dont les halls 1 et 2, à plusieurs minutes de marche l’un de l’autre.
 - Appelez votre chauffeur à la descente du train et indiquez-lui votre hall.
-- Un retard de train n’est jamais facturé ; l’attente est incluse jusqu’à 1 h après l’arrivée.
+- Un retard de train n’est jamais facturé ; l’attente est incluse jusqu’à 20 min après l’arrivée.
 - Vers Orly ou Roissy, le prix figure dans le tableau des tarifs.

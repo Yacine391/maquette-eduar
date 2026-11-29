@@ -64,7 +64,7 @@ Pour retrouver votre chauffeur :
 2. **descendez du train** et suivez la sortie principale ;
 3. **appelez votre chauffeur**, qui vous indique le lieu exact de rendez-vous.
 
-Nous suivons votre train en temps réel : un retard n’est jamais facturé, même de 4 ou 5 heures. L’attente est incluse jusqu’à 1 h après l’arrivée du train ; au-delà, elle est facturée au tarif horaire de la catégorie du véhicule. Notre article [Gare du Nord : où retrouver son chauffeur ?](/blog/gares-parisiennes/gare-du-nord-retrouver-chauffeur) détaille l’organisation de la gare.
+Nous suivons votre train en temps réel : un retard n’est jamais facturé, même de 4 ou 5 heures. L’attente est incluse jusqu’à 20 min après l’arrivée du train ; au-delà, elle est facturée au tarif horaire de la catégorie du véhicule. Notre article [Gare du Nord : où retrouver son chauffeur ?](/blog/gares-parisiennes/gare-du-nord-retrouver-chauffeur) détaille l’organisation de la gare.
 
 ## Eurostar puis avion
 

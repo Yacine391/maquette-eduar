@@ -109,8 +109,11 @@ export default function Rates({ t, lang }) {
           </div>
         </div>
 
-        {/* Notes : conditions officielles */}
-        <p className="mt-5 text-[11px] text-silver-dim italic text-center tracking-wide">
+        {/* Notes : TVA et conditions officielles */}
+        <p className="mt-5 text-xs text-offwhite text-center tracking-wide">
+          {CONDITIONS[lang].vat}
+        </p>
+        <p className="mt-2 text-[11px] text-silver-dim italic text-center tracking-wide">
           {CONDITIONS[lang].ratesNote}
         </p>
         <p className="mt-2 text-[11px] text-silver-dim italic text-center tracking-wide">

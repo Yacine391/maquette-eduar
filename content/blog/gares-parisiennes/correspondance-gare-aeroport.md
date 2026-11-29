@@ -72,7 +72,7 @@ Pour une correspondance importante, il est souvent plus serein d’arriver à Pa
 Avec un chauffeur réservé à l’avance, la correspondance est plus simple :
 
 - **le chauffeur suit votre train en temps réel** : un retard n’est jamais facturé, même de 4 ou 5 heures ;
-- **l’attente est incluse jusqu’à 1 h après l’arrivée du train**, puis facturée au tarif horaire de la catégorie du véhicule ;
+- **l’attente est incluse jusqu’à 20 min après l’arrivée du train**, puis facturée au tarif horaire de la catégorie du véhicule ;
 - **vous êtes déposé devant le terminal** de votre vol, avec vos bagages.
 
 Indiquez le numéro de votre train dans le formulaire de réservation et, lors de la confirmation, votre numéro de vol et le terminal de départ. Pour Roissy, notre article [Quel terminal à CDG ? Trouver d’où part votre vol](/blog/transferts-cdg/quel-terminal-cdg) aide à préparer l’arrivée ; pour Orly, [Terminaux Orly 1, 2, 3 et 4 : comment s’y retrouver ?](/blog/transferts-orly/terminaux-orly-1-2-3-4).

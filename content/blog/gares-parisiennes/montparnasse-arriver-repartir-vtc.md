@@ -48,7 +48,7 @@ Gardez votre téléphone chargé : à la fin d’un long trajet en TGV, la batte
 
 ## Train en retard
 
-Indiquez le numéro de votre train dans le formulaire de réservation ou lors de la confirmation de la course. Nous suivons votre train en temps réel : un retard n’est jamais facturé, même de 4 ou 5 heures. L’attente est incluse jusqu’à 1 h après l’arrivée du train ; au-delà, elle est facturée au tarif horaire de la catégorie du véhicule. Notre article [Train en retard : que se passe-t-il avec votre chauffeur ?](/blog/gares-parisiennes/train-retarde-chauffeur) détaille les situations possibles.
+Indiquez le numéro de votre train dans le formulaire de réservation ou lors de la confirmation de la course. Nous suivons votre train en temps réel : un retard n’est jamais facturé, même de 4 ou 5 heures. L’attente est incluse jusqu’à 20 min après l’arrivée du train ; au-delà, elle est facturée au tarif horaire de la catégorie du véhicule. Notre article [Train en retard : que se passe-t-il avec votre chauffeur ?](/blog/gares-parisiennes/train-retarde-chauffeur) détaille les situations possibles.
 
 ## Au départ : arriver à l’heure à son train
 
@@ -102,5 +102,5 @@ Les longs quais de Montparnasse sont fatigants avec des valises et des enfants. 
 
 - Montparnasse est une grande gare sur plusieurs niveaux ; certains trains arrivent côté Vaugirard.
 - Appelez votre chauffeur à la descente du train et indiquez-lui votre sortie.
-- Un retard de train n’est jamais facturé ; l’attente est incluse jusqu’à 1 h après l’arrivée.
+- Un retard de train n’est jamais facturé ; l’attente est incluse jusqu’à 20 min après l’arrivée.
 - Vers Orly ou Roissy, le prix figure dans le tableau des tarifs.

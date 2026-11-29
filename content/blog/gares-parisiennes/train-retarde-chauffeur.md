@@ -1,6 +1,6 @@
 ---
 title: "Train en retard : que se passe-t-il avec votre chauffeur ?"
-description: "Train retardé ou supprimé à l’arrivée dans une gare parisienne : suivi en temps réel, retard jamais facturé, 1 h d’attente incluse, transfert réorganisé."
+description: "Train retardé ou supprimé à l’arrivée en gare à Paris : suivi en temps réel, retard jamais facturé, 20 min d’attente incluse, transfert réorganisé."
 date: "2026-11-27"
 updated: "2026-11-27"
 category: gares-parisiennes
@@ -14,14 +14,14 @@ faq:
   - question: "Mon train a du retard : dois-je prévenir le chauffeur ?"
     answer: "Ce n’est pas obligatoire si vous avez indiqué le numéro de votre train : nous le suivons en temps réel. Un message par téléphone ou WhatsApp reste utile en cas de changement important."
   - question: "Le retard de mon train est-il facturé ?"
-    answer: "Non, un retard de train n’est jamais facturé, même de 4 ou 5 heures. L’attente est incluse jusqu’à 1 h après l’arrivée du train ; au-delà, elle est facturée au tarif horaire."
+    answer: "Non, un retard de train n’est jamais facturé, même de 4 ou 5 heures. L’attente est incluse jusqu’à 20 min après l’arrivée du train ; au-delà, elle est facturée au tarif horaire."
   - question: "Que faire si mon train est supprimé ?"
     answer: "Prévenez-nous dès que possible par téléphone ou WhatsApp, avec le nouveau train si vous en avez un : la course est déplacée ou annulée. L’annulation est gratuite jusqu’à 24 h avant la prise en charge."
   - question: "Mon train arrive dans une autre gare que prévu : que faire ?"
     answer: "Appelez votre chauffeur : le lieu de prise en charge est ajusté. Si le trajet change, son prix est celui du tableau s’il y figure, sinon il est établi sur devis."
 ---
 
-Si votre train arrive en retard dans une gare parisienne, vous n’avez rien à faire : lorsque vous avez indiqué son numéro, nous le suivons en temps réel, et un retard n’est jamais facturé, même de 4 ou 5 heures. L’attente est incluse jusqu’à 1 h après l’arrivée du train. En cas de suppression ou de changement de gare, prévenez-nous par téléphone ou WhatsApp.
+Si votre train arrive en retard dans une gare parisienne, vous n’avez rien à faire : lorsque vous avez indiqué son numéro, nous le suivons en temps réel, et un retard n’est jamais facturé, même de 4 ou 5 heures. L’attente est incluse jusqu’à 20 min après l’arrivée du train. En cas de suppression ou de changement de gare, prévenez-nous par téléphone ou WhatsApp.
 
 Les retards de train font partie des aléas du voyage : incident sur la voie, conditions météo, travaux, affluence. Pour un voyageur attendu à la gare par un chauffeur, la question est simple : que se passe-t-il pour la course ? Voici les règles, situation par situation.
 
@@ -36,7 +36,7 @@ Avec le numéro du train, nous connaissons l’heure réelle d’arrivée prévu
 Pour un train en retard :
 
 - **le retard n’est jamais facturé**, même de 4 ou 5 heures ;
-- **l’attente est incluse jusqu’à 1 h après l’arrivée du train** ;
+- **l’attente est incluse jusqu’à 20 min après l’arrivée du train** ;
 - **au-delà**, par exemple si vous attendez longtemps un bagage ou si vous vous attardez en gare, l’attente est facturée au tarif horaire de la catégorie du véhicule.
 
 Le tarif horaire est celui de la mise à disposition, indiqué dans le [tableau des tarifs du site](/#rates) : 55 € de l’heure en Tesla, 70 € en Mercedes Classe E, 80 € en Mercedes Classe V et 100 € en Mercedes Classe S. Notre page [mise à disposition d’un chauffeur](/mise-a-disposition-chauffeur) le détaille.
@@ -88,6 +88,6 @@ Le retard de votre train ne change pas le prix de la course. Depuis une gare par
 ## En résumé
 
 - Indiquez le numéro de votre train : nous le suivons en temps réel.
-- Un retard n’est jamais facturé ; l’attente est incluse jusqu’à 1 h après l’arrivée du train.
+- Un retard n’est jamais facturé ; l’attente est incluse jusqu’à 20 min après l’arrivée du train.
 - Train supprimé ou détourné : prévenez-nous, le transfert est réorganisé.
 - Le prix de la course ne change pas avec le retard.

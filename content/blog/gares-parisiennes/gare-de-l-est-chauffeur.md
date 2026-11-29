@@ -18,10 +18,10 @@ faq:
   - question: "Combien de temps entre la gare de l’Est et Roissy-CDG ?"
     answer: "En général 30 à 45 minutes hors heures de pointe, davantage aux heures chargées. Le prix figure dans le tableau des tarifs selon le véhicule."
   - question: "Que se passe-t-il si mon train venant d’Allemagne a du retard ?"
-    answer: "Nous suivons votre train en temps réel : un retard n’est jamais facturé, même de 4 ou 5 heures. L’attente est incluse jusqu’à 1 h après l’arrivée du train."
+    answer: "Nous suivons votre train en temps réel : un retard n’est jamais facturé, même de 4 ou 5 heures. L’attente est incluse jusqu’à 20 min après l’arrivée du train."
 ---
 
-À la gare de l’Est, appelez votre chauffeur une fois descendu du train : il vous indique le lieu exact de rendez-vous selon la sortie et la circulation. Nous suivons votre train en temps réel, un retard n’est jamais facturé, et l’attente est incluse jusqu’à 1 h après l’arrivée du train. Depuis cette gare, Roissy-CDG est en général à 30 à 45 minutes hors heures de pointe.
+À la gare de l’Est, appelez votre chauffeur une fois descendu du train : il vous indique le lieu exact de rendez-vous selon la sortie et la circulation. Nous suivons votre train en temps réel, un retard n’est jamais facturé, et l’attente est incluse jusqu’à 20 min après l’arrivée du train. Depuis cette gare, Roissy-CDG est en général à 30 à 45 minutes hors heures de pointe.
 
 La gare de l’Est accueille les TGV venant de Strasbourg, de Reims, de Metz, de Nancy, ainsi que des trains internationaux venant d’Allemagne et du Luxembourg. Moins vaste que la gare du Nord, sa voisine, elle reste très fréquentée aux heures de pointe. Voici comment s’y repérer et rejoindre votre chauffeur.
 
@@ -51,7 +51,7 @@ Avec des valises, des enfants ou sous la pluie, le trajet à pied peut toutefois
 
 Les trains venant d’Allemagne ou de l’est de la France parcourent de longues distances. Indiquez le numéro de votre train dans le formulaire ou lors de la confirmation de la course : nous le suivons en temps réel et le chauffeur adapte son arrivée. Un retard n’est jamais facturé, même de 4 ou 5 heures.
 
-L’attente est incluse jusqu’à 1 h après l’arrivée du train ; au-delà, elle est facturée au tarif horaire de la catégorie du véhicule, selon le tableau des tarifs. Notre article [Train en retard : que se passe-t-il avec votre chauffeur ?](/blog/gares-parisiennes/train-retarde-chauffeur) traite aussi le cas d’un train supprimé.
+L’attente est incluse jusqu’à 20 min après l’arrivée du train ; au-delà, elle est facturée au tarif horaire de la catégorie du véhicule, selon le tableau des tarifs. Notre article [Train en retard : que se passe-t-il avec votre chauffeur ?](/blog/gares-parisiennes/train-retarde-chauffeur) traite aussi le cas d’un train supprimé.
 
 ## Les trajets depuis la gare de l’Est
 

@@ -14,14 +14,14 @@ faq:
   - question: "Où retrouver mon chauffeur à la gare du Nord ?"
     answer: "Une fois descendu du train, appelez votre chauffeur au numéro communiqué lors de la confirmation : il vous indique le lieu exact de rendez-vous, selon la circulation autour de la gare."
   - question: "Mon train a du retard : est-ce facturé ?"
-    answer: "Non. Nous suivons votre train en temps réel : un retard n’est jamais facturé, même de 4 ou 5 heures. L’attente est incluse jusqu’à 1 h après l’arrivée du train."
+    answer: "Non. Nous suivons votre train en temps réel : un retard n’est jamais facturé, même de 4 ou 5 heures. L’attente est incluse jusqu’à 20 min après l’arrivée du train."
   - question: "Combien coûte un VTC entre la gare du Nord et une adresse dans Paris ?"
     answer: "Selon le tableau des tarifs, de 50 € en Tesla à 100 € en Mercedes Classe S pour un trajet dans Paris. Tarif indicatif, confirmé avant la course."
   - question: "Peut-on aller directement de la gare du Nord à Roissy-CDG ?"
     answer: "Oui. Entre une gare parisienne et Roissy-CDG, le prix figure dans le tableau des tarifs selon le véhicule, comme pour tout trajet entre Paris et l’aéroport."
 ---
 
-À la gare du Nord, le plus simple est d’appeler votre chauffeur une fois descendu du train : il vous indique le lieu exact de rendez-vous, choisi selon la circulation autour de la gare. Nous suivons votre train en temps réel, un retard n’est jamais facturé, et l’attente est incluse jusqu’à 1 h après l’arrivée du train.
+À la gare du Nord, le plus simple est d’appeler votre chauffeur une fois descendu du train : il vous indique le lieu exact de rendez-vous, choisi selon la circulation autour de la gare. Nous suivons votre train en temps réel, un retard n’est jamais facturé, et l’attente est incluse jusqu’à 20 min après l’arrivée du train.
 
 La gare du Nord est l’une des gares les plus fréquentées d’Europe. Elle accueille les trains venant du nord de la France, de Belgique, des Pays-Bas et de Londres, ainsi que de nombreux trains de banlieue et RER. À la descente du train, l’affluence, les travaux et les multiples sorties peuvent dérouter. Voici comment s’y retrouver.
 
@@ -50,7 +50,7 @@ Gardez votre téléphone chargé et le numéro du chauffeur à portée de main. 
 
 ## Un train en retard : rien à refaire
 
-Indiquez le numéro de votre train dans le formulaire de réservation ou lors de la confirmation de la course. Nous suivons votre train en temps réel : le chauffeur adapte son arrivée à l’heure réelle, et un retard n’est jamais facturé, même de 4 ou 5 heures. L’attente est incluse jusqu’à 1 h après l’arrivée du train ; au-delà, elle est facturée au tarif horaire de la catégorie du véhicule.
+Indiquez le numéro de votre train dans le formulaire de réservation ou lors de la confirmation de la course. Nous suivons votre train en temps réel : le chauffeur adapte son arrivée à l’heure réelle, et un retard n’est jamais facturé, même de 4 ou 5 heures. L’attente est incluse jusqu’à 20 min après l’arrivée du train ; au-delà, elle est facturée au tarif horaire de la catégorie du véhicule.
 
 Notre article [Train en retard : que se passe-t-il avec votre chauffeur ?](/blog/gares-parisiennes/train-retarde-chauffeur) détaille les situations possibles, y compris un train supprimé.
 
@@ -98,5 +98,5 @@ La gare de l’Est se trouve à quelques minutes à pied de la gare du Nord. Si 
 
 - Une fois descendu du train, appelez votre chauffeur : il vous indique le lieu exact de rendez-vous.
 - Nous suivons votre train en temps réel ; un retard n’est jamais facturé.
-- L’attente est incluse jusqu’à 1 h après l’arrivée du train.
+- L’attente est incluse jusqu’à 20 min après l’arrivée du train.
 - Les prix vers Paris, les aéroports et Beauvais figurent dans le tableau des tarifs.

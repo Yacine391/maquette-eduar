@@ -104,7 +104,7 @@ Les sièges auto et rehausseurs sont fournis sur demande, pour tous les véhicul
 
 ## Arrivée et départ
 
-À l’arrivée, nous suivons votre vol ou votre train en temps réel : un retard n’est jamais facturé, même de 4 ou 5 heures. L’attente est incluse jusqu’à 1 h après l’atterrissage ou l’arrivée du train ; au-delà, elle est facturée au tarif horaire de la catégorie du véhicule. Les détails du service Disneyland figurent sur notre page [VTC Disneyland Paris](/vtc-disneyland-paris).
+À l’arrivée, nous suivons votre vol ou votre train en temps réel : un retard n’est jamais facturé, même de 4 ou 5 heures. L’attente est incluse jusqu’à 1 h après l’atterrissage (20 min après l’arrivée du train) ; au-delà, elle est facturée au tarif horaire de la catégorie du véhicule. Les détails du service Disneyland figurent sur notre page [VTC Disneyland Paris](/vtc-disneyland-paris).
 
 ## En résumé
 

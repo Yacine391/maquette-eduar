@@ -14,7 +14,7 @@ export const translations = {
     // Hero
     hero_eyebrow:    'Chauffeur privé VTC à Paris',
     hero_h1:         'Votre chauffeur privé VTC pour CDG et Orly',
-    hero_sub:        'Prix fixe annoncé avant la course · péages inclus · 1 h d’attente incluse · 24h/24',
+    hero_sub:        'Prix fixe annoncé avant la course · péages inclus · 1 h d’attente incluse à l’aéroport, 20 min ailleurs · 24h/24',
     hero_cta:        'Réserver mon trajet',
 
     // Booking
@@ -26,7 +26,7 @@ export const translations = {
     booking_vehicle: 'Catégorie de véhicule',
     booking_submit:  'Obtenir un prix estimatif',
     booking_price_label: 'Prix estimé',
-    booking_note:    '* Estimation indicative — prix confirmé avant la course, aucun paiement en ligne. Annulation gratuite jusqu’à 24 h avant la prise en charge.',
+    booking_note:    '* Estimation indicative TTC — prix confirmé avant la course. Votre réservation est confirmée après le paiement d’un acompte de 30 % (lien de paiement envoyé après validation). Solde à bord en espèces ou par carte. Annulation gratuite jusqu’à 24 h avant la prise en charge.',
 
     // Fleet
     fleet_title:     'Notre Flotte',
@@ -65,7 +65,7 @@ export const translations = {
 
     hero_eyebrow:    'Private VTC chauffeur in Paris',
     hero_h1:         'Your private VTC chauffeur for CDG and Orly',
-    hero_sub:        'Fixed price given before the ride · tolls included · 1 h of waiting included · 24/7',
+    hero_sub:        'Fixed price given before the ride · tolls included · 1 h of waiting included at the airport, 20 min elsewhere · 24/7',
     hero_cta:        'Book my ride',
 
     booking_title:   'Book your transfer',
@@ -76,7 +76,7 @@ export const translations = {
     booking_vehicle: 'Vehicle category',
     booking_submit:  'Get an estimated price',
     booking_price_label: 'Estimated price',
-    booking_note:    '* Indicative estimate — price confirmed before the ride, no online payment. Free cancellation up to 24 hours before pick-up.',
+    booking_note:    '* Indicative estimate including VAT — price confirmed before the ride. Your booking is confirmed once a 30% deposit is paid (payment link sent after validation). Balance paid on board in cash or by card. Free cancellation up to 24 hours before pick-up.',
 
     fleet_title:     'Our Fleet',
     fleet_badge:     'Recommended',
@@ -110,7 +110,7 @@ export const translations = {
 
     hero_eyebrow:    'Частный водитель VTC в Париже',
     hero_h1:         'Ваш частный водитель VTC для CDG и Орли',
-    hero_sub:        'Фиксированная цена до поездки · платные дороги включены · 1 час ожидания включён · 24/7',
+    hero_sub:        'Фиксированная цена до поездки · платные дороги включены · ожидание включено: 1 час в аэропорту, 20 минут в других местах · 24/7',
     hero_cta:        'Забронировать поездку',
 
     booking_title:   'Забронируйте трансфер',
@@ -121,7 +121,7 @@ export const translations = {
     booking_vehicle: 'Категория автомобиля',
     booking_submit:  'Получить оценку стоимости',
     booking_price_label: 'Примерная стоимость',
-    booking_note:    '* Ориентировочная оценка — цена подтверждается до поездки, без онлайн-оплаты. Бесплатная отмена не позднее чем за 24 часа до подачи автомобиля.',
+    booking_note:    '* Ориентировочная оценка с НДС — цена подтверждается до поездки. Бронирование подтверждается после предоплаты 30 % (ссылка на оплату отправляется после согласования). Остаток — в машине наличными или картой. Бесплатная отмена не позднее чем за 24 часа до подачи автомобиля.',
 
     fleet_title:     'Наш автопарк',
     fleet_badge:     'Рекомендуется',
@@ -157,7 +157,7 @@ export const translations = {
     // Hero
     hero_eyebrow:    'Șofer privat VTC în Paris',
     hero_h1:         'Șoferul dvs. privat VTC pentru CDG și Orly',
-    hero_sub:        'Preț fix anunțat înainte de cursă · taxe de autostradă incluse · 1 h de așteptare inclusă · 24h/24',
+    hero_sub:        'Preț fix anunțat înainte de cursă · taxe de autostradă incluse · 1 h de așteptare inclusă la aeroport, 20 min în rest · 24h/24',
     hero_cta:        'Rezervați cursa',
 
     // Booking
@@ -169,7 +169,7 @@ export const translations = {
     booking_vehicle: 'Categorie vehicul',
     booking_submit:  'Obțineți un preț estimativ',
     booking_price_label: 'Preț estimat',
-    booking_note:    '* Estimare orientativă — prețul este confirmat înainte de cursă, fără plată online. Anulare gratuită cu până la 24 de ore înainte de preluare.',
+    booking_note:    '* Estimare orientativă cu TVA inclus — prețul este confirmat înainte de cursă. Rezervarea este confirmată după plata unui avans de 30 % (link de plată trimis după validare). Restul se plătește la bord în numerar sau cu cardul. Anulare gratuită cu până la 24 de ore înainte de preluare.',
 
     // Fleet
     fleet_title:     'Flota Noastră',

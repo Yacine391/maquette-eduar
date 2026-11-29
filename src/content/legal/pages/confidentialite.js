@@ -103,7 +103,7 @@ export default {
           `API Adresse de la Base Adresse Nationale, service public de l’État français ([adresse.data.gouv.fr](${URLS.ban})) : pendant la saisie d’une adresse dans le formulaire, le texte saisi lui est envoyé pour proposer des suggestions. Aucune autre donnée du formulaire n’est transmise.`,
           'Les autorités administratives ou judiciaires, uniquement sur demande légale.',
         ], after: [
-          'Aucun paiement en ligne n’est proposé sur le site. Si un paiement en ligne est mis en place (par exemple avec Stripe), cette politique sera mise à jour avant sa mise en service.',
+          'Aucun paiement en ligne n’est proposé sur le site et aucune donnée de paiement n’y est collectée : l’acompte de réservation est réglé par virement ou par un lien de paiement envoyé par le chauffeur, en dehors du site. Si un paiement en ligne est mis en place sur le site (par exemple avec Stripe), cette politique sera mise à jour avant sa mise en service.',
         ] },
         { h2: 'Transferts hors de l’Union européenne', paras: [
           `Certains prestataires (notamment ${E.host.name}, Google et EmailJS) peuvent traiter des données hors de l’Union européenne, en particulier aux États-Unis. Un tel transfert doit reposer sur l’une des garanties prévues par le RGPD : une décision d’adéquation de la Commission européenne, comme celle du 10 juillet 2023 relative au cadre de protection des données UE–États-Unis (Data Privacy Framework) pour les entreprises certifiées, ou les clauses contractuelles types adoptées par la Commission européenne.`,
@@ -181,7 +181,7 @@ export default {
           `API Adresse of the French National Address Database, a French government service ([adresse.data.gouv.fr](${URLS.ban})): while you type an address in the form, the text typed is sent to it to suggest addresses. No other form data is sent.`,
           'Administrative or judicial authorities, only upon a legal request.',
         ], after: [
-          'No online payment is offered on the website. If online payment is introduced (for example with Stripe), this policy will be updated before it goes live.',
+          'No online payment is offered on the website and no payment data is collected on it: the booking deposit is paid by bank transfer or through a payment link sent by the chauffeur, outside the website. If online payment is introduced on the website (for example with Stripe), this policy will be updated before it goes live.',
         ] },
         { h2: 'Transfers outside the European Union', paras: [
           `Some providers (in particular ${E.host.name}, Google and EmailJS) may process data outside the European Union, notably in the United States. Such a transfer must rely on one of the safeguards provided by the GDPR: an adequacy decision of the European Commission, such as the decision of 10 July 2023 on the EU–U.S. Data Privacy Framework for certified companies, or the standard contractual clauses adopted by the European Commission.`,
@@ -259,7 +259,7 @@ export default {
           `API Adresse Национальной базы адресов, государственный сервис Франции ([adresse.data.gouv.fr](${URLS.ban})): при вводе адреса в форму введённый текст отправляется ему для подсказок. Другие данные формы не передаются.`,
           'Административные или судебные органы — только по законному запросу.',
         ], after: [
-          'Онлайн-оплата на сайте не предусмотрена. Если она появится (например, через Stripe), политика будет обновлена до её запуска.',
+          'Онлайн-оплата на сайте не предусмотрена, платёжные данные на сайте не собираются: предоплата вносится банковским переводом или по ссылке на оплату, которую отправляет водитель, вне сайта. Если онлайн-оплата появится на сайте (например, через Stripe), политика будет обновлена до её запуска.',
         ] },
         { h2: 'Передача данных за пределы ЕС', paras: [
           `Некоторые поставщики (в частности, ${E.host.name}, Google и EmailJS) могут обрабатывать данные за пределами Европейского союза, в частности в США. Такая передача должна основываться на одной из гарантий, предусмотренных GDPR: решении Европейской комиссии об адекватности, например решении от 10 июля 2023 года о Рамочной программе защиты данных ЕС–США (Data Privacy Framework) для сертифицированных компаний, или стандартных договорных положениях, утверждённых Европейской комиссией.`,
@@ -337,7 +337,7 @@ export default {
           `API Adresse a Bazei Naționale de Adrese, serviciu public al statului francez ([adresse.data.gouv.fr](${URLS.ban})): în timp ce tastați o adresă în formular, textul introdus îi este trimis pentru sugestii. Nicio altă dată din formular nu este transmisă.`,
           'Autoritățile administrative sau judiciare, doar la cerere legală.',
         ], after: [
-          'Site-ul nu oferă plată online. Dacă va fi introdusă (de exemplu prin Stripe), această politică va fi actualizată înainte de lansare.',
+          'Site-ul nu oferă plată online și nu colectează date de plată: avansul rezervării se plătește prin transfer bancar sau printr-un link de plată trimis de șofer, în afara site-ului. Dacă plata online va fi introdusă pe site (de exemplu prin Stripe), această politică va fi actualizată înainte de lansare.',
         ] },
         { h2: 'Transferuri în afara Uniunii Europene', paras: [
           `Unii furnizori (în special ${E.host.name}, Google și EmailJS) pot prelucra date în afara Uniunii Europene, mai ales în Statele Unite. Un astfel de transfer trebuie să se bazeze pe una dintre garanțiile prevăzute de GDPR: o decizie de adecvare a Comisiei Europene, precum cea din 10 iulie 2023 privind Cadrul UE–SUA de protecție a datelor (Data Privacy Framework) pentru companiile certificate, sau clauzele contractuale standard adoptate de Comisia Europeană.`,

@@ -86,7 +86,7 @@ export function llmsTxt() {
 
 > Chauffeur privé VTC à Paris et en Île-de-France : transferts vers les aéroports Paris-Charles-de-Gaulle (CDG), Orly et Beauvais, les gares parisiennes et Disneyland Paris, mise à disposition avec chauffeur et van pour les groupes. Disponible 24 h/24, 7 j/7.
 
-Réservation par le formulaire du site, par téléphone ou par WhatsApp ; chaque course est confirmée par téléphone ou WhatsApp. Les tarifs sont indicatifs et confirmés avant la course ; aucun paiement en ligne. Aucun cookie ni traceur publicitaire.
+Réservation par le formulaire du site, par téléphone ou par WhatsApp ; chaque course est confirmée par téléphone ou WhatsApp. Les tarifs sont indicatifs, TTC (TVA 10 % incluse) et confirmés avant la course ; la réservation est confirmée après le paiement d'un acompte de 30 % (virement ou lien de paiement envoyé par le chauffeur), solde à bord en espèces ou par carte. Aucun paiement sur le site. Aucun cookie ni traceur publicitaire.
 
 ## Contact
 
@@ -103,7 +103,7 @@ Réservation par le formulaire du site, par téléphone ou par WhatsApp ; chaque
 ${SERVICE_LIST.map(s => `- [${s.i18n.fr.nav}](${pageUrl('fr', s.slug)}) : ${s.i18n.fr.card}`).join('\n')}
 - Trajets de plus de 100 km : sur devis
 
-## Tarifs indicatifs (confirmés avant la course)
+## Tarifs indicatifs (TTC, confirmés avant la course)
 
 - CDG ou Orly ↔ Paris : ${price('airport')}
 - Paris (trajet dans Paris) : ${price('city')}
@@ -115,7 +115,10 @@ ${SERVICE_LIST.map(s => `- [${s.i18n.fr.nav}](${pageUrl('fr', s.slug)}) : ${s.i1
 
 - ${CONDITIONS.fr.tracking}
 - ${CONDITIONS.fr.waiting}
+- ${CONDITIONS.fr.noShow}
 - ${CONDITIONS.fr.cancel}
+- ${CONDITIONS.fr.payment}
+- ${CONDITIONS.fr.vat}
 - ${CONDITIONS.fr.included}
 - ${CONDITIONS.fr.childSeats}
 

@@ -19,6 +19,7 @@ import { findPost } from '../blog/routes.js'
 import { ARTICLES } from '../content/blog/generated/articles.js'
 import { HOME } from '../content/home.js'
 import { UI } from '../content/ui.js'
+import { CONDITIONS } from '../content/conditions.js'
 import { SERVICES, SERVICE_LIST } from '../content/services/index.js'
 import { LEGAL_META } from '../content/legal/meta.js'
 
@@ -72,6 +73,13 @@ function area(codes) {
 }
 const FULL_AREA = ['Paris', 'IDF', 'Beauvais', 'CDG', 'ORY', 'BVA']
 
+const PAYMENT_ACCEPTED = {
+  fr: 'Virement, lien de paiement, espèces, carte bancaire',
+  en: 'Bank transfer, payment link, cash, credit card',
+  ru: 'Банковский перевод, ссылка на оплату, наличные, банковская карта',
+  ro: 'Transfer bancar, link de plată, numerar, card bancar',
+}
+
 function businessNode(lang) {
   return {
     '@type': ['TaxiService', 'LocalBusiness'],
@@ -92,6 +100,10 @@ function businessNode(lang) {
     areaServed: area(FULL_AREA),
     openingHours: BUSINESS.openingHours,
     priceRange: priceRange(),
+    // Moyens de paiement confirmés : acompte par virement ou lien de paiement,
+    // solde à bord en espèces ou par carte (constants/rates.js PAYMENT)
+    currenciesAccepted: 'EUR',
+    paymentAccepted: PAYMENT_ACCEPTED[lang],
     sameAs: [BUSINESS.googleProfile],
   }
 }
@@ -114,12 +126,14 @@ function offers(service, lang) {
         name: `${row.zone[lang] ?? row.zone.fr} — ${v.model}`,
         price: String(row[c]),
         priceCurrency: 'EUR',
-        description: UI[lang].ratesNote,
+        description: `${UI[lang].ratesNote} ${CONDITIONS[lang].vat}`,
         url: `${url}#booking`,
+        // Prix TTC (TVA 10 % incluse)
+        priceSpecification: { '@type': 'PriceSpecification', price: String(row[c]), priceCurrency: 'EUR', valueAddedTaxIncluded: true },
       }
       if (row.unit === 'hour') {
         offer.priceSpecification = {
-          '@type': 'UnitPriceSpecification', price: String(row[c]), priceCurrency: 'EUR',
+          '@type': 'UnitPriceSpecification', price: String(row[c]), priceCurrency: 'EUR', valueAddedTaxIncluded: true,
           unitCode: 'HUR', unitText: { fr: 'heure', en: 'hour', ru: 'час', ro: 'oră' }[lang],
         }
         offer.eligibleQuantity = { '@type': 'QuantitativeValue', minValue: HOURLY.minHours, unitCode: 'HUR' }
