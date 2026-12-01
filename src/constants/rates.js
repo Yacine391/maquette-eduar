@@ -11,39 +11,45 @@
 // Tous les prix sont TTC, TVA 10 % incluse (PAYMENT.vatRate).
 // ────────────────────────────────────────────────────────────────────
 
+// Montants : rates-data.json (valeurs par défaut versionnées ; au build sur
+// Vercel, scripts/sync-rates.mjs les remplace par les tarifs enregistrés dans
+// l'espace d'administration).
+import DATA from './rates-data.json' with { type: 'json' }
+const R = DATA.rates
+
 export const rateTable = [
   {
     key:  'airport',
     zone: { fr: 'CDG / Orly → Paris', en: 'CDG / Orly → Paris', ru: 'CDG / Орли → Париж', ro: 'CDG / Orly → Paris' },
-    business: 99,
-    luxe:     170,
-    van:      130,
-    eco:      65,
+    business: R.airport.business,
+    luxe:     R.airport.luxe,
+    van:      R.airport.van,
+    eco:      R.airport.eco,
   },
   {
     key:  'city',
     zone: { fr: 'Paris Centre-ville', en: 'Paris City Centre', ru: 'Центр Парижа', ro: 'Centrul Parisului' },
-    business: 65,
-    luxe:     100,
-    van:      80,
-    eco:      50,
+    business: R.city.business,
+    luxe:     R.city.luxe,
+    van:      R.city.van,
+    eco:      R.city.eco,
   },
   {
     key:  'beauvais',
     zone: { fr: 'Beauvais / Paris', en: 'Beauvais / Paris', ru: 'Бове / Париж', ro: 'Beauvais / Paris' },
-    business: 200,
-    luxe:     300,
-    van:      250,
-    eco:      150,
+    business: R.beauvais.business,
+    luxe:     R.beauvais.luxe,
+    van:      R.beauvais.van,
+    eco:      R.beauvais.eco,
   },
   {
     key:  'hourly',
     unit: 'hour',
     zone: { fr: 'Mise à disposition, à l’heure', en: 'Chauffeur by the hour', ru: 'Водитель на час, почасово', ro: 'Șofer la dispoziție, cu ora' },
-    business: 70,
-    luxe:     100,
-    van:      80,
-    eco:      55,
+    business: R.hourly.business,
+    luxe:     R.hourly.luxe,
+    van:      R.hourly.van,
+    eco:      R.hourly.eco,
   },
   {
     key:  'long',

@@ -1,0 +1,83 @@
+# Espace d'administration — architecture et mise en service
+
+Espace privé pour le client (Eduard) : réservations, calendrier, liens de paiement Stripe, e-mails automatiques, tarifs modifiables, RGPD. Le site public reste statique (pré-rendu, Lighthouse 100, CSP stricte, aucun cookie pour les visiteurs).
+
+## Architecture
+
+```
+Visiteur ──► site statique (dist/, inchangé) ──► EmailJS (comme avant)
+                 │  formulaire : POST /api/bookings (en plus, sans bloquer)
+                 ▼
+         Fonctions serverless Vercel (/api, Node 22, 10 fonctions)
+           ├─ bookings.js            demande publique (validation + anti-spam serveur)
+           ├─ admin/login · logout · session      session cookie __Host-, CSRF
+           ├─ admin/bookings · booking            liste, fiche, statuts, export, suppression
+           ├─ admin/payment-link                  Stripe Checkout (montant calculé côté serveur)
+           ├─ admin/rates                         tarifs + historique + Deploy Hook
+           ├─ stripe/webhook                      checkout.session.completed (signature vérifiée)
+           └─ cron/purge                          purge RGPD quotidienne (Vercel Cron)
+                 │
+                 ├─► Neon Postgres (DATABASE_URL)   réservations, paiements, sessions, tarifs
+                 ├─► Stripe (STRIPE_SECRET_KEY)      pages de paiement hébergées par Stripe
+                 └─► Resend (RESEND_API_KEY)         e-mails FR / EN
+Administrateur ──► /admin (application React séparée, CSP dédiée, noindex)
+```
+
+- **Base de données : Neon Postgres via la Marketplace Vercel** — la plus simple : un clic dans Vercel crée la base et la variable `DATABASE_URL`, sans second compte à administrer. Tables créées automatiquement au premier appel.
+- Pas de SDK Stripe ni Resend : appels REST par `fetch`, signature du webhook vérifiée par HMAC SHA-256. Une seule dépendance ajoutée : `@neondatabase/serverless`.
+- `/admin` : build Vite distinct (`vite.admin.config.js`), lancé après le pré-rendu ; aucun octet de l'admin n'est chargé par les pages publiques. Exclu du sitemap, `Disallow` dans robots.txt, `noindex` (balise + en-tête `X-Robots-Tag`), `Cache-Control: no-store`.
+- Chaque fonction dont la clé manque est **désactivée proprement** (réponse 503, badge « non configuré » dans l'admin) ; le site public continue de marcher, EmailJS reste la référence pour les demandes.
+
+## Prérequis (à faire par le client ou avec lui)
+
+| Étape | Où | Résultat | Coût |
+|---|---|---|---|
+| 1. Base de données | Vercel → projet → Storage → Create → **Neon** (région **Europe, Francfort**) | `DATABASE_URL` ajoutée automatiquement | Offre gratuite Neon (0,5 Go, largement suffisant) |
+| 2. Compte administrateur | En local : `npm run admin:password` (mot de passe de 12 caractères min., saisie masquée) | `ADMIN_PASSWORD_HASH` à copier dans Vercel, + `ADMIN_EMAIL` | — |
+| 3. Purge RGPD | Vercel → Environment Variables | `CRON_SECRET` = longue chaîne aléatoire (ex. `openssl rand -hex 32`) | Cron quotidien inclus |
+| 4. Redéploiement après changement de tarifs | Vercel → Settings → Git → **Deploy Hooks** → branche `main` | `VERCEL_DEPLOY_HOOK_URL` | — |
+| 5. Stripe (compte du client) | dashboard.stripe.com → Développeurs → Clés API ; Webhooks → endpoint `https://cdgtransfertvtc.fr/api/stripe/webhook`, événement `checkout.session.completed` | `STRIPE_SECRET_KEY` (clé secrète ou, mieux, **clé restreinte** : Checkout Sessions en écriture), `STRIPE_WEBHOOK_SECRET` (`whsec_…`) | Sans abonnement ; commission par paiement (voir stripe.com/fr/pricing) |
+| 6. E-mails | resend.com → Domains → Add `cdgtransfertvtc.fr` (région UE) → ajouter les DNS ci-dessous | `RESEND_API_KEY`, `MAIL_FROM` = `CDG TRANSFERT VTC <reservations@cdgtransfertvtc.fr>` | Offre gratuite : 3 000 e-mails / mois, 100 / jour |
+
+Toutes les variables se saisissent dans **Vercel → Settings → Environment Variables** (Production), jamais dans le code. Après ajout : redéployer.
+
+Variable facultative : `PUBLIC_SITE_URL` (par défaut `https://cdgtransfertvtc.fr`).
+
+**À savoir — offre Vercel :** les conditions de Vercel réservent l'offre gratuite Hobby à un usage personnel et non commercial ; pour le site d'une entreprise, l'offre Pro (20 $ par mois et par membre) est celle prévue par Vercel. L'architecture tient dans les limites de Hobby (10 fonctions sur 12, un cron par jour), mais le choix de l'offre revient au client.
+
+### Enregistrements DNS pour Resend
+
+Resend affiche les valeurs exactes après l'ajout du domaine (elles dépendent de la région). Pour un domaine en région UE, elles ont cette forme — à ajouter chez le gestionnaire DNS du domaine (Vercel → Domains si les serveurs de noms sont ceux de Vercel) :
+
+| Type | Nom | Valeur | Priorité |
+|---|---|---|---|
+| MX | `send` | `feedback-smtp.eu-west-1.amazonses.com` | 10 |
+| TXT | `send` | `v=spf1 include:amazonses.com ~all` | — |
+| TXT | `resend._domainkey` | clé publique DKIM fournie par Resend (`p=MIGfMA0GCSq…`) | — |
+| TXT | `_dmarc` | `v=DMARC1; p=none;` (recommandé) | — |
+
+Ces enregistrements concernent le sous-domaine `send` et la clé DKIM : ils ne touchent pas à la messagerie Gmail actuelle. Cliquer ensuite sur « Verify » dans Resend.
+
+## Fonctionnement
+
+- **Réservations** : le formulaire envoie toujours l'e-mail EmailJS et, en parallèle, `POST /api/bookings` (origine du site, champ piège, délai de 3 s, 5 demandes par IP en 10 min, validation `checkBooking` identique au formulaire). Prix enregistré depuis les tarifs en base (trajets du tableau) ; « sur devis » sinon (prix saisi dans la fiche).
+- **Statuts** : Nouvelle → Confirmée (acompte demandé) → Acompte payé → Terminée, ou Annulée (avant la fin). Le lien d'acompte fait passer une demande « Nouvelle » à « Confirmée » ; le webhook Stripe la fait passer à « Acompte payé » ; un virement se saisit dans la fiche (« Payé hors Stripe »).
+- **Paiement** : session Stripe Checkout avec `price_data` (aucun produit à maintenir), montant = prix en base × acompte % (ou solde), lien valable 23 h, copiable et envoyé par e-mail. Retour client : `/paiement-recu` (page statique bilingue, noindex).
+- **E-mails** (Resend, FR pour une demande en français, EN sinon) : lien de paiement ; « Terminée » → remerciement + lien d'avis Google (une seule fois) ; « Annulée » → confirmation sans demande d'avis, avec remboursement de l'acompte mentionné si l'annulation intervient plus de 24 h avant la course et qu'un acompte a été payé.
+- **Tarifs** : page « Tarifs » (forfaits par zone et catégorie, mise à disposition, acompte %, attente incluse), historique ; à l'enregistrement, le Deploy Hook relance le build, et `scripts/sync-rates.mjs` applique les tarifs de la base au site statique (tableau, estimation, JSON-LD, llms.txt). **Garde-fou** : de nombreux textes citent les prix, l'acompte (30 %) et l'attente (1 h / 20 min) en toutes lettres ; si un montant cité disparaît des tarifs, le build est refusé et le site reste sur la version précédente (message dans les journaux Vercel). Les liens Stripe, eux, utilisent toujours les tarifs en base.
+- **RGPD** : purge quotidienne (demandes restées « Nouvelle » après 1 an, courses 3 ans après leur date), export JSON et suppression depuis la fiche, politique de confidentialité mise à jour (Neon, Stripe, Resend, cookie de session de l'administrateur).
+
+## Sécurité
+
+- Mot de passe haché (scrypt, sel aléatoire), comparaison en temps constant ; 5 échecs par IP et 20 au total en 15 min → blocage.
+- Session : jeton aléatoire de 256 bits, empreinte SHA-256 seule en base, cookie `__Host-cdgtv_admin` HttpOnly, Secure, SameSite=Strict, 8 h.
+- CSRF : origine du site + en-tête `X-CSRF-Token` (jeton propre à la session) exigés pour toute écriture.
+- Entrées validées strictement (identifiants UUID, statuts, montants entiers, dates) ; requêtes SQL paramétrées.
+- Webhook : signature Stripe vérifiée (tolérance 5 min), paiement compté une seule fois.
+- Aucun secret côté client : l'interface n'appelle que `/api`.
+- En-têtes : CSP dédiée pour `/admin` (`script-src 'self'; style-src 'self'`), CSP fermée pour `/api`, HSTS, `X-Frame-Options: DENY`, `noindex`, `no-store`.
+- Tests : `tests/admin.test.js` (auth, CSRF, limitation, statuts, e-mails, montants, webhook, tarifs, purge, indexation).
+
+## Développement local
+
+`npm run dev:admin` sert l'interface ; les fonctions `/api` se testent avec `vercel dev` (port 3000, proxifié par Vite) ou par `npm test` (stockage en mémoire, aucun appel externe).

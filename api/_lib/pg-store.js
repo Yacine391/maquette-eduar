@@ -1,0 +1,139 @@
+// ── Stockage Postgres (Neon, via la variable DATABASE_URL) ───────────
+// Tables créées automatiquement au premier appel (CREATE … IF NOT EXISTS).
+// Requêtes paramétrées uniquement (gabarits sql`…`) : pas d'injection SQL.
+// ────────────────────────────────────────────────────────────────────
+import { neon } from '@neondatabase/serverless'
+import DEFAULTS from '../../src/constants/rates-data.json' with { type: 'json' }
+
+const SCHEMA = [
+  `CREATE TABLE IF NOT EXISTS bookings (
+    id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+    created_at timestamptz NOT NULL DEFAULT now(),
+    updated_at timestamptz NOT NULL DEFAULT now(),
+    status text NOT NULL DEFAULT 'new',
+    lang text NOT NULL DEFAULT 'fr',
+    name text NOT NULL, email text, phone text NOT NULL,
+    ride_date text NOT NULL, ride_time text NOT NULL, ride_at timestamptz NOT NULL,
+    pickup text NOT NULL, dropoff text NOT NULL, flight text,
+    vehicle text NOT NULL, passengers int NOT NULL, luggage int NOT NULL, child_seats int NOT NULL,
+    zone text NOT NULL, price_cents int, paid_cents int NOT NULL DEFAULT 0, notes text,
+    review_mail_sent_at timestamptz, cancel_mail_sent_at timestamptz,
+    completed_at timestamptz, cancelled_at timestamptz)`,
+  'CREATE INDEX IF NOT EXISTS bookings_ride_at ON bookings (ride_at)',
+  `CREATE TABLE IF NOT EXISTS payments (
+    session_id text PRIMARY KEY, booking_id uuid NOT NULL REFERENCES bookings(id) ON DELETE CASCADE,
+    kind text NOT NULL, amount_cents int NOT NULL, url text, status text NOT NULL DEFAULT 'open',
+    created_at timestamptz NOT NULL DEFAULT now(), paid_at timestamptz)`,
+  `CREATE TABLE IF NOT EXISTS sessions (id_hash text PRIMARY KEY, csrf text NOT NULL, expires_at timestamptz NOT NULL)`,
+  `CREATE TABLE IF NOT EXISTS events (kind text NOT NULL, key text NOT NULL, at timestamptz NOT NULL DEFAULT now())`,
+  'CREATE INDEX IF NOT EXISTS events_lookup ON events (kind, key, at)',
+  `CREATE TABLE IF NOT EXISTS settings (id int PRIMARY KEY DEFAULT 1, data jsonb NOT NULL, updated_at timestamptz NOT NULL DEFAULT now())`,
+  `CREATE TABLE IF NOT EXISTS settings_history (id serial PRIMARY KEY, at timestamptz NOT NULL DEFAULT now(), before jsonb, after jsonb NOT NULL)`,
+]
+
+const iso = (v) => (v instanceof Date ? v.toISOString() : v)
+const row = (r) => (r ? Object.fromEntries(Object.entries(r).map(([k, v]) => [k, iso(v)])) : null)
+
+// Colonnes modifiables par l'espace d'administration
+const UPDATABLE = ['status', 'price_cents', 'paid_cents', 'notes', 'review_mail_sent_at', 'cancel_mail_sent_at', 'completed_at', 'cancelled_at']
+
+export function createPgStore(url) {
+  const sql = neon(url)
+  let ready = null
+  const init = () => (ready ??= (async () => { for (const q of SCHEMA) await sql.query(q) })())
+
+  return {
+    init,
+    async insertBooking(r) {
+      await init()
+      const [b] = await sql`INSERT INTO bookings (lang, name, email, phone, ride_date, ride_time, ride_at, pickup, dropoff, flight,
+        vehicle, passengers, luggage, child_seats, zone, price_cents)
+        VALUES (${r.lang}, ${r.name}, ${r.email}, ${r.phone}, ${r.ride_date}, ${r.ride_time}, ${r.ride_at}, ${r.pickup}, ${r.dropoff},
+        ${r.flight}, ${r.vehicle}, ${r.passengers}, ${r.luggage}, ${r.child_seats}, ${r.zone}, ${r.price_cents ?? null}) RETURNING *`
+      return row(b)
+    },
+    async getBooking(id) {
+      await init()
+      if (!/^[0-9a-f-]{36}$/.test(id)) return null
+      const [b] = await sql`SELECT * FROM bookings WHERE id = ${id}`
+      return row(b)
+    },
+    async listBookings({ status, from, to } = {}) {
+      await init()
+      const rows = await sql`SELECT * FROM bookings
+        WHERE (${status ?? null}::text IS NULL OR status = ${status ?? null})
+          AND (${from ?? null}::timestamptz IS NULL OR ride_at >= ${from ?? null})
+          AND (${to ?? null}::timestamptz IS NULL OR ride_at < ${to ?? null})
+        ORDER BY ride_at LIMIT 1000`
+      return rows.map(row)
+    },
+    async updateBooking(id, patch) {
+      await init()
+      const cols = Object.keys(patch).filter(k => UPDATABLE.includes(k))
+      if (!cols.length) return this.getBooking(id)
+      const sets = cols.map((c, i) => `${c} = $${i + 2}`).join(', ')
+      const rows = await sql.query(`UPDATE bookings SET ${sets}, updated_at = now() WHERE id = $1 RETURNING *`, [id, ...cols.map(c => patch[c])])
+      return row(rows[0])
+    },
+    async deleteBooking(id) {
+      await init()
+      const rows = await sql`DELETE FROM bookings WHERE id = ${id} RETURNING id`
+      return rows.length > 0
+    },
+    async addEvent(kind, key) { await init(); await sql`INSERT INTO events (kind, key) VALUES (${kind}, ${key})` },
+    async countEvents(kind, key, since) {
+      await init()
+      const [r] = await sql`SELECT count(*)::int AS n FROM events WHERE kind = ${kind} AND key = ${key} AND at >= ${since}`
+      return r.n
+    },
+    async clearEvents(kind, key) { await init(); await sql`DELETE FROM events WHERE kind = ${kind} AND key = ${key}` },
+    async createSession(idHash, csrf, expiresAt) {
+      await init()
+      await sql`DELETE FROM sessions WHERE expires_at < now()`
+      await sql`INSERT INTO sessions (id_hash, csrf, expires_at) VALUES (${idHash}, ${csrf}, ${expiresAt})`
+    },
+    async getSession(idHash) {
+      await init()
+      const [s] = await sql`SELECT * FROM sessions WHERE id_hash = ${idHash} AND expires_at > now()`
+      return row(s)
+    },
+    async deleteSession(idHash) { await init(); await sql`DELETE FROM sessions WHERE id_hash = ${idHash}` },
+    async getSettings() {
+      await init()
+      const [s] = await sql`SELECT data FROM settings WHERE id = 1`
+      return s?.data ?? structuredClone(DEFAULTS)
+    },
+    async saveSettings(next, previous) {
+      await init()
+      await sql`INSERT INTO settings (id, data, updated_at) VALUES (1, ${JSON.stringify(next)}::jsonb, now())
+        ON CONFLICT (id) DO UPDATE SET data = EXCLUDED.data, updated_at = now()`
+      await sql`INSERT INTO settings_history (before, after) VALUES (${JSON.stringify(previous)}::jsonb, ${JSON.stringify(next)}::jsonb)`
+    },
+    async listHistory() {
+      await init()
+      return (await sql`SELECT at, before, after FROM settings_history ORDER BY at DESC LIMIT 50`).map(row)
+    },
+    async insertPayment(p) {
+      await init()
+      await sql`INSERT INTO payments (session_id, booking_id, kind, amount_cents, url) VALUES (${p.session_id}, ${p.booking_id}, ${p.kind}, ${p.amount_cents}, ${p.url})`
+    },
+    async getPayment(sessionId) { await init(); const [p] = await sql`SELECT * FROM payments WHERE session_id = ${sessionId}`; return row(p) },
+    async listPayments(bookingId) {
+      await init()
+      return (await sql`SELECT * FROM payments WHERE booking_id = ${bookingId} ORDER BY created_at`).map(row)
+    },
+    async markPaymentPaid(sessionId, amount) {
+      await init()
+      const rows = await sql`UPDATE payments SET status = 'paid', paid_at = now(), amount_cents = ${amount}
+        WHERE session_id = ${sessionId} AND status <> 'paid' RETURNING session_id`
+      return rows.length > 0
+    },
+    async purge({ pendingBefore, rideBefore }) {
+      await init()
+      const rows = await sql`DELETE FROM bookings WHERE (status = 'new' AND created_at < ${pendingBefore}) OR ride_at < ${rideBefore} RETURNING id`
+      await sql`DELETE FROM events WHERE at < now() - interval '1 day'`
+      await sql`DELETE FROM sessions WHERE expires_at < now()`
+      return rows.length
+    },
+  }
+}

@@ -1,0 +1,422 @@
+// ── Espace d'administration et API (/api) ────────────────────────────
+// Stockage en mémoire (api/_lib/memory-store.js), aucun appel réseau réel :
+// fetch est remplacé par un faux Stripe / Resend / Deploy Hook.
+// Vérifie : désactivation propre sans clés, authentification (hachage,
+// cookie, limitation), CSRF, enregistrement des demandes (validation,
+// anti-spam), statuts et e-mails, calcul des montants, webhook signé,
+// tarifs, purge RGPD, robots / noindex, CSP de /admin.
+// ────────────────────────────────────────────────────────────────────
+import { test, beforeEach } from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { createMemoryStore } from '../api/_lib/memory-store.js'
+import { hashPassword, verifyPassword, COOKIE } from '../api/_lib/auth.js'
+import { features } from '../api/_lib/features.js'
+import { paymentAmountCents, canTransition, mailsForTransition, parisToUtc, shouldPurge, tablePriceCents, validateRates } from '../api/_lib/booking-rules.js'
+import { verifyWebhook, signPayload, checkoutParams } from '../api/_lib/stripe.js'
+import { buildMail } from '../api/_lib/mail.js'
+import * as bookingsApi from '../api/bookings.js'
+import * as loginApi from '../api/admin/login.js'
+import * as logoutApi from '../api/admin/logout.js'
+import * as sessionApi from '../api/admin/session.js'
+import * as listApi from '../api/admin/bookings.js'
+import * as bookingApi from '../api/admin/booking.js'
+import * as linkApi from '../api/admin/payment-link.js'
+import * as ratesApi from '../api/admin/rates.js'
+import * as webhookApi from '../api/stripe/webhook.js'
+import * as purgeApi from '../api/cron/purge.js'
+import { robotsTxt, sitemapXml } from '../src/seo/files.js'
+import DEFAULTS from '../src/constants/rates-data.json' with { type: 'json' }
+
+const ORIGIN = 'https://cdgtransfertvtc.fr'
+const PASSWORD = 'motdepasse-de-test-123'
+const HASH = hashPassword(PASSWORD)
+const ENV_KEYS = ['DATABASE_URL', 'ADMIN_EMAIL', 'ADMIN_PASSWORD_HASH', 'STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET', 'RESEND_API_KEY', 'MAIL_FROM', 'VERCEL_DEPLOY_HOOK_URL', 'CRON_SECRET', 'VERCEL_URL']
+const realFetch = globalThis.fetch
+let store, calls
+
+function setEnv(extra = {}) {
+  for (const k of ENV_KEYS) delete process.env[k]
+  Object.assign(process.env, { ADMIN_EMAIL: 'eduard@example.com', ADMIN_PASSWORD_HASH: HASH }, extra)
+}
+
+beforeEach(() => {
+  store = createMemoryStore()
+  globalThis.__CDGTV_TEST_STORE__ = store
+  setEnv()
+  calls = []
+  globalThis.fetch = async (url, init = {}) => {
+    calls.push({ url: String(url), init })
+    if (String(url).includes('stripe.com')) return new Response(JSON.stringify({ id: `cs_test_${calls.length}`, url: `https://checkout.stripe.com/c/pay/cs_test_${calls.length}` }), { status: 200 })
+    return new Response('{}', { status: 200 })
+  }
+})
+process.on('exit', () => { globalThis.fetch = realFetch })
+
+const req = (path, { method = 'GET', body, headers = {}, cookie, csrf, origin = ORIGIN, ip = '203.0.113.7' } = {}) =>
+  new Request(`${ORIGIN}${path}`, {
+    method,
+    body: body === undefined ? undefined : (typeof body === 'string' ? body : JSON.stringify(body)),
+    headers: { 'content-type': 'application/json', 'x-forwarded-for': ip, ...(origin ? { origin } : {}),
+      ...(cookie ? { cookie } : {}), ...(csrf ? { 'x-csrf-token': csrf } : {}), ...headers },
+  })
+
+async function signIn() {
+  const res = await loginApi.POST(req('/api/admin/login', { method: 'POST', body: { email: 'Eduard@example.com', password: PASSWORD } }))
+  assert.equal(res.status, 200)
+  const cookie = res.headers.get('set-cookie').split(';')[0]
+  const { csrf } = await res.json()
+  return { cookie, csrf }
+}
+
+const future = (days = 10) => new Date(Date.now() + days * 864e5).toISOString().slice(0, 10)
+const validBooking = (over = {}) => ({
+  name: 'Jean Dupont', email: 'jean@example.com', phone: '+33 6 12 34 56 78', date: future(), time: '10:30',
+  pickup: '10 rue de Rivoli 75001 Paris', dropoff: 'Aéroport CDG Terminal 2E', flightNumber: 'AF123',
+  vehicleId: 'business', childSeats: '1', passengers: '2', luggage: '2', lang: 'fr', website: '', elapsedMs: 8000, ...over,
+})
+
+async function createBooking(over) {
+  const res = await bookingsApi.POST(req('/api/bookings', { method: 'POST', body: validBooking(over) }))
+  assert.equal(res.status, 201)
+  return (await res.json()).id
+}
+
+// ── Désactivation propre ─────────────────────────────────────────────
+test('sans clés : chaque fonction est désactivée (503), sans erreur', async () => {
+  delete globalThis.__CDGTV_TEST_STORE__
+  setEnv({ ADMIN_EMAIL: '', ADMIN_PASSWORD_HASH: '' })
+  delete process.env.ADMIN_EMAIL; delete process.env.ADMIN_PASSWORD_HASH
+  assert.deepEqual(features(), { database: false, admin: false, stripe: false, mail: false, deploy: false, cron: false })
+  assert.equal((await bookingsApi.POST(req('/api/bookings', { method: 'POST', body: validBooking() }))).status, 503)
+  assert.equal((await loginApi.POST(req('/api/admin/login', { method: 'POST', body: { email: 'a@b.fr', password: 'x' } }))).status, 503)
+  assert.equal((await sessionApi.GET(req('/api/admin/session'))).status, 503)
+  assert.equal((await webhookApi.POST(req('/api/stripe/webhook', { method: 'POST', body: '{}' }))).status, 503)
+  assert.equal((await purgeApi.GET(req('/api/cron/purge'))).status, 503)
+  globalThis.__CDGTV_TEST_STORE__ = store
+})
+
+// ── Authentification ─────────────────────────────────────────────────
+test('mot de passe : hachage scrypt salé, vérification en temps constant', () => {
+  assert.match(HASH, /^scrypt\$16384\$8\$1\$[A-Za-z0-9+/=]+\$[A-Za-z0-9+/=]+$/)
+  assert.notEqual(hashPassword(PASSWORD), HASH, 'sel aléatoire')
+  assert.ok(verifyPassword(PASSWORD, HASH))
+  assert.ok(!verifyPassword('mauvais', HASH))
+  assert.ok(!verifyPassword(PASSWORD, 'n’importe quoi'))
+})
+
+test('connexion : cookie __Host- HttpOnly Secure SameSite=Strict, session puis déconnexion', async () => {
+  const res = await loginApi.POST(req('/api/admin/login', { method: 'POST', body: { email: 'eduard@example.com', password: PASSWORD } }))
+  const set = res.headers.get('set-cookie')
+  assert.match(set, new RegExp(`^${COOKIE}=[A-Za-z0-9_-]{43}; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=28800$`))
+  assert.equal(res.headers.get('cache-control'), 'no-store')
+  const cookie = set.split(';')[0]
+  // seule l'empreinte du jeton est stockée
+  assert.ok(![...store.db.sessions.keys()].includes(cookie.split('=')[1]))
+  const s = await sessionApi.GET(req('/api/admin/session', { cookie }))
+  assert.equal(s.status, 200)
+  const { csrf } = await s.json()
+  const out = await logoutApi.POST(req('/api/admin/logout', { method: 'POST', cookie, csrf }))
+  assert.match(out.headers.get('set-cookie'), /Max-Age=0/)
+  assert.equal((await sessionApi.GET(req('/api/admin/session', { cookie }))).status, 401)
+})
+
+test('connexion : identifiants faux refusés, 5 échecs par IP → blocage 15 min', async () => {
+  const bad = () => loginApi.POST(req('/api/admin/login', { method: 'POST', body: { email: 'eduard@example.com', password: 'faux' } }))
+  for (let i = 0; i < 5; i++) assert.equal((await bad()).status, 401)
+  assert.equal((await bad()).status, 429)
+  // même le bon mot de passe est bloqué pendant la fenêtre
+  const ok = await loginApi.POST(req('/api/admin/login', { method: 'POST', body: { email: 'eduard@example.com', password: PASSWORD } }))
+  assert.equal(ok.status, 429)
+  // une autre IP n'est pas bloquée
+  const other = await loginApi.POST(req('/api/admin/login', { method: 'POST', ip: '198.51.100.9', body: { email: 'eduard@example.com', password: PASSWORD } }))
+  assert.equal(other.status, 200)
+})
+
+test('connexion depuis une autre origine refusée (CSRF de connexion)', async () => {
+  const res = await loginApi.POST(req('/api/admin/login', { method: 'POST', origin: 'https://evil.example', body: { email: 'eduard@example.com', password: PASSWORD } }))
+  assert.equal(res.status, 403)
+})
+
+test('routes /api/admin protégées : sans session 401, écriture sans jeton CSRF ou d’une autre origine 403', async () => {
+  const id = await createBooking()
+  assert.equal((await listApi.GET(req('/api/admin/bookings'))).status, 401)
+  assert.equal((await bookingApi.GET(req(`/api/admin/booking?id=${id}`))).status, 401)
+  assert.equal((await ratesApi.GET(req('/api/admin/rates'))).status, 401)
+  const { cookie, csrf } = await signIn()
+  const patch = (opts) => bookingApi.PATCH(req(`/api/admin/booking?id=${id}`, { method: 'PATCH', body: { status: 'confirmed' }, cookie, ...opts }))
+  assert.equal((await patch({})).status, 403, 'sans jeton CSRF')
+  assert.equal((await patch({ csrf: 'faux' })).status, 403, 'jeton faux')
+  assert.equal((await patch({ csrf, origin: 'https://evil.example' })).status, 403, 'autre origine')
+  assert.equal((await patch({ csrf })).status, 200)
+  assert.equal((await bookingApi.DELETE(req(`/api/admin/booking?id=${id}`, { method: 'DELETE', cookie }))).status, 403)
+})
+
+// ── Enregistrement des demandes ──────────────────────────────────────
+test('POST /api/bookings : demande valide enregistrée avec le prix du tableau (heure de Paris)', async () => {
+  const id = await createBooking()
+  const b = store.db.bookings.get(id)
+  assert.equal(b.status, 'new')
+  assert.equal(b.zone, 'cdg')
+  assert.equal(b.price_cents, DEFAULTS.rates.airport.business * 100)
+  assert.equal(b.ride_at, parisToUtc(b.ride_date, '10:30'))
+  assert.equal(b.email, 'jean@example.com')
+  assert.equal(b.lang, 'fr')
+})
+
+test('POST /api/bookings : trajet hors tableau → sur devis (prix vide)', async () => {
+  const id = await createBooking({ dropoff: 'Disneyland Paris 77700 Chessy' })
+  assert.equal(store.db.bookings.get(id).zone, 'quote')
+  assert.equal(store.db.bookings.get(id).price_cents, null)
+})
+
+test('POST /api/bookings : validation stricte et anti-spam côté serveur', async () => {
+  const post = (body, opts) => bookingsApi.POST(req('/api/bookings', { method: 'POST', body, ...opts }))
+  assert.equal((await post(validBooking({ phone: '123' }))).status, 422)
+  assert.equal((await post(validBooking({ date: '2020-01-01' }))).status, 422)
+  assert.equal((await post(validBooking({ vehicleId: 'tank' }))).status, 422)
+  assert.equal((await post(validBooking({ name: '1234' }))).status, 422)
+  assert.equal((await post('pas du json')).status, 400)
+  assert.equal((await post(validBooking(), { origin: 'https://evil.example' })).status, 403)
+  // champ piège / envoi trop rapide : réponse neutre, rien n'est enregistré
+  for (const b of [validBooking({ website: 'http://spam' }), validBooking({ elapsedMs: 500 })]) {
+    const res = await post(b)
+    assert.equal(res.status, 200)
+  }
+  assert.equal(store.db.bookings.size, 0)
+  // 5 demandes par IP en 10 min
+  for (let i = 0; i < 5; i++) assert.equal((await post(validBooking())).status, 201)
+  assert.equal((await post(validBooking())).status, 429)
+  assert.equal((await post(validBooking(), { ip: '192.0.2.44' })).status, 201)
+})
+
+test('parisToUtc : heure de Paris en hiver (UTC+1) et en été (UTC+2)', () => {
+  assert.equal(parisToUtc('2027-01-15', '10:30'), '2027-01-15T09:30:00.000Z')
+  assert.equal(parisToUtc('2027-07-15', '10:30'), '2027-07-15T08:30:00.000Z')
+})
+
+// ── Statuts et e-mails ───────────────────────────────────────────────
+test('statuts : Nouvelle → Confirmée → Acompte payé → Terminée, ou Annulée ; transitions interdites refusées', () => {
+  assert.ok(canTransition('new', 'confirmed'))
+  assert.ok(canTransition('confirmed', 'deposit_paid'))
+  assert.ok(canTransition('deposit_paid', 'completed'))
+  for (const s of ['new', 'confirmed', 'deposit_paid']) assert.ok(canTransition(s, 'cancelled'))
+  assert.ok(!canTransition('new', 'completed'))
+  assert.ok(!canTransition('cancelled', 'completed'))
+  assert.ok(!canTransition('completed', 'cancelled'))
+})
+
+test('Terminée : e-mail de remerciement avec le lien d’avis Google, une seule fois', async () => {
+  setEnv({ RESEND_API_KEY: 're_test', MAIL_FROM: 'CDG TRANSFERT VTC <reservations@cdgtransfertvtc.fr>' })
+  const id = await createBooking({ lang: 'en' })
+  const { cookie, csrf } = await signIn()
+  for (const s of ['confirmed', 'deposit_paid', 'completed']) {
+    const res = await bookingApi.PATCH(req(`/api/admin/booking?id=${id}`, { method: 'PATCH', body: { status: s }, cookie, csrf }))
+    assert.equal(res.status, 200, s)
+  }
+  const mails = calls.filter(c => c.url.includes('resend.com'))
+  assert.equal(mails.length, 1)
+  const sent = JSON.parse(mails[0].init.body)
+  assert.match(sent.subject, /Thank you/)
+  assert.ok(sent.text.includes('https://g.page/r/CfqSDSmBkk6BEBM/review'))
+  assert.ok(store.db.bookings.get(id).review_mail_sent_at)
+  // nouvelle tentative : refusée (déjà terminée), aucun second e-mail
+  assert.equal((await bookingApi.PATCH(req(`/api/admin/booking?id=${id}`, { method: 'PATCH', body: { status: 'completed' }, cookie, csrf }))).status, 409)
+  assert.equal(calls.filter(c => c.url.includes('resend.com')).length, 1)
+})
+
+test('Annulée : e-mail d’annulation sans demande d’avis ; remboursement mentionné si > 24 h et acompte payé', async () => {
+  const b = { email: 'a@b.fr', lang: 'fr', paid_cents: 2970, ride_at: new Date(Date.now() + 3 * 864e5).toISOString(), name: 'A', ride_date: '2027-01-01', ride_time: '10:00', pickup: 'x', dropoff: 'y' }
+  assert.deepEqual(mailsForTransition(b, 'cancelled'), [{ type: 'cancelled', refund: true }])
+  assert.deepEqual(mailsForTransition({ ...b, ride_at: new Date(Date.now() + 3600e3).toISOString() }, 'cancelled'), [{ type: 'cancelled', refund: false }])
+  assert.deepEqual(mailsForTransition({ ...b, paid_cents: 0 }, 'cancelled'), [{ type: 'cancelled', refund: false }])
+  assert.deepEqual(mailsForTransition({ ...b, email: null }, 'cancelled'), [])
+  const mail = buildMail('cancelled', b, { refund: true })
+  assert.match(mail.text, /acompte versé vous sera remboursé/)
+  assert.doesNotMatch(mail.text + mail.html, /g\.page|avis/i)
+  assert.doesNotMatch(buildMail('cancelled', b, { refund: false }).text, /rembours/)
+})
+
+test('e-mails : français pour une demande en français, anglais sinon ; contenu échappé', () => {
+  const b = { name: '<b>Léa</b>', lang: 'ru', ride_date: '2027-01-02', ride_time: '08:15', pickup: 'A', dropoff: 'B' }
+  const en = buildMail('payment', b, { kind: 'deposit', amountCents: 2970, url: 'https://checkout.stripe.com/x' })
+  assert.match(en.subject, /deposit link/)
+  assert.ok(!en.html.includes('<b>Léa</b>') && en.html.includes('&lt;b&gt;Léa&lt;/b&gt;'))
+  const fr = buildMail('payment', { ...b, lang: 'fr' }, { kind: 'deposit', amountCents: 2970, url: 'https://checkout.stripe.com/x' })
+  assert.match(fr.text, /acompte de 29,70 €/)
+})
+
+test('sans clé Resend : le changement de statut fonctionne, l’e-mail est signalé non envoyé', async () => {
+  const id = await createBooking()
+  const { cookie, csrf } = await signIn()
+  const res = await bookingApi.PATCH(req(`/api/admin/booking?id=${id}`, { method: 'PATCH', body: { status: 'cancelled' }, cookie, csrf }))
+  const data = await res.json()
+  assert.equal(data.booking.status, 'cancelled')
+  assert.equal(data.mails[0].sent, false)
+  assert.equal(calls.length, 0)
+})
+
+// ── Montants et Stripe ───────────────────────────────────────────────
+test('montants : acompte 30 % arrondi au centime, solde, cas refusés', () => {
+  assert.deepEqual(paymentAmountCents(9900, 0, 'deposit', 30), { amount: 2970 })
+  assert.deepEqual(paymentAmountCents(6500, 0, 'deposit', 30), { amount: 1950 })
+  assert.deepEqual(paymentAmountCents(9900, 0, 'full', 30), { amount: 9900 })
+  assert.deepEqual(paymentAmountCents(9900, 2970, 'full', 30), { amount: 6930 })
+  assert.ok(paymentAmountCents(9900, 2970, 'deposit', 30).error, 'acompte déjà payé')
+  assert.ok(paymentAmountCents(null, 0, 'deposit', 30).error, 'sur devis sans prix')
+  assert.ok(paymentAmountCents(9900, 9900, 'full', 30).error, 'déjà payé')
+  assert.ok(paymentAmountCents(9900, 0, 'autre', 30).error)
+  assert.equal(tablePriceCents(DEFAULTS.rates, 'orly', 'van'), DEFAULTS.rates.airport.van * 100)
+  assert.equal(tablePriceCents(DEFAULTS.rates, 'quote', 'van'), null)
+})
+
+test('Stripe Checkout : price_data calculé côté serveur, métadonnées, sans produit', () => {
+  const p = checkoutParams({ id: 'b1', lang: 'fr', email: 'a@b.fr', ride_date: '2027-01-02', ride_time: '08:15' }, 'deposit', 2970, 30, { PUBLIC_SITE_URL: ORIGIN })
+  assert.equal(p.get('line_items[0][price_data][unit_amount]'), '2970')
+  assert.equal(p.get('line_items[0][price_data][currency]'), 'eur')
+  assert.equal(p.get('metadata[booking_id]'), 'b1')
+  assert.equal(p.get('success_url'), `${ORIGIN}/paiement-recu`)
+  assert.equal(p.get('customer_email'), 'a@b.fr')
+  assert.ok(![...p.keys()].some(k => k.includes('[price]')), 'aucun produit Stripe à maintenir')
+})
+
+test('lien de paiement : désactivé sans clés Stripe ; avec clés, montant depuis les tarifs en base + e-mail', async () => {
+  const id = await createBooking()
+  let { cookie, csrf } = await signIn()
+  const link = (body) => linkApi.POST(req('/api/admin/payment-link', { method: 'POST', body: { id, ...body }, cookie, csrf }))
+  assert.equal((await link({ kind: 'deposit' })).status, 503)
+  setEnv({ STRIPE_SECRET_KEY: 'sk_test_x', STRIPE_WEBHOOK_SECRET: 'whsec_x', RESEND_API_KEY: 're_x', MAIL_FROM: 'x <r@cdgtransfertvtc.fr>' })
+  // tarif modifié en base : le lien utilise le prix en base, pas celui du navigateur
+  await store.saveSettings({ ...DEFAULTS, rates: { ...DEFAULTS.rates, airport: { ...DEFAULTS.rates.airport, business: 110 } } }, DEFAULTS)
+  const res = await link({ kind: 'deposit', send: true, amount_cents: 1 })
+  assert.equal(res.status, 200)
+  const data = await res.json()
+  assert.equal(data.amount_cents, 3300)
+  assert.equal(data.booking.status, 'confirmed')
+  assert.equal(data.mail.sent, true)
+  const stripeCall = calls.find(c => c.url.includes('stripe.com'))
+  assert.equal(stripeCall.init.headers.Authorization, 'Bearer sk_test_x')
+  assert.equal(new URLSearchParams(stripeCall.init.body.toString()).get('line_items[0][price_data][unit_amount]'), '3300')
+  assert.equal(store.db.bookings.get(id).price_cents, 11000)
+})
+
+test('webhook : signature vérifiée, paiement enregistré une seule fois → Acompte payé', async () => {
+  setEnv({ STRIPE_SECRET_KEY: 'sk_test_x', STRIPE_WEBHOOK_SECRET: 'whsec_test' })
+  const id = await createBooking()
+  const { cookie, csrf } = await signIn()
+  const link = await (await linkApi.POST(req('/api/admin/payment-link', { method: 'POST', body: { id, kind: 'deposit' }, cookie, csrf }))).json()
+  const sessionId = [...store.db.payments.keys()][0]
+  const payload = JSON.stringify({ type: 'checkout.session.completed', data: { object: { id: sessionId, payment_status: 'paid', amount_total: link.amount_cents } } })
+  const send = (sig, body = payload) => webhookApi.POST(req('/api/stripe/webhook', { method: 'POST', body, origin: null, headers: { 'stripe-signature': sig } }))
+  assert.equal((await send('t=1,v1=00')).status, 400, 'signature fausse')
+  assert.equal((await send(signPayload(payload, 'autre_secret'))).status, 400, 'mauvais secret')
+  assert.equal((await send(signPayload(payload, 'whsec_test', Math.floor(Date.now() / 1000) - 3600))).status, 400, 'trop ancien')
+  assert.equal((await send(signPayload(payload, 'whsec_test'))).status, 200)
+  assert.equal((await send(signPayload(payload, 'whsec_test'))).status, 200, 'rejoué')
+  const b = store.db.bookings.get(id)
+  assert.equal(b.status, 'deposit_paid')
+  assert.equal(b.paid_cents, link.amount_cents, 'compté une seule fois')
+})
+
+test('verifyWebhook : plusieurs signatures v1 acceptées, en-tête absent refusé', () => {
+  const now = Date.now()
+  const h = signPayload('{}', 's', Math.floor(now / 1000))
+  assert.ok(verifyWebhook('{}', `${h},v1=abc`, 's', 300, now))
+  assert.ok(!verifyWebhook('{}', null, 's'))
+  assert.ok(!verifyWebhook('{"x":1}', h, 's', 300, now))
+})
+
+// ── Fiche, RGPD, tarifs ──────────────────────────────────────────────
+test('fiche : prix sur devis modifiable, prix du tableau non modifiable ; export et suppression', async () => {
+  const quoteId = await createBooking({ dropoff: 'Versailles 78000' })
+  const tableId = await createBooking({ phone: '+33 6 99 99 99 99' })
+  const { cookie, csrf } = await signIn()
+  const patch = (id, body) => bookingApi.PATCH(req(`/api/admin/booking?id=${id}`, { method: 'PATCH', body, cookie, csrf }))
+  assert.equal((await patch(quoteId, { price_cents: 18000 })).status, 200)
+  assert.equal(store.db.bookings.get(quoteId).price_cents, 18000)
+  assert.equal((await patch(tableId, { price_cents: 100 })).status, 400)
+  assert.equal((await patch(quoteId, { price_cents: -5 })).status, 400)
+  const exp = await bookingApi.GET(req(`/api/admin/booking?id=${quoteId}&export=1`, { cookie }))
+  assert.match(exp.headers.get('content-disposition'), /attachment; filename="reservation-/)
+  assert.equal((await exp.json()).booking.id, quoteId)
+  assert.equal((await bookingApi.DELETE(req(`/api/admin/booking?id=${quoteId}`, { method: 'DELETE', cookie, csrf }))).status, 200)
+  assert.equal(store.db.bookings.has(quoteId), false)
+  assert.equal((await bookingApi.GET(req('/api/admin/booking?id=pas-un-uuid', { cookie }))).status, 404)
+})
+
+test('liste : filtres par statut et par date validés', async () => {
+  await createBooking({ date: future(5) })
+  await createBooking({ date: future(40), phone: '+33 6 11 11 11 11' })
+  const { cookie } = await signIn()
+  const get = async (qs) => bookingApi && listApi.GET(req(`/api/admin/bookings${qs}`, { cookie }))
+  assert.equal((await (await get('')).json()).bookings.length, 2)
+  assert.equal((await (await get(`?from=${future(1)}&to=${future(20)}`)).json()).bookings.length, 1)
+  assert.equal((await (await get('?status=cancelled')).json()).bookings.length, 0)
+  assert.equal((await get('?status=autre')).status, 400)
+  assert.equal((await get('?from=hier')).status, 400)
+})
+
+test('tarifs : validation, historique, redéploiement via Deploy Hook (désactivé sans URL)', async () => {
+  const { cookie, csrf } = await signIn()
+  const put = (body) => ratesApi.PUT(req('/api/admin/rates', { method: 'PUT', body, cookie, csrf }))
+  assert.equal((await put({ ...DEFAULTS, rates: { ...DEFAULTS.rates, city: { ...DEFAULTS.rates.city, eco: -1 } } })).status, 400)
+  assert.equal((await put({ ...DEFAULTS, policy: { ...DEFAULTS.policy, depositPct: 150 } })).status, 400)
+  let res = await (await put(DEFAULTS)).json()
+  assert.equal(res.deploy.triggered, false)
+  setEnv({ VERCEL_DEPLOY_HOOK_URL: 'https://api.vercel.com/v1/integrations/deploy/xyz' })
+  const { cookie: c2, csrf: k2 } = await signIn()
+  res = await (await ratesApi.PUT(req('/api/admin/rates', { method: 'PUT', body: DEFAULTS, cookie: c2, csrf: k2 }))).json()
+  assert.equal(res.deploy.triggered, true)
+  assert.ok(calls.some(c => c.url.includes('deploy/xyz') && c.init.method === 'POST'))
+  assert.equal((await (await ratesApi.GET(req('/api/admin/rates', { cookie: c2 }))).json()).history.length, 2)
+  assert.ok(validateRates(DEFAULTS.rates).rates)
+})
+
+test('purge RGPD : demandes non suivies > 1 an, courses > 3 ans ; route protégée par CRON_SECRET', async () => {
+  const now = new Date()
+  const old = (d) => new Date(now - d * 864e5).toISOString()
+  assert.ok(shouldPurge({ status: 'new', created_at: old(400), ride_at: old(390) }, now))
+  assert.ok(!shouldPurge({ status: 'completed', created_at: old(400), ride_at: old(390) }, now))
+  assert.ok(shouldPurge({ status: 'completed', created_at: old(1200), ride_at: old(1100) }, now))
+  setEnv({ CRON_SECRET: 'cron-secret' })
+  const id = await createBooking()
+  Object.assign(store.db.bookings.get(id), { created_at: old(400), ride_at: old(390) })
+  await createBooking({ phone: '+33 6 22 22 22 22' })
+  assert.equal((await purgeApi.GET(req('/api/cron/purge'))).status, 401)
+  const res = await purgeApi.GET(req('/api/cron/purge', { headers: { authorization: 'Bearer cron-secret' } }))
+  assert.equal((await res.json()).deleted, 1)
+  assert.equal(store.db.bookings.size, 1)
+})
+
+// ── Indexation et en-têtes ───────────────────────────────────────────
+test('/admin et /api : non indexés (robots Disallow, noindex), hors sitemap, CSP stricte dédiée', () => {
+  const robots = robotsTxt()
+  assert.match(robots, /User-agent: \*\nAllow: \/\nDisallow: \/admin\nDisallow: \/api\//)
+  assert.doesNotMatch(sitemapXml('2026-01-01'), /\/admin|\/api\//)
+  const vercel = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'))
+  const block = (src) => Object.fromEntries(vercel.headers.find(h => h.source === src).headers.map(h => [h.key.toLowerCase(), h.value]))
+  const admin = block('/admin(.*)')
+  assert.equal(admin['x-robots-tag'], 'noindex, nofollow')
+  assert.equal(admin['cache-control'], 'no-store')
+  assert.match(admin['content-security-policy'], /default-src 'self'; script-src 'self'; style-src 'self'/)
+  assert.doesNotMatch(admin['content-security-policy'], /unsafe|\*/)
+  assert.equal(block('/api/(.*)')['x-robots-tag'], 'noindex, nofollow')
+  const html = readFileSync(new URL('../admin/index.html', import.meta.url), 'utf8')
+  assert.match(html, /<meta name="robots" content="noindex, nofollow"/)
+  assert.ok(vercel.crons.some(c => c.path === '/api/cron/purge'))
+  // aucun secret côté client : l'interface n'utilise que des appels /api
+  for (const f of ['admin/src/api.js', 'admin/src/App.jsx']) assert.doesNotMatch(readFileSync(new URL(`../${f}`, import.meta.url), 'utf8'), /sk_live|sk_test|whsec_|re_[A-Za-z0-9]{8}|process\.env/)
+})
+
+test('page /paiement-recu (retour Stripe) : noindex, CSS autorisé par son empreinte, sans script', async () => {
+  const { createHash } = await import('node:crypto')
+  const html = readFileSync(new URL('../public/paiement-recu.html', import.meta.url), 'utf8')
+  assert.match(html, /<meta name="robots" content="noindex, nofollow">/)
+  assert.doesNotMatch(html, /<script/)
+  const css = html.match(/<style>([^<]*)<\/style>/)[1]
+  const hash = `'sha256-${createHash('sha256').update(css).digest('base64')}'`
+  const vercel = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'))
+  const csp = vercel.headers.find(h => h.source === '/paiement-recu(.*)').headers.find(h => h.key === 'Content-Security-Policy').value
+  assert.ok(csp.includes(`style-src ${hash}`))
+  assert.doesNotMatch(sitemapXml('2026-01-01'), /paiement-recu/, 'hors sitemap')
+})

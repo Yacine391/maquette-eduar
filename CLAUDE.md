@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **CDG TRANSFERT VTC** — production website of a real client: private VTC chauffeur in Paris, airport transfers (CDG, Orly, Beauvais). Live at **https://cdgtransfertvtc.fr**.
 
-Pre-rendered multi-page React site, no backend: home + 7 service pages + 3 legal pages (`/mentions-legales`, `/confidentialite`, `/cgv`), each in 4 languages (44 URLs — French at the root, then `/en/…`, `/ru/…`, `/ro/…`), plus a blog (`/blog`, 10 categories, Markdown articles). Booking requests are sent by e-mail through EmailJS. Everything shown to visitors must be true: this is no longer a mockup.
+Pre-rendered multi-page React site (static), plus Vercel serverless functions for the private administration area (`/admin`, `/api` — see docs/admin.md): home + 7 service pages + 3 legal pages (`/mentions-legales`, `/confidentialite`, `/cgv`), each in 4 languages (44 URLs — French at the root, then `/en/…`, `/ru/…`, `/ro/…`), plus a blog (`/blog`, 10 categories, Markdown articles). Booking requests are sent by e-mail through EmailJS. Everything shown to visitors must be true: this is no longer a mockup.
 
 ## Deployment
 
@@ -178,10 +178,22 @@ index.html             template: charset, viewport, favicon, robots + <!--app-he
 - Recipient addresses and template contents live in the EmailJS dashboard, not in the code.
 - **Never send real booking e-mails while testing** without the owner's approval: intercept `api.emailjs.com` in the browser (e.g. Playwright `page.route`).
 
-## Payment (deposit) — future online payment with Stripe
+## Administration area (/admin) and API (/api) — see docs/admin.md
 
-- Today: no payment on the website. After validating the request, the chauffeur sends the deposit request (30 %, bank transfer or payment link); balance on board (cash or card) or full amount in advance. The CGV « 7. Paiement et facture » describe it in the 4 languages.
-- **Next step (not coded yet): Stripe online payment** taking either the 30 % deposit or the full price. Prepare it from `PAYMENT` in `src/constants/rates.js` (`depositRate`, `vatRate`) and the confirmed price — never from a client-side amount alone. Before going live: a server-side endpoint (Stripe secret key in Vercel environment variables, never in the repository or `dist/`), Stripe Checkout or Payment Element loaded only on the payment step, CSP update (`script-src` / `connect-src` / `frame-src` for `js.stripe.com`, `api.stripe.com`, `hooks.stripe.com`) checked in a browser, privacy policy (Stripe as a processor, link to its policy), CGV (online payment, refund of the deposit on free cancellation), tests and Lighthouse 100.
+- Vercel serverless functions in `api/` (Web `Request`/`Response` handlers, 10 functions — Hobby limit 12), shared code in `api/_lib/` (underscore = not a route): `store.js` (Neon Postgres via `DATABASE_URL`, or the in-memory store of the tests), `auth.js`, `booking-rules.js` (statuses, prices, amounts, mails, purge — pure, tested), `stripe.js`, `mail.js` (Resend), `actions.js`, `features.js`.
+- **Every feature whose key is missing is disabled cleanly** (503 + « non configuré » badge in the admin); the public site never depends on the API: the form posts to `/api/bookings` without waiting, EmailJS stays the reference.
+- Env vars (Vercel only, never in the code): `DATABASE_URL`, `ADMIN_EMAIL`, `ADMIN_PASSWORD_HASH` (`npm run admin:password`), `CRON_SECRET`, `VERCEL_DEPLOY_HOOK_URL`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `RESEND_API_KEY`, `MAIL_FROM`, optional `PUBLIC_SITE_URL`.
+- `/admin`: separate React app (`admin/`, `vite.admin.config.js`, built after the prerender into `dist/admin`), own CSP (`script-src 'self'; style-src 'self'`), `noindex` + `X-Robots-Tag`, `no-store`, `Disallow: /admin` and `/api/` in robots.txt, never in the sitemap. The public CSP header block is `/((?!admin|api/|paiement-recu).*)` and must stay the first `headers` entry (prerender rewrites its `style-src`).
+- Auth: one account, scrypt hash, session cookie `__Host-cdgtv_admin` (HttpOnly, Secure, SameSite=Strict, 8 h, only the SHA-256 of the token in DB), CSRF = site origin + `X-CSRF-Token`, 5 failures / IP / 15 min.
+- Statuses: new → confirmed (deposit requested) → deposit_paid → completed, or cancelled. Mails (FR if the request was in French, EN otherwise): payment link; completed → thanks + Google review link (once); cancelled → confirmation without review request, deposit refund mentioned if > 24 h before and a deposit was paid.
+- Stripe Checkout with `price_data`, amount computed server-side from the prices in DB (table trips recomputed at link time; quotes = price set in the record); webhook `checkout.session.completed` verified by signature, counted once. Return page `public/paiement-recu.html` (static, noindex, own CSP with the hash of its inline style — `npm test` checks it).
+- Rates: `src/constants/rates-data.json` = versioned defaults; the admin « Tarifs » page saves to DB (+ history) and calls the Deploy Hook; `scripts/sync-rates.mjs` (first step of `npm run build`) applies the DB rates to the build **only if every price cited in the texts still exists and the deposit / waiting values still match the texts** (`CONTENT_POLICY`), otherwise the build fails and Vercel keeps the previous deployment.
+- GDPR: daily Vercel Cron `/api/cron/purge` (new requests > 1 year, rides > 3 years), JSON export / deletion from the record, privacy policy lists Neon, Stripe, Resend and the admin session cookie.
+- Tests: `tests/admin.test.js` (no network: fake fetch, memory store). Never send real e-mails or payments while testing.
+
+## Payment (deposit)
+
+- Booking confirmed after a deposit of at least 30 % (bank transfer, or Stripe payment link sent from the admin area — card details only on Stripe's page, never on the site); balance on board (cash or card) or full amount in advance. The CGV « 7. Paiement et facture » describe it in the 4 languages.
 
 ## Audience measurement (Vercel Web Analytics, no cookie)
 
@@ -196,7 +208,7 @@ index.html             template: charset, viewport, favicon, robots + <!--app-he
 - **TODO légal : ajouter le médiateur de la consommation dès adhésion (obligatoire, art. L612-1 Code de la consommation).** Until then the CGV contain no mediator clause or name (checked by `npm test`); on adhesion, add the clause (name, website, address) to the CGV in the 4 languages and update the test.
 - Confirmed by the client in Nov. 2026 (no longer « à confirmer »): prices TTC with 10 % VAT, waiting at an address / hotel / station (20 min), no-show rule, deposit and payment means — see « Prices » and « Official client information ».
 - Third-party providers (EmailJS, Vercel, transfers outside the EU) are described with prudent wording and a link to their own privacy policy: never assert an unverified detail (location, DPF certification, retention period).
-- Privacy policy = what the site really does (no payment data collected on the site: the deposit is paid by bank transfer or a payment link sent by the chauffeur, outside the site): form fields (e-mail, passengers, bags, flight / train number optional), EmailJS, Gmail, Vercel, API Adresse, the anti-spam localStorage key (`RATE.key`, timestamps only, strictly necessary → exempt from consent). **No cookie, no analytics, no third-party script, no embedded map or video, self-hosted fonts → no consent banner.** Adding any tracker or third-party embed requires updating the policy and, if not exempt, a CNIL-compliant consent banner (refuse as easy as accept, nothing loaded before consent).
+- Privacy policy = what the site really does (no payment data collected on the site: the deposit is paid by bank transfer or a payment link sent by the chauffeur, outside the site): form fields (e-mail, passengers, bags, flight / train number optional), EmailJS, Gmail, Vercel, API Adresse, the anti-spam localStorage key (`RATE.key`, timestamps only, strictly necessary → exempt from consent). **No cookie for visitors (only the administrator's strictly necessary session cookie on /admin), no analytics, no third-party script, no embedded map or video, self-hosted fonts → no consent banner.** Adding any tracker or third-party embed requires updating the policy and, if not exempt, a CNIL-compliant consent banner (refuse as easy as accept, nothing loaded before consent).
 - Booking form: privacy notice + link under the submit button; only necessary fields are required; no pre-checked box; client summary e-mail sent only if an e-mail is given, without the phone number.
 - `npm test` (`tests/legal.test.js`) checks the 3 pages × 4 languages, mandatory content, sitemap, footer links, no tracker in `dist/`.
 

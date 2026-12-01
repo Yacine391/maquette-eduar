@@ -1,0 +1,16 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+  :focus-visible { outline: 2px solid #C5A059; outline-offset: 2px; }
+}
+@layer components {
+  .btn { @apply inline-flex items-center gap-2 rounded px-3 py-1.5 text-sm font-medium border border-divider bg-canvas-3 hover:border-gold transition-colors duration-300 disabled:opacity-40 disabled:cursor-not-allowed; }
+  .btn-gold { @apply bg-gold text-canvas border-gold hover:bg-gold-hover; }
+  .btn-danger { @apply border-red-800 text-red-300 hover:border-red-500; }
+  .input { @apply rounded border border-divider bg-canvas-2 px-2 py-1.5 text-sm text-offwhite; }
+  .card { @apply rounded-lg border border-divider bg-canvas-2 p-4; }
+  .label { @apply block text-xs uppercase tracking-wide text-silver mb-1; }
+}

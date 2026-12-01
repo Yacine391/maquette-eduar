@@ -242,7 +242,8 @@ test('sitemap.xml, robots.txt et llms.txt', () => {
     assert.ok(ALLOWED_BOTS.includes(bot))
     assert.ok(robots.includes(`User-agent: ${bot}\nAllow: /`), bot)
   }
-  assert.doesNotMatch(robots, /Disallow/)
+  // Seuls l'espace d'administration et l'API sont exclus
+  assert.deepEqual([...new Set(robots.match(/Disallow: \S+/g))], ['Disallow: /admin', 'Disallow: /api/'])
   assert.ok(robots.includes('Sitemap: https://cdgtransfertvtc.fr/sitemap.xml'))
   const llms = llmsTxt()
   assert.ok(llms.startsWith(`# ${BUSINESS.name}`))

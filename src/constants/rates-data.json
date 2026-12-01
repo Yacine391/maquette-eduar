@@ -1,0 +1,9 @@
+{
+  "rates": {
+    "airport":  { "business": 99,  "luxe": 170, "van": 130, "eco": 65 },
+    "city":     { "business": 65,  "luxe": 100, "van": 80,  "eco": 50 },
+    "beauvais": { "business": 200, "luxe": 300, "van": 250, "eco": 150 },
+    "hourly":   { "business": 70,  "luxe": 100, "van": 80,  "eco": 55 }
+  },
+  "policy": { "depositPct": 30, "airportWaitMin": 60, "otherWaitMin": 20 }
+}

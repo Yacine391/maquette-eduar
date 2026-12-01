@@ -134,6 +134,16 @@ export default function BookingModule({ t, lang }) {
     setSending(true)
     setEmailError(false)
 
+    // Enregistrement dans l'espace d'administration (/api/bookings), en plus
+    // de l'e-mail : sans attendre la réponse, une erreur ou une API désactivée
+    // ne change rien pour le visiteur (l'e-mail EmailJS reste la référence).
+    try {
+      fetch('/api/bookings', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
+        body: JSON.stringify({ ...form, flightNumber: flightValue, lang, elapsedMs: Date.now() - shownAt.current }),
+      }).catch(() => {})
+    } catch { /* fetch indisponible */ }
+
     const priceLabel = requestPrice()
 
     // Texte brut uniquement, longueurs limitées (aucun HTML venant du visiteur)

@@ -25,6 +25,9 @@ const URLS = {
   ban: 'https://adresse.data.gouv.fr',
   cnil: 'https://www.cnil.fr',
   cnilPlainte: 'https://www.cnil.fr/fr/plaintes',
+  neon: 'https://neon.tech/privacy-policy',
+  stripe: 'https://stripe.com/privacy',
+  resend: 'https://resend.com/legal/privacy-policy',
 }
 
 // Mesure d'audience (Vercel Web Analytics, sans cookie) : textes selon WEB_ANALYTICS
@@ -101,12 +104,15 @@ export default {
           `Google (messagerie Gmail de l’adresse ${BUSINESS.email}), qui reçoit ces e-mails. Politique : [policies.google.com/privacy](${URLS.google}).`,
           `${E.host.name} (hébergement du site, journaux techniques). Politique : [vercel.com/legal/privacy-policy](${URLS.vercel}) ; accord de traitement : [vercel.com/legal/dpa](${URLS.vercelDpa}).`,
           `API Adresse de la Base Adresse Nationale, service public de l’État français ([adresse.data.gouv.fr](${URLS.ban})) : pendant la saisie d’une adresse dans le formulaire, le texte saisi lui est envoyé pour proposer des suggestions. Aucune autre donnée du formulaire n’est transmise.`,
+          `Neon (base de données Postgres proposée par l’intermédiaire de ${E.host.name}), qui conserve les demandes de réservation et le suivi des courses pour l’espace d’administration de ${BUSINESS.name}. Politique : [neon.tech/privacy-policy](${URLS.neon}).`,
+          `Stripe, prestataire de paiement : lorsque nous vous envoyons un lien de paiement (acompte ou totalité), vous réglez sur la page sécurisée de Stripe ; nous lui transmettons votre e-mail, le montant et la référence de la course, et ne recevons jamais vos données bancaires. Politique : [stripe.com/privacy](${URLS.stripe}).`,
+          `Resend, prestataire d’envoi d’e-mails, qui achemine les e-mails envoyés par notre serveur (lien de paiement, confirmation d’annulation, remerciement après la course). Politique : [resend.com/legal/privacy-policy](${URLS.resend}).`,
           'Les autorités administratives ou judiciaires, uniquement sur demande légale.',
         ], after: [
-          'Aucun paiement en ligne n’est proposé sur le site et aucune donnée de paiement n’y est collectée : l’acompte de réservation est réglé par virement ou par un lien de paiement envoyé par le chauffeur, en dehors du site. Si un paiement en ligne est mis en place sur le site (par exemple avec Stripe), cette politique sera mise à jour avant sa mise en service.',
+          'Aucune donnée de paiement n’est saisie ni conservée sur le site : l’acompte de réservation (ou la totalité) est réglé par virement ou par un lien de paiement Stripe envoyé après la validation de votre demande ; la carte est saisie uniquement sur la page sécurisée de Stripe.',
         ] },
         { h2: 'Transferts hors de l’Union européenne', paras: [
-          `Certains prestataires (notamment ${E.host.name}, Google et EmailJS) peuvent traiter des données hors de l’Union européenne, en particulier aux États-Unis. Un tel transfert doit reposer sur l’une des garanties prévues par le RGPD : une décision d’adéquation de la Commission européenne, comme celle du 10 juillet 2023 relative au cadre de protection des données UE–États-Unis (Data Privacy Framework) pour les entreprises certifiées, ou les clauses contractuelles types adoptées par la Commission européenne.`,
+          `Certains prestataires (notamment ${E.host.name}, Google, EmailJS, Neon, Stripe et Resend) peuvent traiter des données hors de l’Union européenne, en particulier aux États-Unis. Un tel transfert doit reposer sur l’une des garanties prévues par le RGPD : une décision d’adéquation de la Commission européenne, comme celle du 10 juillet 2023 relative au cadre de protection des données UE–États-Unis (Data Privacy Framework) pour les entreprises certifiées, ou les clauses contractuelles types adoptées par la Commission européenne.`,
           `Les garanties retenues par chaque prestataire sont décrites dans sa politique de confidentialité (liens ci-dessus) ; la liste des entreprises certifiées est publiée sur [dataprivacyframework.gov](${URLS.dpf}).`,
         ] },
         { h2: 'Durées de conservation', list: [
@@ -116,6 +122,9 @@ export default {
           'Demandes d’exercice de droits : le temps de leur traitement, puis la durée de prescription applicable.',
           `Journaux techniques de l’hébergeur : durée limitée fixée par ${E.host.name}, selon sa politique de confidentialité.`,
           'Historique des e-mails chez EmailJS : selon les paramètres du compte et la politique d’EmailJS.',
+          'Base de données des réservations : suppression automatique des demandes non suivies d’une course après 1 an et des courses 3 ans après leur date.',
+          'Données de paiement chez Stripe : selon les obligations légales de Stripe et sa politique de confidentialité.',
+          'Historique des e-mails chez Resend : selon les paramètres du compte et la politique de Resend.',
           `Stockage local anti-spam du navigateur : 10 minutes (les dates d’envoi plus anciennes sont effacées à l’utilisation suivante).`,
         ], after: [
           'À l’issue de ces durées, les données sont supprimées ou anonymisées.',
@@ -127,7 +136,8 @@ export default {
         ] },
         ...(WEB_ANALYTICS ? [AUDIENCE.fr] : []),
         { h2: 'Cookies et traceurs', paras: [
-          `Le site ne dépose aucun cookie et n’utilise aucun traceur soumis à votre consentement : ${AUD.fr.cookie}pas de publicité, pas de réseau social intégré, pas de carte intégrée, aucun script tiers. Les polices de caractères sont hébergées sur le site lui-même. C’est pourquoi aucun bandeau de consentement n’est affiché.`,
+          `Le site public ne dépose aucun cookie et n’utilise aucun traceur soumis à votre consentement : ${AUD.fr.cookie}pas de publicité, pas de réseau social intégré, pas de carte intégrée, aucun script tiers. Les polices de caractères sont hébergées sur le site lui-même. C’est pourquoi aucun bandeau de consentement n’est affiché.`,
+          'Seul l’administrateur du site reçoit un cookie : lorsqu’il se connecte à l’espace d’administration (/admin), un cookie de session (« __Host-cdgtv_admin », HttpOnly, Secure, SameSite=Strict, 8 heures au plus) le garde connecté. Strictement nécessaire à ce service, il est exempté de consentement et n’est jamais déposé chez les visiteurs du site.',
           `Seul élément enregistré dans votre navigateur : lorsque vous envoyez une demande de réservation, la date et l’heure de cet envoi (sans aucune autre donnée) sont conservées dans le stockage local (« localStorage », clé « ${KEY} ») afin de limiter le formulaire à 3 demandes en 10 minutes et de le protéger contre les envois automatisés. Ce stockage, strictement nécessaire à la sécurité du service que vous demandez, est exempté de consentement (article 82 de la loi Informatique et Libertés). Il ne quitte jamais votre appareil et vous pouvez l’effacer à tout moment depuis les réglages de votre navigateur.`,
           'Les liens vers WhatsApp, Google ou d’autres sites ouvrent des services tiers, soumis à leurs propres politiques.',
         ] },
@@ -179,12 +189,15 @@ export default {
           `Google (Gmail mailbox ${BUSINESS.email}), which receives these e-mails. Policy: [policies.google.com/privacy](${URLS.google}).`,
           `${E.host.name} (website hosting, technical logs). Policy: [vercel.com/legal/privacy-policy](${URLS.vercel}); data processing agreement: [vercel.com/legal/dpa](${URLS.vercelDpa}).`,
           `API Adresse of the French National Address Database, a French government service ([adresse.data.gouv.fr](${URLS.ban})): while you type an address in the form, the text typed is sent to it to suggest addresses. No other form data is sent.`,
+          `Neon (Postgres database provided through ${E.host.name}), which stores booking requests and ride follow-up for the ${BUSINESS.name} administration area. Policy: [neon.tech/privacy-policy](${URLS.neon}).`,
+          `Stripe, payment provider: when we send you a payment link (deposit or full amount), you pay on Stripe’s secure page; we send Stripe your e-mail, the amount and the ride reference, and never receive your card details. Policy: [stripe.com/privacy](${URLS.stripe}).`,
+          `Resend, e-mail delivery provider, which delivers the e-mails sent by our server (payment link, cancellation confirmation, thank-you message after the ride). Policy: [resend.com/legal/privacy-policy](${URLS.resend}).`,
           'Administrative or judicial authorities, only upon a legal request.',
         ], after: [
-          'No online payment is offered on the website and no payment data is collected on it: the booking deposit is paid by bank transfer or through a payment link sent by the chauffeur, outside the website. If online payment is introduced on the website (for example with Stripe), this policy will be updated before it goes live.',
+          'No payment data is entered or stored on the website: the booking deposit (or the full amount) is paid by bank transfer or through a Stripe payment link sent once your request has been validated; card details are entered only on Stripe’s secure page.',
         ] },
         { h2: 'Transfers outside the European Union', paras: [
-          `Some providers (in particular ${E.host.name}, Google and EmailJS) may process data outside the European Union, notably in the United States. Such a transfer must rely on one of the safeguards provided by the GDPR: an adequacy decision of the European Commission, such as the decision of 10 July 2023 on the EU–U.S. Data Privacy Framework for certified companies, or the standard contractual clauses adopted by the European Commission.`,
+          `Some providers (in particular ${E.host.name}, Google, EmailJS, Neon, Stripe and Resend) may process data outside the European Union, notably in the United States. Such a transfer must rely on one of the safeguards provided by the GDPR: an adequacy decision of the European Commission, such as the decision of 10 July 2023 on the EU–U.S. Data Privacy Framework for certified companies, or the standard contractual clauses adopted by the European Commission.`,
           `The safeguards used by each provider are described in its privacy policy (links above); the list of certified companies is published on [dataprivacyframework.gov](${URLS.dpf}).`,
         ] },
         { h2: 'Retention periods', list: [
@@ -194,6 +207,9 @@ export default {
           'Requests to exercise your rights: the time needed to handle them, then the applicable limitation period.',
           `Host technical logs: limited period set by ${E.host.name}, according to its privacy policy.`,
           'E-mail history at EmailJS: according to the account settings and EmailJS’s policy.',
+          'Booking database: requests not followed by a ride are deleted automatically after 1 year, rides 3 years after their date.',
+          'Payment data at Stripe: according to Stripe’s legal obligations and privacy policy.',
+          'E-mail history at Resend: according to the account settings and Resend’s policy.',
           'Anti-spam local storage in your browser: 10 minutes (older send times are deleted at the next use).',
         ], after: [
           'At the end of these periods, the data is deleted or anonymised.',
@@ -205,7 +221,8 @@ export default {
         ] },
         ...(WEB_ANALYTICS ? [AUDIENCE.en] : []),
         { h2: 'Cookies and trackers', paras: [
-          `The website sets no cookie and uses no tracker requiring your consent: ${AUD.en.cookie}no advertising, no embedded social network or map, no third-party script. Fonts are hosted on the website itself. This is why no consent banner is displayed.`,
+          `The public website sets no cookie and uses no tracker requiring your consent: ${AUD.en.cookie}no advertising, no embedded social network or map, no third-party script. Fonts are hosted on the website itself. This is why no consent banner is displayed.`,
+          'Only the website administrator receives a cookie: when signing in to the administration area (/admin), a session cookie (“__Host-cdgtv_admin”, HttpOnly, Secure, SameSite=Strict, 8 hours at most) keeps them signed in. Strictly necessary for this service, it is exempt from consent and is never set for website visitors.',
           `The only item stored in your browser: when you send a booking request, the date and time of that request (and nothing else) are kept in local storage (“localStorage”, key “${KEY}”) to limit the form to 3 requests in 10 minutes and protect it against automated submissions. This storage is strictly necessary for the security of the service you request and is therefore exempt from consent (article 82 of the French Data Protection Act). It never leaves your device and you can clear it at any time in your browser settings.`,
           'Links to WhatsApp, Google or other websites open third-party services, subject to their own policies.',
         ] },
@@ -257,12 +274,15 @@ export default {
           `Google (почтовый ящик Gmail ${BUSINESS.email}), который получает эти письма. Политика: [policies.google.com/privacy](${URLS.google}).`,
           `${E.host.name} (хостинг сайта, технические журналы). Политика: [vercel.com/legal/privacy-policy](${URLS.vercel}); соглашение об обработке данных: [vercel.com/legal/dpa](${URLS.vercelDpa}).`,
           `API Adresse Национальной базы адресов, государственный сервис Франции ([adresse.data.gouv.fr](${URLS.ban})): при вводе адреса в форму введённый текст отправляется ему для подсказок. Другие данные формы не передаются.`,
+          `Neon (база данных Postgres, предоставляемая через ${E.host.name}), где хранятся заявки на бронирование и сведения о поездках для административного раздела ${BUSINESS.name}. Политика: [neon.tech/privacy-policy](${URLS.neon}).`,
+          `Stripe, платёжный сервис: когда мы отправляем вам ссылку на оплату (предоплата или вся сумма), вы платите на защищённой странице Stripe; мы передаём Stripe ваш e-mail, сумму и номер поездки и никогда не получаем данные вашей карты. Политика: [stripe.com/privacy](${URLS.stripe}).`,
+          `Resend, сервис отправки электронной почты, доставляющий письма с нашего сервера (ссылка на оплату, подтверждение отмены, благодарность после поездки). Политика: [resend.com/legal/privacy-policy](${URLS.resend}).`,
           'Административные или судебные органы — только по законному запросу.',
         ], after: [
-          'Онлайн-оплата на сайте не предусмотрена, платёжные данные на сайте не собираются: предоплата вносится банковским переводом или по ссылке на оплату, которую отправляет водитель, вне сайта. Если онлайн-оплата появится на сайте (например, через Stripe), политика будет обновлена до её запуска.',
+          'Платёжные данные на сайте не вводятся и не хранятся: предоплата (или вся сумма) вносится банковским переводом или по ссылке на оплату Stripe, отправляемой после согласования заявки; данные карты вводятся только на защищённой странице Stripe.',
         ] },
         { h2: 'Передача данных за пределы ЕС', paras: [
-          `Некоторые поставщики (в частности, ${E.host.name}, Google и EmailJS) могут обрабатывать данные за пределами Европейского союза, в частности в США. Такая передача должна основываться на одной из гарантий, предусмотренных GDPR: решении Европейской комиссии об адекватности, например решении от 10 июля 2023 года о Рамочной программе защиты данных ЕС–США (Data Privacy Framework) для сертифицированных компаний, или стандартных договорных положениях, утверждённых Европейской комиссией.`,
+          `Некоторые поставщики (в частности, ${E.host.name}, Google, EmailJS, Neon, Stripe и Resend) могут обрабатывать данные за пределами Европейского союза, в частности в США. Такая передача должна основываться на одной из гарантий, предусмотренных GDPR: решении Европейской комиссии об адекватности, например решении от 10 июля 2023 года о Рамочной программе защиты данных ЕС–США (Data Privacy Framework) для сертифицированных компаний, или стандартных договорных положениях, утверждённых Европейской комиссией.`,
           `Гарантии, применяемые каждым поставщиком, описаны в его политике конфиденциальности (ссылки выше); список сертифицированных компаний опубликован на [dataprivacyframework.gov](${URLS.dpf}).`,
         ] },
         { h2: 'Сроки хранения', list: [
@@ -272,6 +292,9 @@ export default {
           'Запросы об осуществлении прав: время их обработки, затем применимый срок исковой давности.',
           `Технические журналы хостинга: ограниченный срок, установленный ${E.host.name} согласно его политике конфиденциальности.`,
           'История писем в EmailJS: согласно настройкам аккаунта и политике EmailJS.',
+          'База данных бронирований: заявки без поездки автоматически удаляются через 1 год, поездки — через 3 года после их даты.',
+          'Платёжные данные в Stripe: согласно законным обязательствам и политике конфиденциальности Stripe.',
+          'История писем в Resend: согласно настройкам аккаунта и политике Resend.',
           'Локальное хранилище браузера для защиты от спама: 10 минут (более старые отметки удаляются при следующем использовании).',
         ], after: [
           'По истечении этих сроков данные удаляются или обезличиваются.',
@@ -283,7 +306,8 @@ export default {
         ] },
         ...(WEB_ANALYTICS ? [AUDIENCE.ru] : []),
         { h2: 'Cookie и трекеры', paras: [
-          `Сайт не устанавливает cookie и не использует трекеры, требующие согласия: ${AUD.ru.cookie}нет рекламы, встроенных соцсетей или карт, сторонних скриптов. Шрифты размещены на самом сайте. Поэтому баннер согласия не показывается.`,
+          `Публичный сайт не устанавливает cookie и не использует трекеры, требующие согласия: ${AUD.ru.cookie}нет рекламы, встроенных соцсетей или карт, сторонних скриптов. Шрифты размещены на самом сайте. Поэтому баннер согласия не показывается.`,
+          'Cookie получает только администратор сайта: при входе в административный раздел (/admin) сессионный cookie («__Host-cdgtv_admin», HttpOnly, Secure, SameSite=Strict, не более 8 часов) сохраняет вход. Он строго необходим для этой услуги, не требует согласия и никогда не устанавливается посетителям сайта.',
           `Единственное, что сохраняется в браузере: при отправке заявки дата и время отправки (без каких-либо других данных) записываются в локальное хранилище («localStorage», ключ «${KEY}»), чтобы ограничить форму тремя заявками за 10 минут и защитить её от автоматических отправок. Это хранилище строго необходимо для безопасности запрошенной вами услуги и не требует согласия (статья 82 французского закона «Об информатике и свободах»). Оно не покидает ваше устройство, и вы можете очистить его в настройках браузера.`,
           'Ссылки на WhatsApp, Google и другие сайты ведут к сторонним сервисам со своими политиками.',
         ] },
@@ -335,12 +359,15 @@ export default {
           `Google (căsuța Gmail ${BUSINESS.email}), care primește aceste e-mailuri. Politica: [policies.google.com/privacy](${URLS.google}).`,
           `${E.host.name} (găzduirea site-ului, jurnale tehnice). Politica: [vercel.com/legal/privacy-policy](${URLS.vercel}); acordul de prelucrare: [vercel.com/legal/dpa](${URLS.vercelDpa}).`,
           `API Adresse a Bazei Naționale de Adrese, serviciu public al statului francez ([adresse.data.gouv.fr](${URLS.ban})): în timp ce tastați o adresă în formular, textul introdus îi este trimis pentru sugestii. Nicio altă dată din formular nu este transmisă.`,
+          `Neon (bază de date Postgres oferită prin ${E.host.name}), care păstrează cererile de rezervare și urmărirea curselor pentru zona de administrare ${BUSINESS.name}. Politica: [neon.tech/privacy-policy](${URLS.neon}).`,
+          `Stripe, furnizor de plăți: când vă trimitem un link de plată (avans sau suma întreagă), plătiți pe pagina securizată Stripe; îi transmitem e-mailul dumneavoastră, suma și referința cursei și nu primim niciodată datele cardului. Politica: [stripe.com/privacy](${URLS.stripe}).`,
+          `Resend, furnizor de trimitere a e-mailurilor, care livrează e-mailurile trimise de serverul nostru (link de plată, confirmarea anulării, mulțumiri după cursă). Politica: [resend.com/legal/privacy-policy](${URLS.resend}).`,
           'Autoritățile administrative sau judiciare, doar la cerere legală.',
         ], after: [
-          'Site-ul nu oferă plată online și nu colectează date de plată: avansul rezervării se plătește prin transfer bancar sau printr-un link de plată trimis de șofer, în afara site-ului. Dacă plata online va fi introdusă pe site (de exemplu prin Stripe), această politică va fi actualizată înainte de lansare.',
+          'Pe site nu se introduc și nu se păstrează date de plată: avansul (sau suma întreagă) se plătește prin transfer bancar sau printr-un link de plată Stripe trimis după validarea cererii; datele cardului se introduc doar pe pagina securizată Stripe.',
         ] },
         { h2: 'Transferuri în afara Uniunii Europene', paras: [
-          `Unii furnizori (în special ${E.host.name}, Google și EmailJS) pot prelucra date în afara Uniunii Europene, mai ales în Statele Unite. Un astfel de transfer trebuie să se bazeze pe una dintre garanțiile prevăzute de GDPR: o decizie de adecvare a Comisiei Europene, precum cea din 10 iulie 2023 privind Cadrul UE–SUA de protecție a datelor (Data Privacy Framework) pentru companiile certificate, sau clauzele contractuale standard adoptate de Comisia Europeană.`,
+          `Unii furnizori (în special ${E.host.name}, Google, EmailJS, Neon, Stripe și Resend) pot prelucra date în afara Uniunii Europene, mai ales în Statele Unite. Un astfel de transfer trebuie să se bazeze pe una dintre garanțiile prevăzute de GDPR: o decizie de adecvare a Comisiei Europene, precum cea din 10 iulie 2023 privind Cadrul UE–SUA de protecție a datelor (Data Privacy Framework) pentru companiile certificate, sau clauzele contractuale standard adoptate de Comisia Europeană.`,
           `Garanțiile folosite de fiecare furnizor sunt descrise în politica sa de confidențialitate (linkurile de mai sus); lista companiilor certificate este publicată pe [dataprivacyframework.gov](${URLS.dpf}).`,
         ] },
         { h2: 'Durate de păstrare', list: [
@@ -350,6 +377,9 @@ export default {
           'Cereri de exercitare a drepturilor: timpul necesar soluționării, apoi termenul de prescripție aplicabil.',
           `Jurnalele tehnice ale furnizorului de găzduire: o durată limitată stabilită de ${E.host.name}, conform politicii sale de confidențialitate.`,
           'Istoricul e-mailurilor la EmailJS: în funcție de setările contului și de politica EmailJS.',
+          'Baza de date a rezervărilor: cererile neurmate de o cursă se șterg automat după 1 an, cursele la 3 ani după data lor.',
+          'Datele de plată la Stripe: conform obligațiilor legale și politicii de confidențialitate Stripe.',
+          'Istoricul e-mailurilor la Resend: în funcție de setările contului și de politica Resend.',
           'Stocarea locală anti-spam din browser: 10 minute (datele de trimitere mai vechi sunt șterse la următoarea utilizare).',
         ], after: [
           'La sfârșitul acestor durate, datele sunt șterse sau anonimizate.',
@@ -361,7 +391,8 @@ export default {
         ] },
         ...(WEB_ANALYTICS ? [AUDIENCE.ro] : []),
         { h2: 'Cookie-uri și trackere', paras: [
-          `Site-ul nu plasează niciun cookie și nu folosește trackere supuse consimțământului: ${AUD.ro.cookie}fără publicitate, fără rețele sociale sau hărți integrate, fără scripturi terțe. Fonturile sunt găzduite pe site. De aceea nu este afișat niciun banner de consimțământ.`,
+          `Site-ul public nu plasează niciun cookie și nu folosește trackere supuse consimțământului: ${AUD.ro.cookie}fără publicitate, fără rețele sociale sau hărți integrate, fără scripturi terțe. Fonturile sunt găzduite pe site. De aceea nu este afișat niciun banner de consimțământ.`,
+          'Doar administratorul site-ului primește un cookie: la conectarea în zona de administrare (/admin), un cookie de sesiune („__Host-cdgtv_admin”, HttpOnly, Secure, SameSite=Strict, cel mult 8 ore) îl menține conectat. Strict necesar acestui serviciu, este scutit de consimțământ și nu este plasat niciodată vizitatorilor site-ului.',
           `Singurul element salvat în browser: când trimiteți o cerere de rezervare, data și ora trimiterii (fără nicio altă dată) sunt păstrate în stocarea locală („localStorage”, cheia „${KEY}”) pentru a limita formularul la 3 cereri în 10 minute și a-l proteja de trimiterile automate. Această stocare este strict necesară securității serviciului solicitat și este scutită de consimțământ (articolul 82 din legea franceză privind informatica și libertățile). Nu părăsește niciodată dispozitivul și o puteți șterge oricând din setările browserului.`,
           'Linkurile către WhatsApp, Google sau alte site-uri deschid servicii terțe, supuse propriilor politici.',
         ] },

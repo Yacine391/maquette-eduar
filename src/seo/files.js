@@ -69,8 +69,9 @@ ${items}
 export const ALLOWED_BOTS = ['Googlebot', 'Bingbot', 'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'ClaudeBot', 'Google-Extended']
 
 export function robotsTxt() {
-  const groups = ['*', ...ALLOWED_BOTS].map(ua => `User-agent: ${ua}\nAllow: /`)
-  return `# ${BUSINESS.name} — tout le site est ouvert aux moteurs de recherche et aux robots d'IA\n\n${groups.join('\n\n')}\n\nSitemap: ${SITE}/sitemap.xml\n`
+  // L'espace d'administration et l'API ne sont pas à indexer (aussi en noindex)
+  const groups = ['*', ...ALLOWED_BOTS].map(ua => `User-agent: ${ua}\nAllow: /\nDisallow: /admin\nDisallow: /api/`)
+  return `# ${BUSINESS.name} — site public ouvert aux moteurs de recherche et aux robots d'IA (sauf l'administration)\n\n${groups.join('\n\n')}\n\nSitemap: ${SITE}/sitemap.xml\n`
 }
 
 export function llmsTxt() {
