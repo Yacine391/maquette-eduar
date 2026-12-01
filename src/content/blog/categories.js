@@ -101,7 +101,7 @@ export const CATEGORIES = [
     intro: [
       'Paris accueille chaque année de nombreux salons et congrès, au parc des expositions de la porte de Versailles, à Paris Nord Villepinte près de Roissy ou au Palais des Congrès. Le quartier d’affaires de La Défense, les sièges sociaux du centre de Paris et les aéroports forment un réseau de trajets que les voyageurs professionnels parcourent souvent dans la même journée.',
       'Cette rubrique s’adresse aux personnes qui se déplacent pour leur travail et à celles qui organisent les déplacements d’une équipe ou de clients. Vous y trouverez des repères de temps de trajet entre les principaux lieux d’affaires, des conseils pour enchaîner plusieurs rendez-vous, pour accueillir un client à sa descente d’avion ou pour organiser les transferts d’une délégation pendant un salon.',
-      'Pour une journée de rendez-vous, la mise à disposition d’un chauffeur permet de garder le même véhicule du matin au soir ; son prix est établi sur devis. Les transferts entre Paris et les aéroports CDG et Orly figurent dans le tableau des tarifs du site, avec des tarifs indicatifs confirmés avant la course.',
+      'Pour une journée de rendez-vous, la mise à disposition d’un chauffeur permet de garder le même véhicule du matin au soir ; elle est facturée à l’heure selon le véhicule, avec un minimum de 3 heures et 20 km inclus par heure réservée. Les transferts entre Paris et les aéroports CDG et Orly figurent dans le tableau des tarifs du site, avec des tarifs indicatifs confirmés avant la course.',
     ],
   },
   {
