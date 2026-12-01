@@ -99,4 +99,8 @@ test('code : aucun attribut style inline, liens target="_blank" protégés, secr
   // Aucune clé secrète côté client : seuls les identifiants publics EmailJS
   const ej = read('src/config/emailjs.js')
   assert.doesNotMatch(ej, /private|secret|accessToken/i)
+  // Compte EmailJS du client (identifiants publics)
+  for (const id of ["'service_cdgvtc'", "'template_admin'", "'template_client'", "'PHe3snTsNP8heLIKJ'"]) assert.ok(ej.includes(id), id)
+  // Récapitulatif client : sans le téléphone
+  assert.match(read('src/components/BookingModule/index.jsx'), /const \{ client_phone, \.\.\.clientParams \} = templateParams/)
 })
