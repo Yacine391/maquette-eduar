@@ -31,7 +31,7 @@ import DEFAULTS from '../src/constants/rates-data.json' with { type: 'json' }
 const ORIGIN = 'https://cdgtransfertvtc.fr'
 const PASSWORD = 'motdepasse-de-test-123'
 const HASH = hashPassword(PASSWORD)
-const ENV_KEYS = ['DATABASE_URL', 'ADMIN_EMAIL', 'ADMIN_PASSWORD_HASH', 'STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET', 'RESEND_API_KEY', 'MAIL_FROM', 'VERCEL_DEPLOY_HOOK_URL', 'CRON_SECRET', 'VERCEL_URL']
+const ENV_KEYS = ['DATABASE_URL', 'ADMIN_EMAIL', 'ADMIN_PASSWORD_HASH', 'STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET', 'RESEND_API_KEY', 'MAIL_FROM', 'VERCEL_DEPLOY_HOOK_URL', 'CRON_SECRET', 'VERCEL_URL', 'VERCEL_BRANCH_URL']
 const realFetch = globalThis.fetch
 let store, calls
 
@@ -419,4 +419,11 @@ test('page /paiement-recu (retour Stripe) : noindex, CSS autorisé par son empre
   const csp = vercel.headers.find(h => h.source === '/paiement-recu(.*)').headers.find(h => h.key === 'Content-Security-Policy').value
   assert.ok(csp.includes(`style-src ${hash}`))
   assert.doesNotMatch(sitemapXml('2026-01-01'), /paiement-recu/, 'hors sitemap')
+})
+
+test('origines autorisées : site, www, URL du déploiement et URL de branche Vercel ; autres refusées', async () => {
+  const { allowedOrigins } = await import('../api/_lib/http.js')
+  const list = allowedOrigins({ VERCEL_URL: 'cdgtransfertvtc-abc.vercel.app', VERCEL_BRANCH_URL: 'cdgtransfertvtc-git-x.vercel.app' })
+  for (const o of ['https://cdgtransfertvtc.fr', 'https://www.cdgtransfertvtc.fr', 'https://cdgtransfertvtc-abc.vercel.app', 'https://cdgtransfertvtc-git-x.vercel.app']) assert.ok(list.has(o), o)
+  assert.ok(!list.has('https://evil.vercel.app'))
 })

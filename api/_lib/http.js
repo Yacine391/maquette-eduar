@@ -32,10 +32,12 @@ export async function readJson(request, max = 64 * 1024) {
 }
 
 // Origines autorisées à appeler l'API en écriture : le site (avec ou sans
-// www) et le déploiement courant de Vercel (aperçus).
+// www) et, sur un aperçu Vercel, l'URL du déploiement et celle de la branche.
 export function allowedOrigins(env = process.env) {
   const list = new Set([SITE, SITE.replace('://', '://www.')])
+  // Aperçus Vercel : URL du déploiement et URL stable de la branche
   if (env.VERCEL_URL) list.add(`https://${env.VERCEL_URL}`)
+  if (env.VERCEL_BRANCH_URL) list.add(`https://${env.VERCEL_BRANCH_URL}`)
   if (env.ADMIN_EXTRA_ORIGIN) list.add(env.ADMIN_EXTRA_ORIGIN.replace(/\/$/, ''))
   return list
 }
