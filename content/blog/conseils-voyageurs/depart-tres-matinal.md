@@ -79,7 +79,7 @@ Un départ matinal avec des enfants demande encore plus de préparation : habill
 
 ## En cas d’imprévu la veille
 
-Si votre vol est annulé ou déplacé la veille, prévenez-nous au plus tôt : l’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement de l’acompte ; à moins de 24 h, la course est due à 100 %. Une modification d’horaire est acceptée sous réserve de disponibilité. Notre article sur l’[annulation et la modification d’une réservation](/blog/conseils-voyageurs/annuler-modifier-reservation) détaille ces règles.
+Si votre vol est annulé ou déplacé la veille, prévenez-nous au plus tôt : l’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement intégral des sommes versées (acompte ou paiement total) ; à moins de 24 h, la course est due à 100 %. Une modification d’horaire est acceptée sous réserve de disponibilité. Notre article sur l’[annulation et la modification d’une réservation](/blog/conseils-voyageurs/annuler-modifier-reservation) détaille ces règles.
 
 ## Un exemple de calcul
 

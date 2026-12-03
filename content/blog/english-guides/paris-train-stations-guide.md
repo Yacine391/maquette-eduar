@@ -78,7 +78,7 @@ For one or two travellers, a Mercedes E-Class or a Tesla is enough. For a family
 
 ## Booking
 
-Book online, by phone or on WhatsApp with your name, phone number with country code, train number, the station and your destination. The booking is confirmed once a 30% deposit is paid, by bank transfer or through a payment link sent by the chauffeur; the balance is paid on board in cash or by card, or in full in advance. Free cancellation is possible up to 24 hours before pick-up, with the deposit refunded. See our guide on [the cancellation policy](/blog/english-guides/cancellation-policy-explained).
+Book online, by phone or on WhatsApp with your name, phone number with country code, train number, the station and your destination. The booking is confirmed once a 30% deposit is paid, by bank transfer or through a payment link sent by the chauffeur; the balance is paid on board in cash or by card, or in full in advance. Free cancellation is possible up to 24 hours before pick-up, with a full refund of the amounts paid (deposit or full payment). See our guide on [the cancellation policy](/blog/english-guides/cancellation-policy-explained).
 
 ## A worked example
 

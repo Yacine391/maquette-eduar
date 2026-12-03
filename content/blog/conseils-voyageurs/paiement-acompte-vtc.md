@@ -17,8 +17,8 @@ faq:
     answer: "Par virement bancaire ou par un lien de paiement envoyé par le chauffeur après la validation de votre demande."
   - question: "Comment régler le solde ?"
     answer: "À bord, en espèces ou par carte bancaire, à la fin de la course. Vous pouvez aussi payer la totalité à l’avance."
-  - question: "L’acompte est-il remboursé si j’annule ?"
-    answer: "Oui, en cas d’annulation gratuite, c’est-à-dire jusqu’à 24 h avant la prise en charge. À moins de 24 h, la course est due à 100 %."
+  - question: "Suis-je remboursé si j’annule ?"
+    answer: "Oui, à 100 % — acompte ou paiement total — si vous annulez au moins 24 h avant la prise en charge. À moins de 24 h, aucun remboursement : la course est due à 100 %."
 ---
 
 Une réservation est confirmée après le paiement d’un acompte d’au moins 30 % du prix, par virement ou par un lien de paiement envoyé par le chauffeur après la validation de votre demande. Le solde se règle à bord, en espèces ou par carte bancaire, ou la totalité peut être payée à l’avance. Tous les prix sont TTC, TVA 10 % incluse, et une facture est fournie pour chaque course.
@@ -76,7 +76,7 @@ Une facture est fournie pour chaque course ; elle mentionne le prix TTC et la TV
 
 ## Annulation et remboursement
 
-L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge : l’acompte versé est alors remboursé. À moins de 24 h, la course est due à 100 %. Si la course ne peut pas être assurée de notre fait, elle n’est pas facturée et l’acompte est remboursé. Ces règles figurent dans les [conditions générales de vente](/cgv) et sont détaillées dans notre article sur l’[annulation et la modification d’une réservation](/blog/conseils-voyageurs/annuler-modifier-reservation).
+L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge : les sommes versées (acompte ou paiement total) sont alors remboursées à 100 %. À moins de 24 h, aucun remboursement n’est possible, même si vous avez payé la totalité à l’avance : la course est due à 100 %. Si la course ne peut pas être assurée de notre fait, elle n’est pas facturée et l’acompte est remboursé. Ces règles figurent dans les [conditions générales de vente](/cgv) et sont détaillées dans notre article sur l’[annulation et la modification d’une réservation](/blog/conseils-voyageurs/annuler-modifier-reservation).
 
 ## Pour aller plus loin
 
@@ -105,4 +105,4 @@ Notez les réponses : elles vous éviteront toute surprise le jour du trajet.
 - Réservation confirmée après un acompte d’au moins 30 %, par virement ou lien de paiement.
 - Solde à bord en espèces ou par carte, ou totalité à l’avance.
 - Prix TTC, TVA 10 % incluse, péages inclus ; une facture pour chaque course.
-- Annulation gratuite jusqu’à 24 h avant, avec remboursement de l’acompte.
+- Annulation gratuite jusqu’à 24 h avant, avec remboursement intégral des sommes versées (acompte ou paiement total).

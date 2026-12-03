@@ -61,7 +61,7 @@ Si votre entreprise préfère un seul paiement, réglez la totalité à l’avan
 
 ## Annulation et modification
 
-L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement de l’acompte. À moins de 24 h, la course est due à 100 %. Pour un voyageur d’affaires, dont les agendas bougent souvent, prévenez dès qu’une réunion est déplacée : une modification est acceptée sous réserve de disponibilité, et le prix est alors confirmé à nouveau.
+L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement intégral des sommes versées (acompte ou paiement total). À moins de 24 h, la course est due à 100 %. Pour un voyageur d’affaires, dont les agendas bougent souvent, prévenez dès qu’une réunion est déplacée : une modification est acceptée sous réserve de disponibilité, et le prix est alors confirmé à nouveau.
 
 Ces règles figurent dans les [conditions générales de vente](/cgv).
 
@@ -105,4 +105,4 @@ Quand un assistant réserve pour un collègue, précisez qui reçoit la facture 
 - Une facture est fournie pour chaque course, avec le prix TTC et la TVA à 10 %.
 - Indiquez la raison sociale, l’adresse de facturation et, si besoin, le numéro de TVA dès la réservation.
 - Conservez la preuve de l’acompte et du solde, ou payez la totalité à l’avance.
-- Annulation gratuite jusqu’à 24 h avant, avec remboursement de l’acompte.
+- Annulation gratuite jusqu’à 24 h avant, avec remboursement intégral des sommes versées (acompte ou paiement total).

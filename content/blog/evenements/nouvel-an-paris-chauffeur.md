@@ -80,7 +80,7 @@ Pour découvrir Paris illuminé pendant les fêtes, voyez aussi notre article su
 
 Réservez par le formulaire du site, par téléphone ou par WhatsApp, avec les adresses, les horaires et le nombre de passagers. La réservation est confirmée après le paiement d’un acompte de 30 % ; le solde se règle à bord en espèces ou par carte, ou la totalité à l’avance. Une facture est fournie.
 
-L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement de l’acompte ; à moins de 24 h, la course est due à 100 %. Pour une soirée du 31 décembre, décidez donc au plus tard le 30 au soir si vos plans changent.
+L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement intégral des sommes versées (acompte ou paiement total) ; à moins de 24 h, la course est due à 100 %. Pour une soirée du 31 décembre, décidez donc au plus tard le 30 au soir si vos plans changent.
 
 ## Quelques conseils pour la nuit
 

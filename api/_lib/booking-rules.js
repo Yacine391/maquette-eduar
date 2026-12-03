@@ -3,7 +3,7 @@
 // montants Stripe (acompte ou solde), date de la course (heure de Paris),
 // e-mails à envoyer après un changement de statut, purge RGPD.
 // ────────────────────────────────────────────────────────────────────
-import { checkBooking, cleanText, LIMITS } from '../../src/utils/bookingGuard.js'
+import { checkBooking, cleanText, LIMITS, animalSummary, wheelchairSummary, minorSummary } from '../../src/utils/bookingGuard.js'
 import { detectZone } from '../../src/utils/priceZone.js'
 
 export const STATUSES = ['new', 'confirmed', 'deposit_paid', 'completed', 'cancelled']
@@ -71,6 +71,9 @@ export function parseBookingRequest(body, now = new Date()) {
     pickup: body.pickup, dropoff: body.dropoff, flightNumber: body.flightNumber ?? '',
     vehicleId: body.vehicleId, childSeats: String(body.childSeats ?? '0'),
     passengers: String(body.passengers ?? '1'), luggage: String(body.luggage ?? '0'),
+    // Besoins particuliers (facultatifs, Non par défaut)
+    pet: body.pet ?? 'no', petAssist: body.petAssist ?? 'no', petType: body.petType ?? '', petCarrier: body.petCarrier ?? '',
+    wheelchair: body.wheelchair ?? 'no', minor: body.minor ?? 'no', minorAge: body.minorAge ?? '',
   }
   // checkBooking compare la date à l'heure locale : marge de 14 h pour le
   // décalage entre le serveur (UTC) et les fuseaux des visiteurs
@@ -92,6 +95,8 @@ export function parseBookingRequest(body, now = new Date()) {
       vehicle: form.vehicleId,
       passengers: Number(form.passengers), luggage: Number(form.luggage), child_seats: Number(form.childSeats),
       zone: detectZone(form.pickup, form.dropoff),
+      // Mêmes textes que les paramètres EmailJS (animal, wheelchair, unaccompanied_minor)
+      animal: animalSummary(form), wheelchair: wheelchairSummary(form), unaccompanied_minor: minorSummary(form),
     },
   }
 }

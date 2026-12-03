@@ -95,7 +95,7 @@ Si vous accompagnez un client étranger, la mise à disposition permet de le pre
 
 ## Réserver
 
-Réservez par le formulaire du site, par téléphone ou par WhatsApp, en indiquant l’heure de début, le nombre d’heures souhaité et vos étapes principales. La réservation est confirmée après le paiement d’un acompte de 30 % ; le solde se règle à bord en espèces ou par carte, ou la totalité à l’avance. Une facture est fournie pour chaque prestation. L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement de l’acompte.
+Réservez par le formulaire du site, par téléphone ou par WhatsApp, en indiquant l’heure de début, le nombre d’heures souhaité et vos étapes principales. La réservation est confirmée après le paiement d’un acompte de 30 % ; le solde se règle à bord en espèces ou par carte, ou la totalité à l’avance. Une facture est fournie pour chaque prestation. L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement intégral des sommes versées (acompte ou paiement total).
 
 ## À retenir
 

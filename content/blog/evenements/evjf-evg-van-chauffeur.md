@@ -100,7 +100,7 @@ Si le groupe se partage les frais, l’organisateur peut payer la totalité à l
 
 ## Réserver
 
-Réservez dès que la date est fixée, surtout pour un samedi au printemps ou en été. Indiquez la date, le nombre de participants, le programme et les adresses. La réservation est confirmée après le paiement d’un acompte de 30 % ; le solde se règle à bord en espèces ou par carte, ou la totalité à l’avance. Une facture est fournie. L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement de l’acompte.
+Réservez dès que la date est fixée, surtout pour un samedi au printemps ou en été. Indiquez la date, le nombre de participants, le programme et les adresses. La réservation est confirmée après le paiement d’un acompte de 30 % ; le solde se règle à bord en espèces ou par carte, ou la totalité à l’avance. Une facture est fournie. L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement intégral des sommes versées (acompte ou paiement total).
 
 ## Un exemple de journée
 

@@ -79,7 +79,7 @@ Si vous arrivez par avion le jour du concert, le chauffeur suit votre vol en tem
 
 ## Réserver
 
-Réservez dès que vous avez vos billets, en indiquant la salle, l’heure d’ouverture des portes, le nombre de passagers et l’adresse de retour. La réservation est confirmée après le paiement d’un acompte de 30 % ; le solde se règle à bord en espèces ou par carte, ou la totalité à l’avance. L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement de l’acompte. Une facture est fournie pour chaque course.
+Réservez dès que vous avez vos billets, en indiquant la salle, l’heure d’ouverture des portes, le nombre de passagers et l’adresse de retour. La réservation est confirmée après le paiement d’un acompte de 30 % ; le solde se règle à bord en espèces ou par carte, ou la totalité à l’avance. L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement intégral des sommes versées (acompte ou paiement total). Une facture est fournie pour chaque course.
 
 ## Quelques précautions pour la soirée
 

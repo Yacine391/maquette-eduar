@@ -92,7 +92,7 @@ Notre article sur les [rendez-vous enchaînés](/blog/voyages-affaires/rendez-vo
 
 ## Facture et paiement
 
-Une facture est fournie pour chaque course. Indiquez lors de la réservation les coordonnées de facturation de votre entreprise ; notre article sur la [facture au nom de la société](/blog/voyages-affaires/facture-societe-note-de-frais-vtc) donne quelques conseils. Le solde se règle à bord en espèces ou par carte, ou la totalité à l’avance : si votre client ne doit rien régler, précisez-le et payez la totalité à l’avance. L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement de l’acompte.
+Une facture est fournie pour chaque course. Indiquez lors de la réservation les coordonnées de facturation de votre entreprise ; notre article sur la [facture au nom de la société](/blog/voyages-affaires/facture-societe-note-de-frais-vtc) donne quelques conseils. Le solde se règle à bord en espèces ou par carte, ou la totalité à l’avance : si votre client ne doit rien régler, précisez-le et payez la totalité à l’avance. L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement intégral des sommes versées (acompte ou paiement total).
 
 ## Un exemple de déroulement
 

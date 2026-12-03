@@ -76,7 +76,7 @@ Le Stade de France n’est pas la seule grande salle de la région. Pour l’Acc
 
 ## Réserver
 
-Réservez dès que vous avez vos billets : les soirs de grand concert, les véhicules sont très demandés. Indiquez le nom de l’événement, l’heure d’ouverture des portes, le nombre de passagers et l’adresse de retour. La réservation est confirmée après le paiement d’un acompte de 30 % ; le solde se règle à bord en espèces ou par carte, ou la totalité à l’avance. L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement de l’acompte.
+Réservez dès que vous avez vos billets : les soirs de grand concert, les véhicules sont très demandés. Indiquez le nom de l’événement, l’heure d’ouverture des portes, le nombre de passagers et l’adresse de retour. La réservation est confirmée après le paiement d’un acompte de 30 % ; le solde se règle à bord en espèces ou par carte, ou la totalité à l’avance. L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement intégral des sommes versées (acompte ou paiement total).
 
 ## Avant de partir : la check-list
 

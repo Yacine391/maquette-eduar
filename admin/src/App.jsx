@@ -124,6 +124,21 @@ function useBookings(params, refresh) {
   return data
 }
 
+// Besoins particuliers signalés (animal, fauteuil, mineur) : libellés courts
+function SpecialNeeds({ b }) {
+  const items = [
+    b.animal && b.animal !== 'Non' && ['Animal', b.animal],
+    b.wheelchair === 'Oui' && ['Fauteuil', 'Fauteuil roulant pliant'],
+    b.unaccompanied_minor && b.unaccompanied_minor !== 'Non' && ['Mineur seul', b.unaccompanied_minor],
+  ].filter(Boolean)
+  if (!items.length) return null
+  return (
+    <span className="ml-1 inline-flex flex-wrap gap-1 align-middle">
+      {items.map(([label, title]) => <span key={label} title={title} className="rounded bg-gold/15 text-gold-light px-1 text-[10px]">{label}</span>)}
+    </span>
+  )
+}
+
 function StatusBadge({ s }) {
   return <span className={`inline-block rounded border px-1.5 text-xs ${STATUS_COLOR[s]}`}>{STATUS_LABEL[s]}</span>
 }
@@ -159,7 +174,7 @@ function BookingList({ onOpen, refresh }) {
                   <td className="py-2 pr-3 whitespace-nowrap">{dFr(b.ride_date)} {b.ride_time}</td>
                   <td className="pr-3">{b.name}<br /><span className="text-silver">{b.phone}</span></td>
                   <td className="pr-3">{b.pickup} → {b.dropoff}</td>
-                  <td className="pr-3">{VEHICLE_LABEL[b.vehicle]}</td>
+                  <td className="pr-3">{VEHICLE_LABEL[b.vehicle]}<SpecialNeeds b={b} /></td>
                   <td className="pr-3 whitespace-nowrap">{euros(b.price_cents)}</td>
                   <td className="pr-3"><StatusBadge s={b.status} /></td>
                   <td><button type="button" className="btn" onClick={() => onOpen(b.id)}>Fiche</button></td>
@@ -201,6 +216,7 @@ function Calendar({ onOpen, refresh }) {
   const Item = ({ b }) => (
     <button type="button" onClick={() => onOpen(b.id)} className={`block w-full text-left text-xs rounded border px-1 py-0.5 mb-1 bg-canvas-3 hover:border-gold ${STATUS_COLOR[b.status]}`}>
       <span className="font-semibold">{b.ride_time}</span> {b.name} · {VEHICLE_LABEL[b.vehicle]}
+      <SpecialNeeds b={b} />
     </button>
   )
   return (
@@ -274,7 +290,9 @@ function BookingDetail({ id, features, onClose, onChange }) {
   const rows = [
     ['Date', `${dFr(b.ride_date)} à ${b.ride_time} (heure de Paris)`], ['Client', b.name], ['Téléphone', b.phone], ['E-mail', b.email ?? '—'],
     ['Départ', b.pickup], ['Arrivée', b.dropoff], ['Vol / train', b.flight ?? '—'], ['Véhicule', VEHICLE_LABEL[b.vehicle]],
-    ['Passagers / bagages', `${b.passengers} / ${b.luggage}`], ['Sièges enfants', b.child_seats], ['Zone', ZONE_LABEL[b.zone]],
+    ['Passagers / bagages', `${b.passengers} / ${b.luggage}`], ['Sièges enfants', b.child_seats],
+    ['Animal', b.animal ?? 'Non'], ['Fauteuil roulant pliant', b.wheelchair ?? 'Non'], ['Mineur sans ses parents', b.unaccompanied_minor ?? 'Non'],
+    ['Zone', ZONE_LABEL[b.zone]],
     ['Langue', b.lang.toUpperCase()], ['Prix', euros(b.price_cents)], ['Payé', euros(b.paid_cents)], ['Reçue le', new Date(b.created_at).toLocaleString('fr-FR')],
   ]
   const closed = ['completed', 'cancelled'].includes(b.status)

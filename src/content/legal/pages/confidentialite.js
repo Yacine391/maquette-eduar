@@ -82,6 +82,7 @@ export default {
         ], list: [
           'Obligatoires : nom, numéro de téléphone (pour confirmer la course par téléphone ou WhatsApp), date et heure, adresse de prise en charge, destination, catégorie de véhicule.',
           'Facultatifs : adresse e-mail (pour recevoir un récapitulatif de votre demande), nombre de passagers et de bagages (pour vérifier que le véhicule convient), numéro de vol ou de train (proposé quand le départ ou l’arrivée est un aéroport ou une gare, pour suivre votre arrivée en temps réel) et nombre de sièges auto ou rehausseurs.',
+          'Besoins particuliers, facultatifs (« Non » par défaut) : présence d’un animal (espèce, cage ou panier, chien guide ou d’assistance), fauteuil roulant pliant à transporter, mineur voyageant sans ses parents (âge). Ces informations servent uniquement à organiser la course et à prévenir le chauffeur ; l’indication d’un fauteuil roulant ou d’un chien d’assistance peut révéler une information de santé : vous choisissez de la donner pour que la course soit adaptée, et elle n’est utilisée qu’à cette fin.',
           'Calculée automatiquement : l’estimation du prix, d’après le tableau des tarifs.',
         ], after: [
           'Lors de la confirmation par téléphone ou WhatsApp, puis pendant la course, vous pouvez nous communiquer d’autres informations utiles : âge des enfants pour les sièges, demande particulière, ou les détails de votre vol ou de votre train s’ils ne figurent pas dans le formulaire. Ne nous transmettez pas d’information sensible inutile ; si vous signalez un besoin lié à une mobilité réduite, cette information n’est utilisée, avec votre accord, que pour organiser votre course.',
@@ -167,6 +168,7 @@ export default {
         ], list: [
           'Required: name, phone number (to confirm the ride by phone or WhatsApp), date and time, pick-up address, destination, vehicle category.',
           'Optional: e-mail address (to receive a summary of your request), number of passengers and bags (to check that the vehicle is suitable), flight or train number (offered when the pick-up or destination is an airport or a station, to track your arrival in real time) and number of child seats or boosters.',
+          'Special requirements, optional (“No” by default): an animal (species, cage or carrier, guide or assistance dog), a folding wheelchair to carry, a minor travelling without their parents (age). This information is used only to organise the ride and inform the chauffeur; mentioning a wheelchair or an assistance dog may reveal health information: you choose to give it so that the ride can be adapted, and it is used for that purpose only.',
           'Calculated automatically: the price estimate, based on the price list.',
         ], after: [
           'When the ride is confirmed by phone or WhatsApp, and during the ride, you may give us other useful information: children’s ages for the seats, special requests, or your flight or train details if they are not in the form. Do not send us unnecessary sensitive information; if you mention a reduced-mobility need, it is only used, with your agreement, to organise your ride.',
@@ -252,6 +254,7 @@ export default {
         ], list: [
           'Обязательно: имя, номер телефона (для подтверждения поездки по телефону или в WhatsApp), дата и время, адрес посадки, пункт назначения, категория автомобиля.',
           'По желанию: адрес электронной почты (чтобы получить сводку заявки), количество пассажиров и багажа (чтобы проверить, подходит ли автомобиль), номер рейса или поезда (предлагается, если место посадки или назначения — аэропорт или вокзал, чтобы отслеживать ваше прибытие в реальном времени) и количество детских кресел или бустеров.',
+          'Особые потребности, по желанию («Нет» по умолчанию): животное (вид, клетка или переноска, собака-поводырь или помощник), складное инвалидное кресло, несовершеннолетний без родителей (возраст). Эти сведения используются только для организации поездки и предупреждения водителя; указание кресла или собаки-помощника может раскрывать сведения о здоровье: вы сообщаете их по своему выбору, чтобы поездку адаптировали, и они используются только для этого.',
           'Рассчитывается автоматически: ориентировочная цена по таблице тарифов.',
         ], after: [
           'При подтверждении по телефону или в WhatsApp и во время поездки вы можете сообщить другие полезные сведения: возраст детей для кресел, особые пожелания или данные рейса либо поезда, если их нет в форме. Не сообщайте лишних чувствительных данных; если вы указываете потребность, связанную с ограниченной подвижностью, она используется с вашего согласия только для организации поездки.',
@@ -337,6 +340,7 @@ export default {
         ], list: [
           'Obligatorii: nume, număr de telefon (pentru confirmarea cursei prin telefon sau WhatsApp), data și ora, adresa de preluare, destinația, categoria vehiculului.',
           'Opționale: adresa de e-mail (pentru a primi un rezumat al cererii), numărul de pasageri și de bagaje (pentru a verifica dacă vehiculul este potrivit), numărul zborului sau al trenului (propus când plecarea sau sosirea este un aeroport sau o gară, pentru a urmări sosirea dvs. în timp real) și numărul de scaune auto sau înălțătoare.',
+          'Cerințe speciale, opționale („Nu” implicit): un animal (specie, cușcă sau cutie, câine ghid sau de asistență), un scaun cu rotile pliabil de transportat, un minor care călătorește fără părinți (vârsta). Aceste informații servesc doar la organizarea cursei și la informarea șoferului; menționarea unui scaun cu rotile sau a unui câine de asistență poate dezvălui o informație privind sănătatea: alegeți să o furnizați pentru ca cursa să fie adaptată, și este folosită doar în acest scop.',
           'Calculată automat: estimarea prețului, după tabelul de tarife.',
         ], after: [
           'La confirmarea prin telefon sau WhatsApp și în timpul cursei ne puteți comunica și alte informații utile: vârsta copiilor pentru scaune, cereri speciale sau detaliile zborului ori ale trenului, dacă nu figurează în formular. Nu ne transmiteți informații sensibile inutile; dacă semnalați o nevoie legată de mobilitatea redusă, aceasta este folosită, cu acordul dumneavoastră, doar pentru organizarea cursei.',

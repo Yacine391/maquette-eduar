@@ -14,7 +14,7 @@ export function createMemoryStore() {
     async insertBooking(rec) {
       const now = new Date().toISOString()
       const b = { id: randomUUID(), status: 'new', created_at: now, updated_at: now, price_cents: null, paid_cents: 0,
-        notes: null, review_mail_sent_at: null, cancel_mail_sent_at: null, completed_at: null, cancelled_at: null, ...clone(rec) }
+        notes: null, animal: 'Non', wheelchair: 'Non', unaccompanied_minor: 'Non', review_mail_sent_at: null, cancel_mail_sent_at: null, completed_at: null, cancelled_at: null, ...clone(rec) }
       db.bookings.set(b.id, b)
       return clone(b)
     },

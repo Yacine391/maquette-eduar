@@ -17,9 +17,14 @@ const SCHEMA = [
     pickup text NOT NULL, dropoff text NOT NULL, flight text,
     vehicle text NOT NULL, passengers int NOT NULL, luggage int NOT NULL, child_seats int NOT NULL,
     zone text NOT NULL, price_cents int, paid_cents int NOT NULL DEFAULT 0, notes text,
+    animal text NOT NULL DEFAULT 'Non', wheelchair text NOT NULL DEFAULT 'Non', unaccompanied_minor text NOT NULL DEFAULT 'Non',
     review_mail_sent_at timestamptz, cancel_mail_sent_at timestamptz,
     completed_at timestamptz, cancelled_at timestamptz)`,
   'CREATE INDEX IF NOT EXISTS bookings_ride_at ON bookings (ride_at)',
+  // Colonnes ajoutées en déc. 2026 (tables créées avant)
+  "ALTER TABLE bookings ADD COLUMN IF NOT EXISTS animal text NOT NULL DEFAULT 'Non'",
+  "ALTER TABLE bookings ADD COLUMN IF NOT EXISTS wheelchair text NOT NULL DEFAULT 'Non'",
+  "ALTER TABLE bookings ADD COLUMN IF NOT EXISTS unaccompanied_minor text NOT NULL DEFAULT 'Non'",
   `CREATE TABLE IF NOT EXISTS payments (
     session_id text PRIMARY KEY, booking_id uuid NOT NULL REFERENCES bookings(id) ON DELETE CASCADE,
     kind text NOT NULL, amount_cents int NOT NULL, url text, status text NOT NULL DEFAULT 'open',
@@ -47,9 +52,10 @@ export function createPgStore(url) {
     async insertBooking(r) {
       await init()
       const [b] = await sql`INSERT INTO bookings (lang, name, email, phone, ride_date, ride_time, ride_at, pickup, dropoff, flight,
-        vehicle, passengers, luggage, child_seats, zone, price_cents)
+        vehicle, passengers, luggage, child_seats, zone, price_cents, animal, wheelchair, unaccompanied_minor)
         VALUES (${r.lang}, ${r.name}, ${r.email}, ${r.phone}, ${r.ride_date}, ${r.ride_time}, ${r.ride_at}, ${r.pickup}, ${r.dropoff},
-        ${r.flight}, ${r.vehicle}, ${r.passengers}, ${r.luggage}, ${r.child_seats}, ${r.zone}, ${r.price_cents ?? null}) RETURNING *`
+        ${r.flight}, ${r.vehicle}, ${r.passengers}, ${r.luggage}, ${r.child_seats}, ${r.zone}, ${r.price_cents ?? null},
+        ${r.animal ?? 'Non'}, ${r.wheelchair ?? 'Non'}, ${r.unaccompanied_minor ?? 'Non'}) RETURNING *`
       return row(b)
     },
     async getBooking(id) {
