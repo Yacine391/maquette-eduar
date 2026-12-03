@@ -75,7 +75,7 @@ Trois questions facultatives, réglées sur « Non » par défaut, complètent l
 
 - **« Voyagez-vous avec un animal ? »** : si oui, indiquez l’animal et s’il sera dans une cage ou un panier de transport ; le chauffeur peut demander qu’il voyage en cage ou en panier. Les chiens guides et chiens d’assistance sont toujours acceptés : répondez « Oui » à la question « Chien guide ou chien d’assistance ? » pour que le chauffeur soit prévenu. Voir notre article sur les [animaux en VTC](/blog/conseils-voyageurs/animal-de-compagnie-vtc).
 - **« Fauteuil roulant pliant à transporter ? »** : à indiquer obligatoirement, car il occupe le coffre ; en berline ou en Tesla, le formulaire vous propose alors la Classe V si vous avez aussi des valises. Transporter une personne restant assise dans son fauteuil est impossible (véhicules non aménagés).
-- **« Un mineur voyage-t-il sans ses parents ? »** : si oui, indiquez son âge. Les jeunes enfants doivent être accompagnés ; un mineur plus âgé voyage seul uniquement avec une autorisation écrite de ses parents et l’accord préalable du chauffeur. Âge et conditions sont confirmés lors de la réservation.
+- **« Un mineur voyage-t-il sans ses parents ? »** : si oui, indiquez son âge (12 à 17 ans). Un mineur voyage sans ses parents à partir de 12 ans uniquement, avec une autorisation écrite de ses parents et l’accord préalable du chauffeur ; en dessous de 12 ans, l’enfant doit être accompagné d’un adulte, et le formulaire refuse la demande.
 
 ## Le véhicule et l’estimation
 

@@ -32,7 +32,11 @@ const FLIGHT_RE = /^[A-Za-z0-9][A-Za-z0-9 .\/-]*$/
 // Oui / Non, espèce de l'animal (lettres, espaces, tirets), âge d'un mineur
 export const YES_NO = ['no', 'yes']
 const PET_RE = /^[\p{L}\p{M}][\p{L}\p{M}'’ ,-]*$/u
-export const MINOR_AGES = Array.from({ length: 17 }, (_, i) => String(i + 1))
+// Mineur sans ses parents : à partir de 12 ans uniquement (autorisation écrite
+// des parents) ; en dessous de 12 ans (« under12 ») la demande est refusée
+export const MINOR_MIN_AGE = 12
+export const MINOR_AGES = ['12', '13', '14', '15', '16', '17']
+export const MINOR_UNDER = 'under12'
 
 // Textes récapitulatifs (en français : lus par le chauffeur), paramètres
 // EmailJS animal / wheelchair / unaccompanied_minor
@@ -104,9 +108,10 @@ export function checkBooking(form, now = new Date()) {
     const kind = cleanText(form.petType, 200)
     if (kind.length < 2 || kind.length > LIMITS.petType || !PET_RE.test(kind) || !YES_NO.includes(form.petCarrier)) errs.push('errPet')
   }
-  // Mineur sans ses parents : âge 1 à 17 ans si Oui
+  // Mineur sans ses parents : 12 à 17 ans ; moins de 12 ans → refus expliqué
   const minor = form.minor ?? 'no'
   if (!YES_NO.includes(minor)) errs.push('errInvalid')
+  else if (minor === 'yes' && String(form.minorAge ?? '') === MINOR_UNDER) errs.push('errMinorYoung')
   else if (minor === 'yes' && !MINOR_AGES.includes(String(form.minorAge ?? ''))) errs.push('errMinor')
   if (!YES_NO.includes(form.wheelchair ?? 'no')) errs.push('errInvalid')
 

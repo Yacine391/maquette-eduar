@@ -18,7 +18,7 @@ faq:
   - question: "Le voyageur doit-il payer quelque chose ?"
     answer: "Pas si vous payez la totalité à l’avance. Sinon, le solde se règle à bord en espèces ou par carte."
   - question: "Peut-on réserver pour un mineur qui voyage seul ?"
-    answer: "Les jeunes enfants doivent toujours voyager avec un parent ou un adulte responsable. Un mineur plus âgé peut voyager seul uniquement avec une autorisation écrite de ses parents, présentée à la prise en charge, et l’accord préalable du chauffeur ; âge et conditions sont confirmés lors de la réservation."
+    answer: "Oui, à partir de 12 ans uniquement : le mineur voyage avec une autorisation écrite de ses parents, présentée à la prise en charge, et l’accord préalable du chauffeur lors de la confirmation. En dessous de 12 ans, l’enfant doit être accompagné d’un adulte."
 ---
 
 Pour réserver un VTC pour un proche, faites la demande avec vos propres coordonnées, puis indiquez le nom et le téléphone du voyageur, l’adresse, l’heure et le numéro de vol ou de train. La course est confirmée avec vous par téléphone ou WhatsApp ; payez la totalité à l’avance si vous ne voulez pas que votre proche ait quoi que ce soit à régler, et transmettez-lui le contact du chauffeur.
@@ -71,7 +71,7 @@ Les tarifs sont ceux du [tableau des tarifs](/#rates), TTC (TVA 10 % incluse), p
 
 **Un étudiant qui rentre.** Rappelez-lui de garder son téléphone chargé et de prévenir le chauffeur en cas de retard à une prise en charge à une adresse : l’attente est incluse jusqu’à 20 min après l’heure prévue, et sans nouvelles 20 minutes après l’heure prévue, la course est facturée à 100 %.
 
-**Un mineur qui voyage seul.** Les jeunes enfants doivent toujours voyager avec un parent ou un adulte responsable : le chauffeur ne prend pas en charge seul, par exemple, un enfant de 10 ans. Un mineur plus âgé peut voyager seul uniquement avec une autorisation écrite de ses parents, présentée à la prise en charge, et l’accord préalable du chauffeur lors de la confirmation. Dans le formulaire, répondez « Oui » à la question « Un mineur voyage-t-il sans ses parents ? » et indiquez son âge ; âge et conditions sont confirmés lors de la réservation.
+**Un mineur qui voyage seul.** Un mineur peut voyager sans ses parents à partir de 12 ans uniquement, avec une autorisation écrite de ses parents, présentée à la prise en charge, et l’accord préalable du chauffeur lors de la confirmation. En dessous de 12 ans, l’enfant doit être accompagné d’un adulte : le chauffeur ne prend pas en charge seul, par exemple, un enfant de 10 ans. Dans le formulaire, répondez « Oui » à la question « Un mineur voyage-t-il sans ses parents ? » et indiquez son âge (12 à 17 ans) ; le formulaire refuse la demande pour un enfant de moins de 12 ans.
 
 **Un visiteur étranger.** Envoyez-lui les consignes dans sa langue ou en anglais. Le site est disponible en anglais, en russe et en roumain, ce qui peut l’aider à comprendre les conditions.
 
@@ -98,4 +98,4 @@ Vos parents arrivent de Bucarest à Roissy-Charles-de-Gaulle un vendredi à 15 h
 - Réservez avec vos coordonnées et indiquez le nom et le téléphone du voyageur.
 - Envoyez la veille au voyageur l’heure, le lieu, le véhicule et le numéro à appeler.
 - Payez la totalité à l’avance pour que votre proche n’ait rien à régler.
-- Un mineur seul : autorisation écrite des parents et accord préalable du chauffeur ; les jeunes enfants doivent être accompagnés.
+- Un mineur seul : à partir de 12 ans, avec une autorisation écrite des parents et l’accord préalable du chauffeur ; en dessous de 12 ans, accompagné d’un adulte.
