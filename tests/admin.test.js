@@ -443,3 +443,14 @@ test('POST /api/bookings : besoins particuliers validés et enregistrés (mêmes
   const assist = store.db.bookings.get((await (await post({ pet: 'yes', petAssist: 'yes' })).json()).id)
   assert.equal(assist.animal, 'Oui – chien guide ou d’assistance')
 })
+
+test('POST /api/bookings : mineur seul refusé en dessous de 12 ans, accepté de 12 à 17 ans', async () => {
+  const post = (over) => bookingsApi.POST(req('/api/bookings', { method: 'POST', body: validBooking(over), ip: `192.0.2.${Math.floor(Math.random() * 200)}` }))
+  const young = await post({ minor: 'yes', minorAge: 'under12' })
+  assert.equal(young.status, 422)
+  assert.deepEqual((await young.json()).fields, ['errMinorYoung'])
+  assert.equal((await post({ minor: 'yes', minorAge: '10' })).status, 422)
+  const ok = await post({ minor: 'yes', minorAge: '12' })
+  assert.equal(ok.status, 201)
+  assert.equal(store.db.bookings.get((await ok.json()).id).unaccompanied_minor, 'Oui – 12 ans, autorisation parentale à fournir')
+})
