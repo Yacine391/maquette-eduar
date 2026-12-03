@@ -51,7 +51,7 @@ The booking form on our website asks for:
 - **the pick-up and drop-off addresses**;
 - **your flight or train number**, if you are travelling to or from an airport or a station;
 - **the number of passengers, suitcases and child seats**;
-- **special requirements** (optional, “No” by default): an animal (which one, and whether it travels in a cage or carrier — guide and assistance dogs are always accepted), a folding wheelchair to carry in the boot, or a minor travelling without their parents (young children must travel with an adult; an older minor needs written parental permission and the chauffeur’s prior agreement);
+- **special requirements** (optional, “No” by default): an animal (which one, and whether it travels in a cage or carrier — guide and assistance dogs are always accepted), a folding wheelchair to carry in the boot, or a minor travelling without their parents (only from the age of 12, with written parental permission and the chauffeur’s prior agreement; under 12, the child must travel with an adult);
 - **the vehicle**: Mercedes E-Class, S-Class, V-Class or Tesla.
 
 For trips in our [price table](/en#rates), the form shows an indicative fare. After you send it, the message “Request sent!” confirms that we will send you the confirmation and the deposit link shortly by phone or WhatsApp.

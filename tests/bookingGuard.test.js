@@ -83,9 +83,13 @@ test('besoins particuliers : facultatifs (Non par défaut), validés si Oui', as
   assert.deepEqual(errs({ pet: 'yes', petType: 'x'.repeat(LIMITS.petType + 1), petCarrier: 'no' }), ['errPet'])
   assert.deepEqual(errs({ pet: 'yes', petAssist: 'yes' }), [], 'chien guide ou d’assistance')
   assert.deepEqual(errs({ pet: 'peut-être' }), ['errInvalid'])
-  // Mineur : âge 1 à 17 ans
+  // Mineur : 12 à 17 ans ; moins de 12 ans refusé (doit être accompagné)
   assert.deepEqual(errs({ minor: 'yes' }), ['errMinor'])
   assert.deepEqual(errs({ minor: 'yes', minorAge: '18' }), ['errMinor'])
+  assert.deepEqual(errs({ minor: 'yes', minorAge: '11' }), ['errMinor'])
+  assert.deepEqual(errs({ minor: 'yes', minorAge: 'under12' }), ['errMinorYoung'])
+  assert.deepEqual(errs({ minor: 'yes', minorAge: '12' }), [])
+  assert.deepEqual(errs({ minor: 'no', minorAge: 'under12' }), [], 'ignoré si Non')
   assert.deepEqual(errs({ minor: 'yes', minorAge: '15' }), [])
   assert.deepEqual(errs({ wheelchair: 'oui' }), ['errInvalid'])
   // Textes récapitulatifs (paramètres EmailJS animal / wheelchair / unaccompanied_minor)
@@ -124,4 +128,15 @@ test('formulaire : champs et paramètres EmailJS animal / wheelchair / unaccompa
   // Message WhatsApp de secours
   for (const w of ['• Animal : ', '• Fauteuil roulant pliant : Oui', '• Mineur sans ses parents : ']) assert.ok(form.includes(w), w)
   assert.ok(form.includes('capacityAdvice(form.vehicleId, form.passengers, form.luggage, form.wheelchair === \'yes\')'))
+})
+
+test('mineur seul : à partir de 12 ans uniquement, refus expliqué en dessous (4 langues)', async () => {
+  const { MINOR_AGES, MINOR_MIN_AGE } = await import('../src/utils/bookingGuard.js')
+  assert.equal(MINOR_MIN_AGE, 12)
+  assert.deepEqual(MINOR_AGES, ['12', '13', '14', '15', '16', '17'])
+  const form = readFileSync(new URL('../src/components/BookingModule/index.jsx', import.meta.url), 'utf8')
+  assert.match(form, /<option value=\{MINOR_UNDER\}>\{lbl\('under12'\)\}<\/option>/)
+  assert.match(form, /errMinorYoung:\{ fr: 'Un enfant de moins de 12 ans ne peut pas voyager sans ses parents/)
+  const { CONDITIONS } = await import('../src/content/conditions.js')
+  for (const l of ['fr', 'en', 'ru', 'ro']) assert.match(CONDITIONS[l].minors, /12/, l)
 })
