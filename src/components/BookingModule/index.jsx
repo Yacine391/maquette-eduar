@@ -299,7 +299,7 @@ export default function BookingModule({ t, lang }) {
     wheelchairShort:{ fr: 'Fauteuil roulant pliant', en: 'Folding wheelchair', ru: 'Складное кресло', ro: 'Scaun cu rotile pliabil' },
     minorShort:{ fr: 'Mineur sans ses parents', en: 'Minor without parents', ru: 'Несовершеннолетний без родителей', ro: 'Minor fără părinți' },
     wcFull:   { fr: 'Le fauteuil roulant pliant occupe le coffre : il ne reste pas de place pour des valises dans ce véhicule.', en: 'The folding wheelchair takes up the boot: there is no room left for suitcases in this vehicle.', ru: 'Складное кресло занимает багажник: места для чемоданов в этом автомобиле не остаётся.', ro: 'Scaunul cu rotile pliabil ocupă portbagajul: nu mai rămâne loc pentru valize în acest vehicul.' },
-    wcVan:    { fr: 'Dans le van, le fauteuil plié prend la place de 2 valises.', en: 'In the van, the folded wheelchair takes the space of 2 suitcases.', ru: 'В минивэне сложенное кресло занимает место 2 чемоданов.', ro: 'În van, scaunul pliat ocupă locul a 2 valize.' },
+    wcVan:    { fr: 'Dans le van, le fauteuil plié prend la place d’une valise.', en: 'In the van, the folded wheelchair takes the space of one suitcase.', ru: 'В минивэне сложенное кресло занимает место одного чемодана.', ro: 'În van, scaunul pliat ocupă locul unei valize.' },
     seatsShort:{ fr: 'Sièges enfant / rehausseurs', en: 'Child seats / boosters', ru: 'Детские кресла / бустеры', ro: 'Scaune copil / înălțătoare' },
   }
   const lbl = (key) => L[key]?.[lang] ?? L[key]?.fr ?? ''
@@ -312,7 +312,7 @@ export default function BookingModule({ t, lang }) {
     const more = advice === 'van'
       ? { fr: `Le van ${van.model} accueille jusqu’à ${van.seats} passagers et ${luggageLabel(van, 'fr')}. Sur demande, nous organisons aussi plusieurs véhicules.`, en: `The ${van.model} van takes up to ${van.seats} passengers and ${luggageLabel(van, 'en')}. On request, we can also arrange several vehicles.`, ru: `Минивэн ${van.model} вмещает до ${van.seats} пассажиров и ${luggageLabel(van, 'ru')}. По запросу мы также организуем несколько автомобилей.`, ro: `Van-ul ${van.model} primește până la ${van.seats} pasageri și ${luggageLabel(van, 'ro')}. La cerere, organizăm și mai multe vehicule.` }[lang]
       : { fr: 'Sur demande, nous organisons plusieurs véhicules grâce à notre réseau de chauffeurs partenaires vérifiés : envoyez votre demande, nous vous rappelons pour l’organiser.', en: 'On request, we arrange several vehicles through our network of vetted partner chauffeurs: send your request and we will call you back to organise it.', ru: 'По запросу мы организуем несколько автомобилей благодаря сети проверенных водителей-партнёров: отправьте заявку, и мы перезвоним вам, чтобы всё организовать.', ro: 'La cerere, organizăm mai multe vehicule prin rețeaua noastră de șoferi parteneri verificați: trimiteți cererea, vă sunăm înapoi pentru organizare.' }[lang]
-    // Fauteuil roulant : il occupe le coffre (berline / Tesla) ou 2 places de valise (van)
+    // Fauteuil roulant : il occupe le coffre (berline / Tesla) ou 1 place de valise (van)
     const wc = form.wheelchair === 'yes' ? `${lbl(v.id === 'van' ? 'wcVan' : 'wcFull')} ` : ''
     return `${wc}${cap} ${more}`
   }
