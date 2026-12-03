@@ -26,7 +26,7 @@ export default {
       sections: [
         { h2: '1. Réservation préalable obligatoire', paras: [
           'Conformément au Code des transports, une voiture de transport avec chauffeur ne peut prendre en charge un client que sur réservation préalable : aucune course n’est effectuée sans réservation.',
-          'La réservation peut être demandée par le formulaire du site, par téléphone, par WhatsApp ou par e-mail. L’envoi du formulaire constitue une demande de réservation : la réservation n’est ferme qu’après sa confirmation par téléphone ou WhatsApp, qui précise le prix, et le paiement de l’acompte prévu à l’article 7. Aucune réservation n’est confirmée sans acompte. Le client fournit des informations exactes (adresses, horaires, numéro de vol ou de train, nombre de passagers et de bagages) ; il est responsable des conséquences d’une information erronée.',
+          'La réservation peut être demandée par le formulaire du site, par téléphone, par WhatsApp ou par e-mail. L’envoi du formulaire constitue une demande de réservation : la réservation n’est ferme qu’après sa confirmation par téléphone ou WhatsApp, qui précise le prix, et le paiement de l’acompte prévu à l’article 7. Aucune réservation n’est confirmée sans acompte. Le client fournit des informations exactes (adresses, horaires, numéro de vol ou de train, nombre de passagers et de bagages, animal, fauteuil roulant pliant, mineur voyageant sans ses parents) ; il est responsable des conséquences d’une information erronée.',
         ] },
         { h2: '2. Prix', paras: [
           `Le prix de la course est fixe : il est confirmé au client avant la course. Les tarifs affichés sur le site, dans le [tableau des tarifs](${homeRates('fr')}), sont indicatifs jusqu’à cette confirmation. Les trajets qui ne figurent pas dans le tableau sont établis sur devis.`,
@@ -39,18 +39,21 @@ export default {
           `Au-delà du temps d’attente inclus (bagages, formalités…), l’attente est facturée au tarif horaire de la catégorie du véhicule (tarif de mise à disposition) : ${H.business} € de l’heure en Mercedes Classe E, ${H.luxe} € en Mercedes Classe S, ${H.van} € en Mercedes Classe V et ${H.eco} € en Tesla.`,
         ] },
         { h2: '4. Annulation et modification', list: [
-          'Annulation gratuite jusqu’à 24 h avant l’heure de prise en charge : l’acompte versé est remboursé.',
-          'Annulation à moins de 24 h de la prise en charge : la course est due à 100 %.',
+          'Annulation gratuite jusqu’à 24 h avant l’heure de prise en charge : les sommes versées (acompte ou paiement total) sont remboursées à 100 %.',
+          'Annulation à moins de 24 h de la prise en charge : aucun remboursement, la course est due à 100 %, y compris lorsque le prix a été payé en totalité à l’avance.',
           `Client absent au rendez-vous convenu (« no-show ») : sans nouvelles du client ${NS} minutes après l’heure prévue, la course est facturée à 100 %. Si le client répond et demande au chauffeur d’attendre, l’attente est facturée comme une mise à disposition, au tarif horaire de la catégorie du véhicule.`,
           'Toute demande de modification (horaire, adresse, véhicule) est à adresser au plus tôt par téléphone ou WhatsApp ; elle est acceptée sous réserve de disponibilité et peut modifier le prix, qui est alors confirmé à nouveau.',
         ], after: [
-          'Si la course ne peut être assurée du fait de CDG TRANSFERT VTC, le client en est informé dès que possible ; la course annulée n’est pas facturée et l’acompte versé est remboursé.',
+          'Si la course ne peut être assurée du fait de CDG TRANSFERT VTC, le client en est informé dès que possible ; la course annulée n’est pas facturée et les sommes versées sont remboursées.',
           'Les contrats de transport de passagers sont exclus du droit de rétractation applicable aux contrats conclus à distance (article L221-2 du Code de la consommation) : les règles d’annulation ci-dessus s’appliquent.',
         ] },
         { h2: '5. Véhicules, passagers, bagages et enfants', paras: [
           'Capacités maximales : Mercedes Classe E et Classe S, 3 passagers, 2 grandes valises et 2 petites ; Mercedes Classe V, 6 passagers et 6 valises ; Tesla, 4 passagers et 4 valises. Au-delà, plusieurs véhicules peuvent être réservés ensemble, grâce au réseau de chauffeurs partenaires vérifiés.',
           'Les sièges auto et rehausseurs sont fournis sur demande pour tous les véhicules : leur nombre est à indiquer lors de la réservation, avec l’âge des enfants. Le port de la ceinture de sécurité est obligatoire pour tous les passagers.',
           'De l’eau est à la disposition des passagers à bord.',
+          'Animaux : acceptés sur demande, à préciser obligatoirement lors de la réservation (espèce, cage ou panier de transport). Le chauffeur peut demander que l’animal voyage en cage ou en panier. Les chiens guides et chiens d’assistance sont toujours acceptés, conformément à la loi ; ils sont aussi à indiquer lors de la réservation afin que le chauffeur soit prévenu.',
+          'Fauteuil roulant : un fauteuil roulant pliant est accepté dans le coffre, à préciser obligatoirement lors de la réservation ; il réduit la place disponible pour les bagages. Le transport d’une personne restant assise dans son fauteuil est impossible, les véhicules n’étant pas aménagés à cet effet.',
+          'Mineurs : les jeunes enfants doivent voyager avec un parent ou un adulte responsable ; le chauffeur refuse de prendre en charge seul un jeune enfant. Un mineur plus âgé peut voyager sans ses parents uniquement avec une autorisation écrite de ceux-ci, présentée à la prise en charge, et avec l’accord préalable du chauffeur donné lors de la confirmation. L’âge et les conditions sont confirmés lors de la réservation.',
         ] },
         { h2: '6. Mise à disposition (à l’heure)', paras: [
           `La mise à disposition d’un chauffeur et de son véhicule est facturée à l’heure, selon la catégorie : ${H.business} € de l’heure en Mercedes Classe E, ${H.van} € en Mercedes Classe V, ${H.luxe} € en Mercedes Classe S et ${H.eco} € en Tesla. Durée minimale : ${MIN} heures. ${KM} km sont inclus par heure réservée, quelle que soit la catégorie (par exemple ${5 * KM} km pour 5 heures) ; au-delà, le kilométrage supplémentaire est établi sur devis.`,
@@ -84,7 +87,7 @@ export default {
       sections: [
         { h2: '1. Prior booking required', paras: [
           'Under the French Transport Code, a VTC may only pick up a customer who has booked in advance: no ride is carried out without a booking.',
-          'A booking can be requested through the website form, by phone, WhatsApp or e-mail. Sending the form is a booking request: the booking is only firm once confirmed by phone or WhatsApp, with the price, and once the deposit set out in article 7 is paid. No booking is confirmed without a deposit. The customer provides accurate information (addresses, times, flight or train number, number of passengers and bags) and is responsible for the consequences of incorrect information.',
+          'A booking can be requested through the website form, by phone, WhatsApp or e-mail. Sending the form is a booking request: the booking is only firm once confirmed by phone or WhatsApp, with the price, and once the deposit set out in article 7 is paid. No booking is confirmed without a deposit. The customer provides accurate information (addresses, times, flight or train number, number of passengers and bags, animal, folding wheelchair, minor travelling without their parents) and is responsible for the consequences of incorrect information.',
         ] },
         { h2: '2. Price', paras: [
           `The fare is fixed: it is confirmed to the customer before the ride. The fares shown on the website, in the [price list](${homeRates('en')}), are indicative until that confirmation. Trips not listed are quoted on request.`,
@@ -97,18 +100,21 @@ export default {
           `Beyond the included waiting time (baggage, formalities…), waiting is charged at the hourly rate of the vehicle category (chauffeur-by-the-hour rate): €${H.business} per hour in a Mercedes E-Class, €${H.luxe} in a Mercedes S-Class, €${H.van} in a Mercedes V-Class and €${H.eco} in a Tesla.`,
         ] },
         { h2: '4. Cancellation and changes', list: [
-          'Free cancellation up to 24 hours before the pick-up time: the deposit paid is refunded.',
-          'Cancellation less than 24 hours before pick-up: the full fare (100%) is due.',
+          'Free cancellation up to 24 hours before the pick-up time: the amounts paid (deposit or full payment) are refunded in full.',
+          'Cancellation less than 24 hours before pick-up: no refund, the full fare (100%) is due, including when the price was paid in full in advance.',
           `Customer absent at the agreed meeting point (“no-show”): if there is no news from the customer ${NS} minutes after the scheduled time, the full fare (100%) is charged. If the customer answers and asks the chauffeur to wait, the waiting time is charged as chauffeur-by-the-hour, at the hourly rate of the vehicle category.`,
           'Any change request (time, address, vehicle) should be made as early as possible by phone or WhatsApp; it is accepted subject to availability and may change the price, which is then confirmed again.',
         ], after: [
-          'If the ride cannot be performed because of CDG TRANSFERT VTC, the customer is informed as soon as possible and the cancelled ride is not charged and the deposit paid is refunded.',
+          'If the ride cannot be performed because of CDG TRANSFERT VTC, the customer is informed as soon as possible and the cancelled ride is not charged and the amounts paid are refunded.',
           'Passenger transport contracts are excluded from the right of withdrawal applying to distance contracts (article L221-2 of the French Consumer Code): the cancellation rules above apply.',
         ] },
         { h2: '5. Vehicles, passengers, luggage and children', paras: [
           'Maximum capacities: Mercedes E-Class and S-Class, 3 passengers, 2 large and 2 small suitcases; Mercedes V-Class, 6 passengers and 6 suitcases; Tesla, 4 passengers and 4 suitcases. Beyond that, several vehicles can be booked together through the network of vetted partner chauffeurs.',
           'Child seats and boosters are provided on request for every vehicle: state how many when booking, with the children’s ages. Seat belts are compulsory for all passengers.',
           'Water is available for passengers on board.',
+          'Animals: accepted on request, to be stated when booking (species, cage or pet carrier). The chauffeur may ask for the animal to travel in a cage or carrier. Guide dogs and assistance dogs are always accepted, as required by law; they must also be stated when booking so that the chauffeur is informed.',
+          'Wheelchair: a folding wheelchair is accepted in the boot, to be stated when booking; it reduces the room available for luggage. Carrying a person who stays seated in their wheelchair is not possible, as the vehicles are not adapted for this.',
+          'Minors: young children must travel with a parent or a responsible adult; the chauffeur refuses to carry a young child alone. An older minor may travel without their parents only with their written permission, shown at pick-up, and with the chauffeur’s prior agreement given when the booking is confirmed. Age and conditions are confirmed when booking.',
         ] },
         { h2: '6. Chauffeur by the hour', paras: [
           `Hiring a chauffeur and vehicle is charged by the hour, according to the category: €${H.business} per hour in a Mercedes E-Class, €${H.van} in a Mercedes V-Class, €${H.luxe} in a Mercedes S-Class and €${H.eco} in a Tesla. Minimum duration: ${MIN} hours. ${KM} km are included per hour booked, whatever the category (e.g. ${5 * KM} km for 5 hours); any extra mileage is quoted on request.`,
@@ -142,7 +148,7 @@ export default {
       sections: [
         { h2: '1. Обязательное предварительное бронирование', paras: [
           'Согласно Транспортному кодексу Франции, автомобиль VTC может забрать клиента только по предварительному бронированию: поездки без брони не выполняются.',
-          'Бронирование можно запросить через форму на сайте, по телефону, в WhatsApp или по e-mail. Отправка формы — это заявка: бронирование становится твёрдым только после подтверждения по телефону или в WhatsApp с указанием цены и после внесения предоплаты, предусмотренной статьёй 7. Без предоплаты бронирование не подтверждается. Клиент предоставляет точные сведения (адреса, время, номер рейса или поезда, число пассажиров и багажа) и отвечает за последствия неверной информации.',
+          'Бронирование можно запросить через форму на сайте, по телефону, в WhatsApp или по e-mail. Отправка формы — это заявка: бронирование становится твёрдым только после подтверждения по телефону или в WhatsApp с указанием цены и после внесения предоплаты, предусмотренной статьёй 7. Без предоплаты бронирование не подтверждается. Клиент предоставляет точные сведения (адреса, время, номер рейса или поезда, число пассажиров и багажа, животное, складное инвалидное кресло, несовершеннолетний без родителей) и отвечает за последствия неверной информации.',
         ] },
         { h2: '2. Цена', paras: [
           `Цена поездки фиксированная и подтверждается клиенту до поездки. Тарифы на сайте, в [таблице тарифов](${homeRates('ru')}), являются ориентировочными до этого подтверждения. Маршруты вне таблицы рассчитываются по запросу.`,
@@ -155,18 +161,21 @@ export default {
           `Сверх включённого времени (багаж, формальности…) ожидание оплачивается по почасовому тарифу категории автомобиля (тариф «водитель на час»): ${H.business} € в час за Mercedes E-класса, ${H.luxe} € за Mercedes S-класса, ${H.van} € за Mercedes V-класса и ${H.eco} € за Tesla.`,
         ] },
         { h2: '4. Отмена и изменение', list: [
-          'Бесплатная отмена не позднее чем за 24 часа до времени подачи: внесённая предоплата возвращается.',
-          'Отмена менее чем за 24 часа: поездка оплачивается полностью (100 %).',
+          'Бесплатная отмена не позднее чем за 24 часа до времени подачи: внесённые суммы (предоплата или полная оплата) возвращаются полностью.',
+          'Отмена менее чем за 24 часа: возврата нет, поездка оплачивается полностью (100 %), в том числе если цена была оплачена заранее целиком.',
           `Клиент не явился в условленное место (no-show): если через ${NS} минут после назначенного времени от клиента нет известий, поездка оплачивается полностью (100 %). Если клиент отвечает и просит водителя подождать, ожидание оплачивается как аренда водителя, по почасовому тарифу категории автомобиля.`,
           'Любой запрос на изменение (время, адрес, автомобиль) направляйте как можно раньше по телефону или в WhatsApp; он принимается при наличии возможности и может изменить цену, которая подтверждается заново.',
         ], after: [
-          'Если поездка не может быть выполнена по вине CDG TRANSFERT VTC, клиент уведомляется как можно скорее, а отменённая поездка не оплачивается и внесённая предоплата возвращается.',
+          'Если поездка не может быть выполнена по вине CDG TRANSFERT VTC, клиент уведомляется как можно скорее, а отменённая поездка не оплачивается и внесённые суммы возвращаются.',
           'Договоры перевозки пассажиров исключены из права отказа, применяемого к дистанционным договорам (статья L221-2 Кодекса потребителя Франции): действуют правила отмены, указанные выше.',
         ] },
         { h2: '5. Автомобили, пассажиры, багаж и дети', paras: [
           'Максимальная вместимость: Mercedes E-класса и S-класса — 3 пассажира, 2 больших и 2 маленьких чемодана; Mercedes V-класса — 6 пассажиров и 6 чемоданов; Tesla — 4 пассажира и 4 чемодана. Сверх этого можно заказать несколько автомобилей благодаря сети проверенных водителей-партнёров.',
           'Детские автокресла и бустеры предоставляются по запросу для всех автомобилей: укажите их количество при бронировании вместе с возрастом детей. Ремень безопасности обязателен для всех пассажиров.',
           'В салоне для пассажиров есть вода.',
+          'Животные: по запросу, обязательно укажите при бронировании (вид, клетка или переноска). Водитель может попросить перевозить животное в клетке или переноске. Собаки-поводыри и собаки-помощники принимаются всегда в соответствии с законом; их также нужно указать при бронировании, чтобы водитель был предупреждён.',
+          'Инвалидное кресло: складное кресло принимается в багажник, обязательно укажите его при бронировании; места для багажа становится меньше. Перевозка человека, остающегося в кресле, невозможна: автомобили для этого не оборудованы.',
+          'Несовершеннолетние: маленькие дети должны ехать с родителем или ответственным взрослым; водитель не берёт маленького ребёнка одного. Несовершеннолетний постарше может ехать без родителей только с их письменным разрешением, предъявленным при посадке, и с предварительного согласия водителя при подтверждении. Возраст и условия подтверждаются при бронировании.',
         ] },
         { h2: '6. Водитель на час', paras: [
           `Аренда водителя с автомобилем оплачивается по часам в зависимости от категории: ${H.business} € в час за Mercedes E-класса, ${H.van} € за Mercedes V-класса, ${H.luxe} € за Mercedes S-класса и ${H.eco} € за Tesla. Минимальная продолжительность: ${MIN} часа. За каждый забронированный час включено ${KM} км для любой категории (например, ${5 * KM} км за 5 часов); дополнительный пробег рассчитывается по запросу.`,
@@ -200,7 +209,7 @@ export default {
       sections: [
         { h2: '1. Rezervare prealabilă obligatorie', paras: [
           'Conform Codului transporturilor din Franța, un vehicul VTC poate prelua un client doar pe baza unei rezervări prealabile: nicio cursă nu se efectuează fără rezervare.',
-          'Rezervarea poate fi cerută prin formularul site-ului, prin telefon, WhatsApp sau e-mail. Trimiterea formularului este o cerere de rezervare: rezervarea devine fermă doar după confirmarea prin telefon sau WhatsApp, care precizează prețul, și după plata avansului prevăzut la articolul 7. Nicio rezervare nu este confirmată fără avans. Clientul furnizează informații exacte (adrese, ore, numărul zborului sau al trenului, numărul de pasageri și de bagaje) și răspunde de consecințele unor informații greșite.',
+          'Rezervarea poate fi cerută prin formularul site-ului, prin telefon, WhatsApp sau e-mail. Trimiterea formularului este o cerere de rezervare: rezervarea devine fermă doar după confirmarea prin telefon sau WhatsApp, care precizează prețul, și după plata avansului prevăzut la articolul 7. Nicio rezervare nu este confirmată fără avans. Clientul furnizează informații exacte (adrese, ore, numărul zborului sau al trenului, numărul de pasageri și de bagaje, animal, scaun cu rotile pliabil, minor care călătorește fără părinți) și răspunde de consecințele unor informații greșite.',
         ] },
         { h2: '2. Preț', paras: [
           `Prețul cursei este fix și îi este confirmat clientului înainte de cursă. Tarifele afișate pe site, în [tabelul de tarife](${homeRates('ro')}), sunt orientative până la această confirmare. Traseele care nu figurează în tabel se stabilesc la cerere.`,
@@ -213,18 +222,21 @@ export default {
           `Peste timpul de așteptare inclus (bagaje, formalități…), așteptarea se facturează la tariful orar al categoriei vehiculului (tariful „șofer la dispoziție”): ${H.business} € pe oră cu Mercedes Clasa E, ${H.luxe} € cu Mercedes Clasa S, ${H.van} € cu Mercedes Clasa V și ${H.eco} € cu Tesla.`,
         ] },
         { h2: '4. Anulare și modificare', list: [
-          'Anulare gratuită cu până la 24 de ore înainte de ora preluării: avansul plătit este rambursat.',
-          'Anulare cu mai puțin de 24 de ore înainte de preluare: cursa este datorată integral (100 %).',
+          'Anulare gratuită cu până la 24 de ore înainte de ora preluării: sumele plătite (avans sau plată integrală) se rambursează 100 %.',
+          'Anulare cu mai puțin de 24 de ore înainte de preluare: nicio rambursare, cursa este datorată integral (100 %), inclusiv atunci când prețul a fost plătit integral în avans.',
           `Client absent la locul convenit („no-show”): dacă nu există vești de la client la ${NS} de minute după ora programată, cursa se facturează integral (100 %). Dacă clientul răspunde și cere șoferului să aștepte, așteptarea se facturează ca „șofer la dispoziție”, la tariful orar al categoriei vehiculului.`,
           'Orice cerere de modificare (oră, adresă, vehicul) se transmite cât mai devreme prin telefon sau WhatsApp; este acceptată în limita disponibilității și poate modifica prețul, care este atunci confirmat din nou.',
         ], after: [
-          'Dacă cursa nu poate fi efectuată din cauza CDG TRANSFERT VTC, clientul este informat cât mai repede, iar cursa anulată nu se facturează, iar avansul plătit este rambursat.',
+          'Dacă cursa nu poate fi efectuată din cauza CDG TRANSFERT VTC, clientul este informat cât mai repede, iar cursa anulată nu se facturează, iar sumele plătite sunt rambursate.',
           'Contractele de transport de pasageri sunt excluse de la dreptul de retragere aplicabil contractelor la distanță (articolul L221-2 din Codul consumului din Franța): se aplică regulile de anulare de mai sus.',
         ] },
         { h2: '5. Vehicule, pasageri, bagaje și copii', paras: [
           'Capacități maxime: Mercedes Clasa E și Clasa S, 3 pasageri, 2 valize mari și 2 mici; Mercedes Clasa V, 6 pasageri și 6 valize; Tesla, 4 pasageri și 4 valize. Peste aceste limite se pot rezerva mai multe vehicule deodată, prin rețeaua de șoferi parteneri verificați.',
           'Scaunele auto și înălțătoarele sunt oferite la cerere pentru toate vehiculele: indicați numărul lor la rezervare, împreună cu vârsta copiilor. Centura de siguranță este obligatorie pentru toți pasagerii.',
           'La bord, pasagerii au apă la dispoziție.',
+          'Animale: acceptate la cerere, de precizat obligatoriu la rezervare (specie, cușcă sau cutie de transport). Șoferul poate cere ca animalul să călătorească în cușcă sau cutie. Câinii ghid și câinii de asistență sunt acceptați întotdeauna, conform legii; trebuie indicați și ei la rezervare, pentru ca șoferul să fie informat.',
+          'Scaun cu rotile: un scaun cu rotile pliabil este acceptat în portbagaj, de precizat obligatoriu la rezervare; reduce locul disponibil pentru bagaje. Transportul unei persoane care rămâne în scaunul cu rotile este imposibil, vehiculele nefiind adaptate.',
+          'Minori: copiii mici trebuie să călătorească cu un părinte sau cu un adult responsabil; șoferul refuză să preia singur un copil mic. Un minor mai mare poate călători fără părinți doar cu autorizația scrisă a acestora, prezentată la preluare, și cu acordul prealabil al șoferului dat la confirmare. Vârsta și condițiile se confirmă la rezervare.',
         ] },
         { h2: '6. Șofer la dispoziție (cu ora)', paras: [
           `Punerea la dispoziție a unui șofer și a vehiculului se facturează cu ora, în funcție de categorie: ${H.business} € pe oră cu Mercedes Clasa E, ${H.van} € cu Mercedes Clasa V, ${H.luxe} € cu Mercedes Clasa S și ${H.eco} € cu Tesla. Durata minimă: ${MIN} ore. Pentru fiecare oră rezervată sunt incluși ${KM} km, indiferent de categorie (de exemplu ${5 * KM} km pentru 5 ore); kilometrii suplimentari se stabilesc la cerere.`,

@@ -88,7 +88,7 @@ Si des proches arrivent par le train ou l’avion la veille, nos articles sur la
 
 ## Réserver et payer
 
-Réservez dès que la date est connue, surtout pour un samedi entre mai et septembre, période très demandée. Indiquez le programme, les adresses et le véhicule souhaité. La réservation est confirmée après le paiement d’un acompte de 30 % (virement ou lien de paiement envoyé par le chauffeur) ; le solde se règle à bord en espèces ou par carte, ou la totalité à l’avance. Une facture est fournie. L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement de l’acompte.
+Réservez dès que la date est connue, surtout pour un samedi entre mai et septembre, période très demandée. Indiquez le programme, les adresses et le véhicule souhaité. La réservation est confirmée après le paiement d’un acompte de 30 % (virement ou lien de paiement envoyé par le chauffeur) ; le solde se règle à bord en espèces ou par carte, ou la totalité à l’avance. Une facture est fournie. L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement intégral des sommes versées (acompte ou paiement total).
 
 ## À retenir
 

@@ -16,9 +16,9 @@ faq:
   - question: "Quand faut-il demander l’assistance à l’aéroport ?"
     answer: "En général au moins 48 heures avant le vol, auprès de votre compagnie aérienne ou de votre agence de voyages, qui transmet la demande à l’aéroport."
   - question: "Un fauteuil roulant pliant peut-il voyager dans le coffre ?"
-    answer: "Un fauteuil pliant se transporte en général dans le coffre, comme un bagage. Signalez-le lors de la confirmation de la course pour que nous vous confirmions le véhicule adapté."
+    answer: "Oui, un fauteuil roulant pliant est accepté dans le coffre. Indiquez-le obligatoirement dans le formulaire de réservation : il réduit la place pour les valises, et le formulaire vous propose au besoin la Classe V."
   - question: "Vos véhicules sont-ils adaptés aux fauteuils roulants ?"
-    answer: "Nos véhicules sont des berlines Mercedes, des Tesla et des vans Mercedes Classe V ; ils ne permettent pas de voyager assis dans son fauteuil. Décrivez vos besoins : nous vous indiquons ce qui est possible."
+    answer: "Non : nos véhicules (berlines Mercedes, Tesla, vans Mercedes Classe V) ne sont pas aménagés, et transporter une personne restant assise dans son fauteuil est impossible. Le passager doit pouvoir s’asseoir sur un siège ; le fauteuil plié voyage dans le coffre."
 ---
 
 À Orly, les voyageurs à mobilité réduite peuvent bénéficier d’une assistance gratuite dans l’aéroport, à demander en général au moins 48 heures avant le vol auprès de la compagnie aérienne. Pour le trajet entre Paris et l’aéroport, décrivez vos besoins lors de la confirmation de la course : nous vous indiquons ce qui est possible et le véhicule le plus adapté.
@@ -66,7 +66,7 @@ Pour que le trajet se passe bien, décrivez vos besoins lors de la confirmation 
 - **la hauteur de siège qui vous convient** : l’accès diffère entre une berline et un van ;
 - **les bagages et les accompagnants**, pour choisir un véhicule assez grand.
 
-Nos véhicules sont des berlines Mercedes Classe E et Classe S, des Tesla et des vans Mercedes Classe V. Ils ne sont pas équipés pour transporter une personne qui reste assise dans son fauteuil roulant. Un fauteuil pliant se transporte en général dans le coffre, comme un bagage. Nous vous indiquons ce qui est possible selon votre situation.
+Nos véhicules sont des berlines Mercedes Classe E et Classe S, des Tesla et des vans Mercedes Classe V. Ils ne sont pas équipés pour transporter une personne qui reste assise dans son fauteuil roulant. Un fauteuil roulant pliant est accepté dans le coffre, à indiquer obligatoirement à la réservation (question « Fauteuil roulant pliant à transporter ? » du formulaire) : il réduit la place pour les valises.
 
 ## Voyager avec un accompagnant
 
@@ -94,5 +94,5 @@ Les mêmes règles d’assistance s’appliquent à l’aéroport Charles-de-Gau
 
 - L’assistance dans l’aéroport est gratuite ; demandez-la en général au moins 48 heures avant le vol, auprès de la compagnie.
 - Décrivez vos besoins lors de la confirmation de la course : nous vous indiquons ce qui est possible.
-- Nos véhicules ne permettent pas de voyager assis dans son fauteuil ; un fauteuil pliant voyage en général dans le coffre.
+- Transporter une personne restant assise dans son fauteuil est impossible (véhicules non aménagés) ; un fauteuil pliant voyage dans le coffre, à indiquer à la réservation.
 - Signalez fauteuil, équipements et bagages pour avoir le véhicule adapté.

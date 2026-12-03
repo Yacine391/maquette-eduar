@@ -79,7 +79,7 @@ Many families travel with young children to Disneyland Paris. The same rules app
 
 ## Booking and payment
 
-Book online, by phone or on WhatsApp. The booking is confirmed once a 30% deposit is paid, by bank transfer or through a payment link sent by the chauffeur; the balance is paid on board in cash or by card, or in full in advance. Free cancellation is possible up to 24 hours before pick-up, with the deposit refunded. Read our guide on [how booking and the 30% deposit work](/blog/english-guides/booking-and-deposit-explained).
+Book online, by phone or on WhatsApp. The booking is confirmed once a 30% deposit is paid, by bank transfer or through a payment link sent by the chauffeur; the balance is paid on board in cash or by card, or in full in advance. Free cancellation is possible up to 24 hours before pick-up, with a full refund of the amounts paid (deposit or full payment). Read our guide on [how booking and the 30% deposit work](/blog/english-guides/booking-and-deposit-explained).
 
 ## A note on safety
 

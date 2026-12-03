@@ -82,7 +82,7 @@ Notre article sur la [facture au nom de la société](/blog/voyages-affaires/fac
 
 Chaque réservation est confirmée après le paiement d’un acompte d’au moins 30 % du prix, par virement ou par un lien de paiement envoyé par le chauffeur. Le solde se règle à bord en espèces ou par carte, ou la totalité peut être payée à l’avance : c’est souvent plus simple quand le voyageur n’est pas la personne qui paie.
 
-L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement de l’acompte ; à moins de 24 h, la course est due à 100 %. Pour des agendas qui bougent, prévenez dès qu’un déplacement est reporté.
+L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement intégral des sommes versées (acompte ou paiement total) ; à moins de 24 h, la course est due à 100 %. Pour des agendas qui bougent, prévenez dès qu’un déplacement est reporté.
 
 ## Les trajets les plus fréquents
 

@@ -1,6 +1,6 @@
 ---
 title: "Annuler ou modifier une réservation de VTC"
-description: "Annulation gratuite jusqu’à 24 h avant la prise en charge, acompte remboursé, course due à moins de 24 h, modification d’horaire ou d’adresse : les règles."
+description: "Annulation gratuite jusqu’à 24 h avant la prise en charge, sommes versées remboursées, course due à moins de 24 h, modification d’horaire : les règles."
 date: "2026-12-01"
 updated: "2026-12-01"
 category: conseils-voyageurs
@@ -12,7 +12,7 @@ image: classe-e-arc-triomphe
 imageAlt: "Mercedes Classe E noire garée sur une avenue parisienne, l’Arc de Triomphe en arrière-plan"
 faq:
   - question: "Jusqu’à quand peut-on annuler gratuitement ?"
-    answer: "L’annulation gratuite est possible jusqu’à 24 h avant l’heure de prise en charge ; l’acompte versé est alors remboursé."
+    answer: "L’annulation gratuite est possible jusqu’à 24 h avant l’heure de prise en charge ; les sommes versées (acompte ou paiement total) sont alors remboursées à 100 %."
   - question: "Que se passe-t-il si j’annule moins de 24 h avant ?"
     answer: "À moins de 24 h de la prise en charge, la course est due à 100 %."
   - question: "Peut-on modifier l’horaire ou l’adresse ?"
@@ -21,7 +21,7 @@ faq:
     answer: "Un retard de vol ou de train n’est jamais facturé : le chauffeur suit votre arrivée en temps réel, vous n’avez rien à modifier."
 ---
 
-L’annulation gratuite est possible jusqu’à 24 h avant l’heure de prise en charge, avec remboursement de l’acompte ; à moins de 24 h, la course est due à 100 %. Une modification d’horaire, d’adresse ou de véhicule se demande au plus tôt par téléphone ou WhatsApp : elle est acceptée sous réserve de disponibilité, et le prix est confirmé à nouveau si besoin.
+L’annulation gratuite est possible jusqu’à 24 h avant l’heure de prise en charge, avec remboursement intégral des sommes versées (acompte ou paiement total) ; à moins de 24 h, la course est due à 100 %. Une modification d’horaire, d’adresse ou de véhicule se demande au plus tôt par téléphone ou WhatsApp : elle est acceptée sous réserve de disponibilité, et le prix est confirmé à nouveau si besoin.
 
 Un rendez-vous déplacé, un vol modifié par la compagnie, un voyage annulé : les projets changent. Les règles d’annulation et de modification figurent dans nos conditions générales de vente ; voici ce qu’elles signifient concrètement, avec des exemples.
 
@@ -29,7 +29,7 @@ Un rendez-vous déplacé, un vol modifié par la compagnie, un voyage annulé : 
 
 | Moment de l’annulation | Conséquence |
 |---|---|
-| Plus de 24 h avant la prise en charge | Annulation gratuite, acompte remboursé |
+| Plus de 24 h avant la prise en charge | Annulation gratuite, sommes versées remboursées à 100 % |
 | Moins de 24 h avant la prise en charge | Course due à 100 % |
 
 Le délai se compte à partir de l’heure de prise en charge prévue. Pour une prise en charge le samedi à 8 h, l’annulation est gratuite jusqu’au vendredi 8 h, soit 24 h avant.
@@ -38,7 +38,7 @@ Ces règles sont celles des [conditions générales de vente](/cgv). Les contrat
 
 ## Comment annuler
 
-Prévenez-nous par téléphone ou WhatsApp, en précisant le nom de la réservation, la date et le trajet. Gardez une trace de votre message : elle fait foi de l’heure de l’annulation. Si l’annulation intervient plus de 24 h avant la prise en charge, l’acompte vous est remboursé.
+Prévenez-nous par téléphone ou WhatsApp, en précisant le nom de la réservation, la date et le trajet. Gardez une trace de votre message : elle fait foi de l’heure de l’annulation. Si l’annulation intervient au moins 24 h avant la prise en charge, les sommes versées (acompte ou paiement total) vous sont remboursées à 100 % ; à moins de 24 h, aucun remboursement n’est possible.
 
 ## Modifier une réservation
 
@@ -63,11 +63,11 @@ Si vous n’êtes pas au rendez-vous et que vous ne donnez pas de nouvelles 20 m
 
 ## Quand la course ne peut pas être assurée de notre fait
 
-Si la course ne peut pas être assurée du fait de CDG TRANSFERT VTC, vous en êtes informé dès que possible ; la course annulée n’est pas facturée et l’acompte versé est remboursé.
+Si la course ne peut pas être assurée du fait de CDG TRANSFERT VTC, vous en êtes informé dès que possible ; la course annulée n’est pas facturée et les sommes versées sont remboursées.
 
 ## Quelques exemples
 
-- **Vous annulez le mardi à 10 h un transfert prévu le jeudi à 7 h** : plus de 24 h avant, l’annulation est gratuite et l’acompte remboursé.
+- **Vous annulez le mardi à 10 h un transfert prévu le jeudi à 7 h** : plus de 24 h avant, l’annulation est gratuite et les sommes versées sont remboursées à 100 %.
 - **Vous annulez le mercredi à 20 h la même course** : moins de 24 h avant, la course est due à 100 %.
 - **Votre vol atterrit avec trois heures de retard** : rien à modifier, le retard n’est pas facturé.
 - **Vous voulez partir une heure plus tôt** : demandez-le au plus tôt ; la modification est acceptée sous réserve de disponibilité.
@@ -93,7 +93,7 @@ Si vous avez réservé un aller et un retour, ou plusieurs trajets pour un séjo
 
 ## À retenir
 
-- Annulation gratuite jusqu’à 24 h avant la prise en charge, avec remboursement de l’acompte.
+- Annulation gratuite jusqu’à 24 h avant la prise en charge, avec remboursement intégral des sommes versées (acompte ou paiement total).
 - À moins de 24 h, la course est due à 100 %.
 - Modification au plus tôt, sous réserve de disponibilité ; le prix est confirmé à nouveau si besoin.
 - Un retard de vol ou de train ne demande aucune modification : il n’est jamais facturé.

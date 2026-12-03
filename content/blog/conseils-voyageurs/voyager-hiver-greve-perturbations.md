@@ -16,7 +16,7 @@ faq:
   - question: "Que se passe-t-il si mon vol est retardé à cause de la neige ?"
     answer: "Le vol est suivi en temps réel : un retard n’est jamais facturé, même de 4 ou 5 heures, et l’attente est incluse jusqu’à 1 h après l’atterrissage."
   - question: "Peut-on annuler si le vol est annulé ?"
-    answer: "L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement de l’acompte. À moins de 24 h, la course est due à 100 % : prévenez-nous au plus tôt."
+    answer: "L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement intégral des sommes versées (acompte ou paiement total). À moins de 24 h, la course est due à 100 % : prévenez-nous au plus tôt."
   - question: "Faut-il partir plus tôt en cas de neige ?"
     answer: "Oui, prévoyez une marge plus large : les conditions de circulation peuvent allonger nettement le trajet. L’heure de prise en charge est fixée avec vous lors de la confirmation."
 ---
@@ -59,7 +59,7 @@ Si votre vol est annulé ou votre voyage reporté, prévenez-nous au plus tôt p
 
 | Situation | Ce qui s’applique |
 |---|---|
-| Annulation plus de 24 h avant la prise en charge | Annulation gratuite, acompte remboursé |
+| Annulation plus de 24 h avant la prise en charge | Annulation gratuite, sommes versées remboursées à 100 % |
 | Annulation moins de 24 h avant | Course due à 100 % |
 | Nouveau vol le même jour ou un autre jour | Modification, sous réserve de disponibilité |
 
@@ -101,5 +101,5 @@ Le jour du départ, consultez régulièrement l’état de votre vol ou de votre
 
 - Grève ou intempéries : réservez à l’avance et partez avec une marge plus large.
 - Donnez votre numéro de vol ou de train : un retard n’est jamais facturé.
-- Prévenez-nous au plus tôt d’une annulation : gratuite jusqu’à 24 h avant, avec remboursement de l’acompte.
+- Prévenez-nous au plus tôt d’une annulation : gratuite jusqu’à 24 h avant, avec remboursement intégral des sommes versées (acompte ou paiement total).
 - Pendant les vacances d’hiver, réservez plus tôt et prévoyez le volume de bagages.

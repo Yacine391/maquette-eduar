@@ -1,6 +1,6 @@
 ---
 title: "Cancellation policy explained: the 24-hour rule"
-description: "Free cancellation up to 24 hours before pick-up with the deposit refunded, full fare due after that, changes, delays and no-shows: our rules with examples."
+description: "Free cancellation up to 24 hours before pick-up with a full refund, full fare due after that, changes, delays and no-shows: our rules with examples."
 date: "2026-12-01"
 updated: "2026-12-01"
 category: english-guides
@@ -13,7 +13,7 @@ image: classe-s-face
 imageAlt: "Black Mercedes S-Class seen from the front, parked in front of the glass entrance of a building"
 faq:
   - question: "Can I cancel for free?"
-    answer: "Yes, free cancellation is possible up to 24 hours before the pick-up time, and the deposit you paid is refunded."
+    answer: "Yes, free cancellation is possible up to 24 hours before the pick-up time, and the amounts paid (deposit or full payment) are refunded in full."
   - question: "What if I cancel less than 24 hours before?"
     answer: "With less than 24 hours’ notice, the full fare (100%) is due."
   - question: "My flight is delayed: do I need to change my booking?"
@@ -22,7 +22,7 @@ faq:
     answer: "If we have no news from you 20 minutes after the scheduled time, the full fare is charged. If you answer and ask the driver to wait, the waiting time is charged at the hourly rate of the vehicle category."
 ---
 
-Free cancellation is possible up to 24 hours before the pick-up time, and the deposit you paid is refunded. With less than 24 hours’ notice, the full fare is due. A flight or train delay never needs a change: it is tracked in real time and never charged. To change the time, address or vehicle, contact us as early as possible by phone or WhatsApp.
+Free cancellation is possible up to 24 hours before the pick-up time, and the amounts you paid (deposit or full payment) are refunded in full. With less than 24 hours’ notice, there is no refund and the full fare is due. A flight or train delay never needs a change: it is tracked in real time and never charged. To change the time, address or vehicle, contact us as early as possible by phone or WhatsApp.
 
 Travel plans change: a meeting is moved, an airline reschedules a flight, a trip is cancelled. Our rules on cancellations and changes are set out in our terms and conditions of sale. This guide explains what they mean in practice, with examples.
 
@@ -30,7 +30,7 @@ Travel plans change: a meeting is moved, an airline reschedules a flight, a trip
 
 | When you cancel | What happens |
 |---|---|
-| More than 24 hours before pick-up | Free cancellation, deposit refunded |
+| More than 24 hours before pick-up | Free cancellation, amounts paid refunded in full |
 | Less than 24 hours before pick-up | Full fare (100%) due |
 
 The 24 hours are counted from the scheduled pick-up time. For a pick-up on Saturday at 8 am, cancellation is free until Friday at 8 am.
@@ -39,7 +39,7 @@ These rules are part of our [terms and conditions of sale](/en/cgv). Passenger t
 
 ## How to cancel
 
-Contact us by phone or WhatsApp with the booking name, the date and the trip. A written message, on WhatsApp for example, keeps a record of the time you cancelled. If you cancel more than 24 hours before pick-up, your deposit is refunded.
+Contact us by phone or WhatsApp with the booking name, the date and the trip. A written message, on WhatsApp for example, keeps a record of the time you cancelled. If you cancel at least 24 hours before pick-up, the amounts you paid are refunded in full; with less than 24 hours’ notice, nothing is refunded.
 
 ## Changing a booking
 
@@ -64,11 +64,11 @@ If you are not at the meeting point and we have no news from you 20 minutes afte
 
 ## If we cannot provide the ride
 
-If the ride cannot be provided because of CDG TRANSFERT VTC, you are informed as soon as possible; the cancelled ride is not charged and your deposit is refunded.
+If the ride cannot be provided because of CDG TRANSFERT VTC, you are informed as soon as possible; the cancelled ride is not charged and the amounts you paid are refunded.
 
 ## Examples
 
-- **You cancel on Tuesday at 10 am a transfer booked for Thursday at 7 am**: more than 24 hours before, so cancellation is free and the deposit is refunded.
+- **You cancel on Tuesday at 10 am a transfer booked for Thursday at 7 am**: more than 24 hours before, so cancellation is free and the amounts paid (deposit or full payment) are refunded in full.
 - **You cancel the same ride on Wednesday at 8 pm**: less than 24 hours before, so the full fare is due.
 - **Your flight lands three hours late**: nothing to change, the delay is not charged.
 - **You want to leave one hour earlier**: ask as early as possible; the change is accepted subject to availability.
@@ -80,7 +80,7 @@ If your plans are still uncertain, you can book anyway and note the 24-hour limi
 
 ## Booking for someone else
 
-If you booked a ride for a relative, a colleague or a guest, you are the person who should cancel or change it, since the booking was confirmed with you. Give the traveller’s name in your message so that there is no confusion. If you paid the full amount in advance, a free cancellation more than 24 hours before pick-up means the ride is not charged: mention it in your cancellation message.
+If you booked a ride for a relative, a colleague or a guest, you are the person who should cancel or change it, since the booking was confirmed with you. Give the traveller’s name in your message so that there is no confusion. If you paid the full amount in advance, the same rule applies: cancelling at least 24 hours before pick-up gives a full refund of everything paid; with less than 24 hours’ notice, nothing is refunded.
 
 ## Group bookings
 
@@ -88,7 +88,7 @@ When several vehicles are booked for a group, each ride follows the same rules. 
 
 ## Key points
 
-- Free cancellation up to 24 hours before pick-up, deposit refunded.
+- Free cancellation up to 24 hours before pick-up, amounts paid refunded in full.
 - With less than 24 hours’ notice, the full fare is due.
 - Changes as early as possible, subject to availability; the fare is confirmed again if needed.
 - Delays never need a change: they are tracked and never charged.

@@ -121,6 +121,9 @@ ${SERVICE_LIST.map(s => `- [${s.i18n.fr.nav}](${pageUrl('fr', s.slug)}) : ${s.i1
 - ${CONDITIONS.fr.vat}
 - ${CONDITIONS.fr.included}
 - ${CONDITIONS.fr.childSeats}
+- ${CONDITIONS.fr.pets}
+- ${CONDITIONS.fr.wheelchair}
+- ${CONDITIONS.fr.minors}
 
 ## Véhicules
 

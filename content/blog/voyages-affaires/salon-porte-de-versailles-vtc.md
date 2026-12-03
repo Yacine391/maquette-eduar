@@ -92,7 +92,7 @@ Sans nouvelles de votre part 20 minutes après l’heure prévue, la course est 
 
 ## Réserver et payer
 
-Réservez par le formulaire du site, par téléphone ou par WhatsApp, en précisant le salon, le pavillon et vos horaires. La réservation est confirmée après le paiement d’un acompte de 30 % (virement ou lien de paiement envoyé par le chauffeur) ; le solde se règle à bord en espèces ou par carte. Une facture est fournie pour chaque course. L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement de l’acompte.
+Réservez par le formulaire du site, par téléphone ou par WhatsApp, en précisant le salon, le pavillon et vos horaires. La réservation est confirmée après le paiement d’un acompte de 30 % (virement ou lien de paiement envoyé par le chauffeur) ; le solde se règle à bord en espèces ou par carte. Une facture est fournie pour chaque course. L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement intégral des sommes versées (acompte ou paiement total).
 
 ## Plusieurs jours de salon
 

@@ -33,7 +33,7 @@ import { EMAILJS_CONFIG } from '../../config/emailjs'
 import AddressAutocomplete from './AddressAutocomplete'
 import { PHONE_E164, PHONE_DISPLAY, whatsappLink } from '../../constants/contact'
 import { pagePath } from '../../routes'
-import { LIMITS, PASSENGERS, LUGGAGE, checkBooking, cleanText, cleanParams, tooFast, rateLimited, recordSend } from '../../utils/bookingGuard'
+import { LIMITS, PASSENGERS, LUGGAGE, MINOR_AGES, checkBooking, cleanText, cleanParams, tooFast, rateLimited, recordSend, animalSummary, wheelchairSummary, minorSummary } from '../../utils/bookingGuard'
 
 // Date du jour au format AAAA-MM-JJ (heure locale) : date minimale du formulaire
 const todayISO = () => {
@@ -58,6 +58,10 @@ export default function BookingModule({ t, lang }) {
     passengers: '1',
     luggage:   '1',
     flightNumber: '',
+    // Besoins particuliers (facultatifs, Non par défaut)
+    pet: 'no', petAssist: 'no', petType: '', petCarrier: '',
+    wheelchair: 'no',
+    minor: 'no', minorAge: '',
     website:   '',   // champ piège : invisible, rempli seulement par les robots
   })
   const [submitted, setSubmitted] = useState(false)
@@ -78,7 +82,8 @@ export default function BookingModule({ t, lang }) {
   const showFlight = isTravelHub(form.pickup) || isTravelHub(form.dropoff)
   const flightValue = showFlight ? form.flightNumber : ''
   // Capacité de la catégorie choisie dépassée → Classe V ou plusieurs véhicules
-  const advice = capacityAdvice(form.vehicleId, form.passengers, form.luggage)
+  // Fauteuil roulant pliant : il occupe le coffre (moins de place pour les bagages)
+  const advice = capacityAdvice(form.vehicleId, form.passengers, form.luggage, form.wheelchair === 'yes')
 
   // Prix transmis dans la demande : celui affiché, ou calculé si le client
   // n'a pas cliqué sur « Obtenir une estimation »
@@ -150,6 +155,9 @@ export default function BookingModule({ t, lang }) {
       passengers:   form.passengers,
       luggage:      form.luggage,
       flight_number: flightValue,
+      animal:       animalSummary(form),
+      wheelchair:   wheelchairSummary(form),
+      unaccompanied_minor: minorSummary(form),
       price:        priceLabel,
     })
     // Options du SDK : clé publique + refus des navigateurs automatisés
@@ -220,6 +228,9 @@ export default function BookingModule({ t, lang }) {
     `• Passagers : ${c(form.passengers, 1)} · Bagages : ${c(form.luggage, 2)}`,
     ...(flightValue.trim() ? [`• Vol / train : ${c(flightValue, LIMITS.flight)}`] : []),
     ...(form.childSeats !== '0' ? [`• Sièges enfant / rehausseurs : ${c(form.childSeats, 1)}`] : []),
+    ...(form.pet === 'yes' ? [`• Animal : ${animalSummary(form)}`] : []),
+    ...(form.wheelchair === 'yes' ? ['• Fauteuil roulant pliant : Oui'] : []),
+    ...(form.minor === 'yes' ? [`• Mineur sans ses parents : ${minorSummary(form)}`] : []),
     `• Prix estimé : ${requestPrice()}`,
   ].join('\n')
 
@@ -264,6 +275,29 @@ export default function BookingModule({ t, lang }) {
     sending:  { fr: 'Envoi…', en: 'Sending…', ru: 'Отправка…', ro: 'Trimitere…' },
     seats:    { fr: 'Siège enfant / rehausseur (nombre)', en: 'Child seat / booster (number)', ru: 'Детское кресло / бустер (количество)', ro: 'Scaun copil / înălțător (număr)' },
     seatsNone:{ fr: 'Aucun', en: 'None', ru: 'Не нужно', ro: 'Niciunul' },
+    special:  { fr: 'Besoins particuliers', en: 'Special requirements', ru: 'Особые потребности', ro: 'Cerințe speciale' },
+    yes:      { fr: 'Oui', en: 'Yes', ru: 'Да', ro: 'Da' },
+    no:       { fr: 'Non', en: 'No', ru: 'Нет', ro: 'Nu' },
+    choose:   { fr: 'Choisir…', en: 'Choose…', ru: 'Выберите…', ro: 'Alegeți…' },
+    years:    { fr: 'ans', en: 'years old', ru: 'лет', ro: 'ani' },
+    pet:      { fr: 'Voyagez-vous avec un animal ?', en: 'Are you travelling with an animal?', ru: 'Вы путешествуете с животным?', ro: 'Călătoriți cu un animal?' },
+    petAssist:{ fr: 'Chien guide ou chien d’assistance ? (toujours accepté)', en: 'Guide dog or assistance dog? (always accepted)', ru: 'Собака-поводырь или собака-помощник? (принимается всегда)', ro: 'Câine ghid sau câine de asistență? (acceptat întotdeauna)' },
+    petType:  { fr: 'Quel animal ?', en: 'Which animal?', ru: 'Какое животное?', ro: 'Ce animal?' },
+    petCarrier:{ fr: 'Sera-t-il dans une cage ou un panier de transport ?', en: 'Will it travel in a cage or a pet carrier?', ru: 'Будет ли оно в клетке или переноске?', ro: 'Va călători într-o cușcă sau o cutie de transport?' },
+    petNote:  { fr: 'Animaux acceptés sur demande : le chauffeur peut demander que l’animal voyage en cage ou en panier.', en: 'Animals accepted on request: the chauffeur may ask for the animal to travel in a cage or carrier.', ru: 'Животные — по запросу: водитель может попросить перевозить животное в клетке или переноске.', ro: 'Animale acceptate la cerere: șoferul poate cere ca animalul să călătorească în cușcă sau cutie de transport.' },
+    wheelchair:{ fr: 'Fauteuil roulant pliant à transporter ?', en: 'Folding wheelchair to carry?', ru: 'Нужно перевезти складное инвалидное кресло?', ro: 'Scaun cu rotile pliabil de transportat?' },
+    wheelchairNote:{ fr: 'Le fauteuil plié voyage dans le coffre. Le passager doit pouvoir s’asseoir sur un siège : transporter une personne restant assise dans son fauteuil est impossible (véhicules non aménagés).', en: 'The folded wheelchair travels in the boot. The passenger must be able to sit on a seat: carrying a person who stays seated in their wheelchair is not possible (vehicles not adapted).', ru: 'Сложенное кресло перевозится в багажнике. Пассажир должен пересесть на сиденье: перевозка человека, остающегося в кресле, невозможна (автомобили не оборудованы).', ro: 'Scaunul pliat călătorește în portbagaj. Pasagerul trebuie să se poată așeza pe un scaun: transportul unei persoane care rămâne în scaunul cu rotile este imposibil (vehicule neadaptate).' },
+    minor:    { fr: 'Un mineur voyage-t-il sans ses parents ?', en: 'Is a minor travelling without their parents?', ru: 'Едет ли несовершеннолетний без родителей?', ro: 'Călătorește un minor fără părinți?' },
+    minorAge: { fr: 'Âge du mineur', en: 'Age of the minor', ru: 'Возраст несовершеннолетнего', ro: 'Vârsta minorului' },
+    minorNote:{ fr: 'Les jeunes enfants doivent être accompagnés d’un parent ou d’un adulte responsable. Un mineur plus âgé peut voyager seul uniquement avec une autorisation écrite de ses parents, présentée à la prise en charge, et l’accord préalable du chauffeur lors de la confirmation. Âge et conditions confirmés lors de la réservation.', en: 'Young children must travel with a parent or a responsible adult. An older minor may travel alone only with written permission from their parents, shown at pick-up, and the chauffeur’s prior agreement when the booking is confirmed. Age and conditions are confirmed when booking.', ru: 'Маленькие дети должны ехать с родителем или ответственным взрослым. Несовершеннолетний постарше может ехать один только с письменным разрешением родителей, предъявленным при посадке, и с предварительного согласия водителя при подтверждении. Возраст и условия подтверждаются при бронировании.', ro: 'Copiii mici trebuie însoțiți de un părinte sau de un adult responsabil. Un minor mai mare poate călători singur doar cu autorizația scrisă a părinților, prezentată la preluare, și cu acordul prealabil al șoferului la confirmare. Vârsta și condițiile se confirmă la rezervare.' },
+    errPet:   { fr: 'Précisez l’animal (2 à 40 caractères) et s’il voyage en cage ou en panier.', en: 'Please state the animal (2 to 40 characters) and whether it travels in a cage or carrier.', ru: 'Укажите животное (от 2 до 40 символов) и будет ли оно в клетке или переноске.', ro: 'Precizați animalul (2–40 de caractere) și dacă va călători în cușcă sau cutie.' },
+    errMinor: { fr: 'Indiquez l’âge du mineur qui voyage sans ses parents.', en: 'Please give the age of the minor travelling without their parents.', ru: 'Укажите возраст несовершеннолетнего, который едет без родителей.', ro: 'Indicați vârsta minorului care călătorește fără părinți.' },
+    petShort: { fr: 'Animal', en: 'Animal', ru: 'Животное', ro: 'Animal' },
+    petAssistShort:{ fr: 'Chien guide / d’assistance', en: 'Guide / assistance dog', ru: 'Собака-поводырь / помощник', ro: 'Câine ghid / de asistență' },
+    wheelchairShort:{ fr: 'Fauteuil roulant pliant', en: 'Folding wheelchair', ru: 'Складное кресло', ro: 'Scaun cu rotile pliabil' },
+    minorShort:{ fr: 'Mineur sans ses parents', en: 'Minor without parents', ru: 'Несовершеннолетний без родителей', ro: 'Minor fără părinți' },
+    wcFull:   { fr: 'Le fauteuil roulant pliant occupe le coffre : il ne reste pas de place pour des valises dans ce véhicule.', en: 'The folding wheelchair takes up the boot: there is no room left for suitcases in this vehicle.', ru: 'Складное кресло занимает багажник: места для чемоданов в этом автомобиле не остаётся.', ro: 'Scaunul cu rotile pliabil ocupă portbagajul: nu mai rămâne loc pentru valize în acest vehicul.' },
+    wcVan:    { fr: 'Dans le van, le fauteuil plié prend la place de 2 valises.', en: 'In the van, the folded wheelchair takes the space of 2 suitcases.', ru: 'В минивэне сложенное кресло занимает место 2 чемоданов.', ro: 'În van, scaunul pliat ocupă locul a 2 valize.' },
     seatsShort:{ fr: 'Sièges enfant / rehausseurs', en: 'Child seats / boosters', ru: 'Детские кресла / бустеры', ro: 'Scaune copil / înălțătoare' },
   }
   const lbl = (key) => L[key]?.[lang] ?? L[key]?.fr ?? ''
@@ -276,7 +310,9 @@ export default function BookingModule({ t, lang }) {
     const more = advice === 'van'
       ? { fr: `Le van ${van.model} accueille jusqu’à ${van.seats} passagers et ${luggageLabel(van, 'fr')}. Sur demande, nous organisons aussi plusieurs véhicules.`, en: `The ${van.model} van takes up to ${van.seats} passengers and ${luggageLabel(van, 'en')}. On request, we can also arrange several vehicles.`, ru: `Минивэн ${van.model} вмещает до ${van.seats} пассажиров и ${luggageLabel(van, 'ru')}. По запросу мы также организуем несколько автомобилей.`, ro: `Van-ul ${van.model} primește până la ${van.seats} pasageri și ${luggageLabel(van, 'ro')}. La cerere, organizăm și mai multe vehicule.` }[lang]
       : { fr: 'Sur demande, nous organisons plusieurs véhicules grâce à notre réseau de chauffeurs partenaires vérifiés : envoyez votre demande, nous vous rappelons pour l’organiser.', en: 'On request, we arrange several vehicles through our network of vetted partner chauffeurs: send your request and we will call you back to organise it.', ru: 'По запросу мы организуем несколько автомобилей благодаря сети проверенных водителей-партнёров: отправьте заявку, и мы перезвоним вам, чтобы всё организовать.', ro: 'La cerere, organizăm mai multe vehicule prin rețeaua noastră de șoferi parteneri verificați: trimiteți cererea, vă sunăm înapoi pentru organizare.' }[lang]
-    return `${cap} ${more}`
+    // Fauteuil roulant : il occupe le coffre (berline / Tesla) ou 2 places de valise (van)
+    const wc = form.wheelchair === 'yes' ? `${lbl(v.id === 'van' ? 'wcVan' : 'wcFull')} ` : ''
+    return `${wc}${cap} ${more}`
   }
 
   // ── Écran de confirmation ──
@@ -312,6 +348,9 @@ export default function BookingModule({ t, lang }) {
               <SummaryRow label={lbl('paxShort')} value={`${form.passengers} · ${form.luggage}`} />
               {flightValue.trim() && <SummaryRow label={lbl('flightShort')} value={flightValue.trim()} />}
               {form.childSeats !== '0' && <SummaryRow label={lbl('seatsShort')} value={form.childSeats} />}
+              {form.pet === 'yes' && <SummaryRow label={lbl('petShort')} value={form.petAssist === 'yes' ? lbl('petAssistShort') : form.petType} />}
+              {form.wheelchair === 'yes' && <SummaryRow label={lbl('wheelchairShort')} value={lbl('yes')} />}
+              {form.minor === 'yes' && <SummaryRow label={lbl('minorShort')} value={`${form.minorAge} ${lbl('years')}`} />}
               <SummaryRow label={`${selectedVehicle?.category} — ${selectedVehicle?.model}`} value={requestPrice() ?? ''} gold />
             </div>
             <button
@@ -320,7 +359,7 @@ export default function BookingModule({ t, lang }) {
                 setClientMailOk(true)
                 setErrors([])
                 reset()
-                setForm(f => ({ ...f, name: '', email: '', phone: '', date: '', time: '', pickup: '', dropoff: '', childSeats: '0', passengers: '1', luggage: '1', flightNumber: '' }))
+                setForm(f => ({ ...f, name: '', email: '', phone: '', date: '', time: '', pickup: '', dropoff: '', childSeats: '0', passengers: '1', luggage: '1', flightNumber: '', pet: 'no', petAssist: 'no', petType: '', petCarrier: '', wheelchair: 'no', minor: 'no', minorAge: '' }))
               }}
               className="btn-primary"
             >
@@ -454,6 +493,78 @@ export default function BookingModule({ t, lang }) {
                   </select>
                 </div>
               </div>
+            </fieldset>
+
+            {/* ── Besoins particuliers : animal, fauteuil roulant, mineur (facultatifs) ── */}
+            <fieldset className="mb-8">
+              <legend className="text-[10px] font-bold tracking-[0.3em] uppercase text-gold/80 mb-4 pb-2 border-b border-divider w-full">
+                {lbl('special')} <span className="normal-case tracking-normal font-normal text-silver-dim">({lbl('optional')})</span>
+              </legend>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                <div>
+                  <label htmlFor="pet" className="label-luxury">{lbl('pet')}</label>
+                  <select id="pet" name="pet" value={form.pet} onChange={handleChange} className="input-luxury">
+                    <option value="no">{lbl('no')}</option>
+                    <option value="yes">{lbl('yes')}</option>
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="wheelchair" className="label-luxury">{lbl('wheelchair')}</label>
+                  <select id="wheelchair" name="wheelchair" value={form.wheelchair} onChange={handleChange} className="input-luxury">
+                    <option value="no">{lbl('no')}</option>
+                    <option value="yes">{lbl('yes')}</option>
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="minor" className="label-luxury">{lbl('minor')}</label>
+                  <select id="minor" name="minor" value={form.minor} onChange={handleChange} className="input-luxury">
+                    <option value="no">{lbl('no')}</option>
+                    <option value="yes">{lbl('yes')}</option>
+                  </select>
+                </div>
+              </div>
+              {form.pet === 'yes' && (
+                <div className="mt-5 p-4 border border-divider bg-canvas-3/40">
+                  <div className="mb-5">
+                    <label htmlFor="petAssist" className="label-luxury">{lbl('petAssist')}</label>
+                    <select id="petAssist" name="petAssist" value={form.petAssist} onChange={handleChange} className="input-luxury sm:max-w-[12rem]">
+                      <option value="no">{lbl('no')}</option>
+                      <option value="yes">{lbl('yes')}</option>
+                    </select>
+                  </div>
+                  {form.petAssist !== 'yes' && (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                      <div>
+                        <label htmlFor="petType" className="label-luxury">{lbl('petType')} *</label>
+                        <input id="petType" type="text" name="petType" value={form.petType} maxLength={LIMITS.petType}
+                          onChange={handleChange} className="input-luxury" />
+                      </div>
+                      <div>
+                        <label htmlFor="petCarrier" className="label-luxury">{lbl('petCarrier')} *</label>
+                        <select id="petCarrier" name="petCarrier" value={form.petCarrier} onChange={handleChange} className="input-luxury">
+                          <option value="">{lbl('choose')}</option>
+                          <option value="yes">{lbl('yes')}</option>
+                          <option value="no">{lbl('no')}</option>
+                        </select>
+                      </div>
+                    </div>
+                  )}
+                  <p className="mt-3 text-xs text-silver leading-relaxed">{lbl('petNote')}</p>
+                </div>
+              )}
+              {form.wheelchair === 'yes' && (
+                <p className="mt-5 p-4 border border-divider bg-canvas-3/40 text-xs text-silver leading-relaxed">{lbl('wheelchairNote')}</p>
+              )}
+              {form.minor === 'yes' && (
+                <div className="mt-5 p-4 border border-divider bg-canvas-3/40">
+                  <label htmlFor="minorAge" className="label-luxury">{lbl('minorAge')} *</label>
+                  <select id="minorAge" name="minorAge" value={form.minorAge} onChange={handleChange} className="input-luxury sm:max-w-[12rem]">
+                    <option value="">{lbl('choose')}</option>
+                    {MINOR_AGES.map(n => <option key={n} value={n}>{n} {lbl('years')}</option>)}
+                  </select>
+                  <p className="mt-3 text-xs text-silver leading-relaxed">{lbl('minorNote')}</p>
+                </div>
+              )}
             </fieldset>
 
             {/* ── Véhicule ── */}

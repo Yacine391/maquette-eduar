@@ -70,3 +70,58 @@ test('formulaire : champ piège, valeurs nettoyées, navigateurs automatisés re
   assert.match(form, /blockHeadless: true/)
   for (const f of ['name', 'email', 'phone']) assert.match(form, new RegExp(`id="${f}"[^>]*maxLength=\\{LIMITS\\.${f}\\}`))
 })
+
+// ── Besoins particuliers : animal, fauteuil roulant, mineur sans ses parents
+test('besoins particuliers : facultatifs (Non par défaut), validés si Oui', async () => {
+  const { animalSummary, wheelchairSummary, minorSummary } = await import('../src/utils/bookingGuard.js')
+  assert.deepEqual(errs({ pet: 'no', wheelchair: 'no', minor: 'no' }), [])
+  // Animal : espèce + cage / panier obligatoires, sauf chien guide ou d'assistance
+  assert.deepEqual(errs({ pet: 'yes' }), ['errPet'])
+  assert.deepEqual(errs({ pet: 'yes', petType: 'chat' }), ['errPet'], 'cage / panier non précisé')
+  assert.deepEqual(errs({ pet: 'yes', petType: 'chat', petCarrier: 'yes' }), [])
+  assert.deepEqual(errs({ pet: 'yes', petType: '<b>', petCarrier: 'yes' }), ['errPet'])
+  assert.deepEqual(errs({ pet: 'yes', petType: 'x'.repeat(LIMITS.petType + 1), petCarrier: 'no' }), ['errPet'])
+  assert.deepEqual(errs({ pet: 'yes', petAssist: 'yes' }), [], 'chien guide ou d’assistance')
+  assert.deepEqual(errs({ pet: 'peut-être' }), ['errInvalid'])
+  // Mineur : âge 1 à 17 ans
+  assert.deepEqual(errs({ minor: 'yes' }), ['errMinor'])
+  assert.deepEqual(errs({ minor: 'yes', minorAge: '18' }), ['errMinor'])
+  assert.deepEqual(errs({ minor: 'yes', minorAge: '15' }), [])
+  assert.deepEqual(errs({ wheelchair: 'oui' }), ['errInvalid'])
+  // Textes récapitulatifs (paramètres EmailJS animal / wheelchair / unaccompanied_minor)
+  assert.equal(animalSummary({ pet: 'no' }), 'Non')
+  assert.equal(animalSummary({}), 'Non')
+  assert.equal(animalSummary({ pet: 'yes', petType: 'chat', petCarrier: 'yes' }), 'Oui – chat, en cage ou panier : oui')
+  assert.equal(animalSummary({ pet: 'yes', petAssist: 'yes' }), 'Oui – chien guide ou d’assistance')
+  assert.equal(wheelchairSummary({ wheelchair: 'yes' }), 'Oui')
+  assert.equal(wheelchairSummary({}), 'Non')
+  assert.equal(minorSummary({ minor: 'yes', minorAge: '15' }), 'Oui – 15 ans, autorisation parentale à fournir')
+  assert.equal(minorSummary({ minor: 'no' }), 'Non')
+  // Paramètres nettoyés et limités comme les autres
+  const p = cleanParams({ animal: 'Oui – <chat>', wheelchair: 'Oui', unaccompanied_minor: 'Non' })
+  assert.equal(p.animal, 'Oui – chat')
+})
+
+test('capacité : le fauteuil roulant pliant occupe le coffre', async () => {
+  const { capacityAdvice } = await import('../src/constants/vehicles.js')
+  assert.equal(capacityAdvice('business', 1, 0, true), null, 'berline, fauteuil seul')
+  assert.equal(capacityAdvice('business', 1, 1, true), 'van', 'berline + valise → Classe V')
+  assert.equal(capacityAdvice('eco', 2, 2, true), 'van')
+  assert.equal(capacityAdvice('luxe', 2, 1, true), 'van')
+  assert.equal(capacityAdvice('van', 3, 4, true), null, 'van : fauteuil = 2 valises')
+  assert.equal(capacityAdvice('van', 3, 5, true), 'several')
+  assert.equal(capacityAdvice('business', 2, 3, false), null, 'sans fauteuil : inchangé')
+})
+
+test('formulaire : champs et paramètres EmailJS animal / wheelchair / unaccompanied_minor', () => {
+  const form = readFileSync(new URL('../src/components/BookingModule/index.jsx', import.meta.url), 'utf8')
+  for (const p of ['animal:       animalSummary(form)', 'wheelchair:   wheelchairSummary(form)', 'unaccompanied_minor: minorSummary(form)'])
+    assert.ok(form.includes(p), p)
+  for (const id of ['id="pet"', 'id="petAssist"', 'id="petType"', 'id="petCarrier"', 'id="wheelchair"', 'id="minor"', 'id="minorAge"'])
+    assert.ok(form.includes(id), id)
+  // Valeurs par défaut : Non
+  assert.match(form, /pet: 'no', petAssist: 'no', petType: '', petCarrier: '',\n\s+wheelchair: 'no',\n\s+minor: 'no', minorAge: ''/)
+  // Message WhatsApp de secours
+  for (const w of ['• Animal : ', '• Fauteuil roulant pliant : Oui', '• Mineur sans ses parents : ']) assert.ok(form.includes(w), w)
+  assert.ok(form.includes('capacityAdvice(form.vehicleId, form.passengers, form.luggage, form.wheelchair === \'yes\')'))
+})

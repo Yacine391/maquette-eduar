@@ -85,7 +85,7 @@ Une journée type enchaîne souvent La Défense, le quartier central des affaire
 
 ## Ce qui est inclus
 
-Les péages sont toujours inclus, de l’eau est à disposition à bord et une facture est fournie pour chaque course. La réservation est confirmée après le paiement d’un acompte de 30 % ; l’annulation gratuite reste possible jusqu’à 24 h avant la prise en charge, avec remboursement de l’acompte.
+Les péages sont toujours inclus, de l’eau est à disposition à bord et une facture est fournie pour chaque course. La réservation est confirmée après le paiement d’un acompte de 30 % ; l’annulation gratuite reste possible jusqu’à 24 h avant la prise en charge, avec remboursement intégral des sommes versées (acompte ou paiement total).
 
 ## À retenir
 

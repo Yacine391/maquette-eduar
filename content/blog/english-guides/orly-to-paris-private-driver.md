@@ -82,7 +82,7 @@ For one or two travellers with standard luggage, a Mercedes E-Class or a Tesla i
 
 Book online, by phone or on WhatsApp with your name, phone number with country code, flight number, destination address, number of passengers and suitcases. We confirm the fare by phone or WhatsApp, and the booking is confirmed once a 30% deposit is paid, by bank transfer or through a payment link sent by the chauffeur. The balance is paid on board in cash or by card, or in full in advance.
 
-Free cancellation is possible up to 24 hours before pick-up, with the deposit refunded; with less than 24 hours’ notice, the full fare is due. Our guides on [how booking and the deposit work](/blog/english-guides/booking-and-deposit-explained) and on the [cancellation policy](/blog/english-guides/cancellation-policy-explained) give the details.
+Free cancellation is possible up to 24 hours before pick-up, with a full refund of the amounts paid (deposit or full payment); with less than 24 hours’ notice, the full fare is due. Our guides on [how booking and the deposit work](/blog/english-guides/booking-and-deposit-explained) and on the [cancellation policy](/blog/english-guides/cancellation-policy-explained) give the details.
 
 ## Arriving at CDG instead?
 

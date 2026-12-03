@@ -87,7 +87,7 @@ Sending the form is a request, not a confirmed booking. We contact you by phone 
 
 ## Cancellation
 
-Free cancellation is possible up to 24 hours before pick-up, and the deposit is refunded. With less than 24 hours’ notice, the full fare is due. See our [cancellation policy explained](/blog/english-guides/cancellation-policy-explained) for examples.
+Free cancellation is possible up to 24 hours before pick-up, and the amounts paid (deposit or full payment) are refunded in full. With less than 24 hours’ notice, the full fare is due. See our [cancellation policy explained](/blog/english-guides/cancellation-policy-explained) for examples.
 
 ## Going back to the airport
 

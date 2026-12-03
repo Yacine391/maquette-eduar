@@ -14,7 +14,7 @@ faq:
   - question: "Quel véhicule choisir pour une personne âgée ?"
     answer: "Une berline Mercedes Classe E ou Classe S offre une montée aisée et un siège confortable ; le van Classe V convient si plusieurs proches accompagnent la personne."
   - question: "Peut-on transporter un fauteuil roulant pliant ?"
-    answer: "Un fauteuil pliant peut voyager dans le coffre, à la place d’un bagage. Indiquez-le lors de la réservation avec ses dimensions pliées."
+    answer: "Oui, un fauteuil roulant pliant est accepté dans le coffre. Indiquez-le obligatoirement dans le formulaire (« Fauteuil roulant pliant à transporter ? ») : il réduit la place pour les valises."
   - question: "Comment obtenir de l’aide à l’aéroport ?"
     answer: "L’assistance aux personnes à mobilité réduite se demande auprès de la compagnie aérienne, en général au moins 48 heures avant le vol. Vérifiez les conditions de votre compagnie."
   - question: "Un proche peut-il réserver à la place de la personne âgée ?"
@@ -38,7 +38,7 @@ Une berline offre en général une montée plus facile qu’un véhicule haut. L
 
 ## Fauteuil roulant, déambulateur, canne
 
-Un fauteuil roulant pliant ou un déambulateur voyage dans le coffre, à la place d’un bagage. Indiquez-le lors de la réservation, avec ses dimensions une fois plié, pour que le véhicule choisi convienne. Le véhicule n’est pas adapté au transport d’une personne restant assise dans son fauteuil : la personne doit pouvoir monter dans le véhicule et s’asseoir sur un siège.
+Un fauteuil roulant pliant ou un déambulateur voyage dans le coffre. Le fauteuil doit obligatoirement être indiqué à la réservation : répondez « Oui » à la question « Fauteuil roulant pliant à transporter ? » du formulaire. Il occupe le coffre : en berline ou en Tesla, il ne reste alors pas de place pour des valises, et le formulaire vous propose la Classe V ou un véhicule supplémentaire si vous en avez. Transporter une personne restant assise dans son fauteuil est impossible : nos véhicules ne sont pas aménagés. La personne doit pouvoir monter dans le véhicule et s’asseoir sur un siège.
 
 ## L’assistance à l’aéroport et en gare
 
