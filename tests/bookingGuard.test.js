@@ -112,8 +112,10 @@ test('capacité : le fauteuil roulant pliant occupe le coffre', async () => {
   assert.equal(capacityAdvice('business', 1, 1, true), 'van', 'berline + valise → Classe V')
   assert.equal(capacityAdvice('eco', 2, 2, true), 'van')
   assert.equal(capacityAdvice('luxe', 2, 1, true), 'van')
-  assert.equal(capacityAdvice('van', 3, 4, true), null, 'van : fauteuil = 2 valises')
-  assert.equal(capacityAdvice('van', 3, 5, true), 'several')
+  assert.equal(capacityAdvice('van', 3, 5, true), null, 'van : fauteuil = 1 valise')
+  assert.equal(capacityAdvice('van', 3, 6, true), 'several')
+  assert.equal(capacityAdvice('business', 2, 5, true), 'van', 'berline → Classe V (5 valises + fauteuil)')
+  assert.equal(capacityAdvice('business', 2, 6, true), 'several')
   assert.equal(capacityAdvice('business', 2, 3, false), null, 'sans fauteuil : inchangé')
 })
 
@@ -139,4 +141,15 @@ test('mineur seul : à partir de 12 ans uniquement, refus expliqué en dessous (
   assert.match(form, /errMinorYoung:\{ fr: 'Un enfant de moins de 12 ans ne peut pas voyager sans ses parents/)
   const { CONDITIONS } = await import('../src/content/conditions.js')
   for (const l of ['fr', 'en', 'ru', 'ro']) assert.match(CONDITIONS[l].minors, /12/, l)
+})
+
+test('fauteuil roulant : 1 valise dans la Classe V, dans les textes officiels', async () => {
+  const { WHEELCHAIR_LUGGAGE } = await import('../src/constants/vehicles.js')
+  assert.equal(WHEELCHAIR_LUGGAGE, 1)
+  const { readFileSync } = await import('node:fs')
+  const cond = readFileSync(new URL('../src/content/conditions.js', import.meta.url), 'utf8')
+  const cgv = readFileSync(new URL('../src/content/legal/pages/cgv.js', import.meta.url), 'utf8')
+  assert.ok(cond.includes('dans la Classe V, il prend la place d’une valise'))
+  assert.ok(cgv.includes('dans la Mercedes Classe V, il prend la place d’une valise'))
+  assert.ok(!/place de 2 valises|space of 2 suitcases/.test(cond + cgv))
 })

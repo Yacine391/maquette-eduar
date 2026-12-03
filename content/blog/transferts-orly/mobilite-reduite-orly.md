@@ -2,7 +2,7 @@
 title: "Mobilité réduite à Orly : assistance et transfert VTC"
 description: "Mobilité réduite à Orly : assistance gratuite de l’aéroport, délai pour la demander, fauteuil roulant et transfert en voiture avec chauffeur."
 date: "2026-11-24"
-updated: "2026-11-26"
+updated: "2026-12-03"
 category: transferts-orly
 tags:
   - mobilité réduite
@@ -66,7 +66,7 @@ Pour que le trajet se passe bien, décrivez vos besoins lors de la confirmation 
 - **la hauteur de siège qui vous convient** : l’accès diffère entre une berline et un van ;
 - **les bagages et les accompagnants**, pour choisir un véhicule assez grand.
 
-Nos véhicules sont des berlines Mercedes Classe E et Classe S, des Tesla et des vans Mercedes Classe V. Ils ne sont pas équipés pour transporter une personne qui reste assise dans son fauteuil roulant. Un fauteuil roulant pliant est accepté dans le coffre, à indiquer obligatoirement à la réservation (question « Fauteuil roulant pliant à transporter ? » du formulaire) : il réduit la place pour les valises.
+Nos véhicules sont des berlines Mercedes Classe E et Classe S, des Tesla et des vans Mercedes Classe V. Ils ne sont pas équipés pour transporter une personne qui reste assise dans son fauteuil roulant. Un fauteuil roulant pliant est accepté dans le coffre, à indiquer obligatoirement à la réservation (question « Fauteuil roulant pliant à transporter ? » du formulaire) : il réduit la place pour les valises. En berline ou en Tesla, il occupe le coffre ; dans le van Classe V, il prend la place d’une valise.
 
 ## Voyager avec un accompagnant
 

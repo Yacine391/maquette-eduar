@@ -2,7 +2,7 @@
 title: "Voyager avec une personne âgée : le trajet en VTC"
 description: "Accompagner un parent âgé à l’aéroport ou à la gare en VTC : choix du véhicule, assistance aéroportuaire, horaires, bagages et réservation par un proche."
 date: "2026-12-01"
-updated: "2026-12-01"
+updated: "2026-12-03"
 category: conseils-voyageurs
 tags:
   - personne âgée
@@ -38,7 +38,7 @@ Une berline offre en général une montée plus facile qu’un véhicule haut. L
 
 ## Fauteuil roulant, déambulateur, canne
 
-Un fauteuil roulant pliant ou un déambulateur voyage dans le coffre. Le fauteuil doit obligatoirement être indiqué à la réservation : répondez « Oui » à la question « Fauteuil roulant pliant à transporter ? » du formulaire. Il occupe le coffre : en berline ou en Tesla, il ne reste alors pas de place pour des valises, et le formulaire vous propose la Classe V ou un véhicule supplémentaire si vous en avez. Transporter une personne restant assise dans son fauteuil est impossible : nos véhicules ne sont pas aménagés. La personne doit pouvoir monter dans le véhicule et s’asseoir sur un siège.
+Un fauteuil roulant pliant ou un déambulateur voyage dans le coffre. Le fauteuil doit obligatoirement être indiqué à la réservation : répondez « Oui » à la question « Fauteuil roulant pliant à transporter ? » du formulaire. Il occupe le coffre : en berline ou en Tesla, il ne reste alors pas de place pour des valises, et le formulaire vous propose la Classe V ou un véhicule supplémentaire si vous en avez ; dans la Classe V, le fauteuil plié prend la place d’une valise. Transporter une personne restant assise dans son fauteuil est impossible : nos véhicules ne sont pas aménagés. La personne doit pouvoir monter dans le véhicule et s’asseoir sur un siège.
 
 ## L’assistance à l’aéroport et en gare
 
