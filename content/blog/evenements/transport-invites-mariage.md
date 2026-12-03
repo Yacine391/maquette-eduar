@@ -93,7 +93,7 @@ Le jour J, les mariés ont autre chose à penser. Notre article sur la [voiture 
 
 Faites une seule demande pour l’ensemble des transports, avec le recensement des invités, les lieux et les horaires. Les trajets du tableau ont un prix indicatif, confirmé avant la course ; les autres sont établis sur devis. La réservation est confirmée après le paiement d’un acompte de 30 % ; le solde se règle à bord en espèces ou par carte, ou la totalité à l’avance. Une facture est fournie pour chaque course.
 
-L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement de l’acompte. Si le nombre d’invités change, prévenez-nous au plus tôt pour ajuster le nombre de véhicules.
+L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement intégral des sommes versées (acompte ou paiement total). Si le nombre d’invités change, prévenez-nous au plus tôt pour ajuster le nombre de véhicules.
 
 ## À retenir
 

@@ -92,7 +92,7 @@ Le vol est suivi en temps réel, un retard n’est jamais facturé, et l’atten
 
 ## Réserver
 
-Réservez dès que vos billets sont confirmés, en indiquant la date, la session, le nombre de passagers et l’adresse de départ. La réservation est confirmée après le paiement d’un acompte de 30 % ; le solde se règle à bord en espèces ou par carte, ou la totalité à l’avance. Une facture est fournie pour chaque course. L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement de l’acompte.
+Réservez dès que vos billets sont confirmés, en indiquant la date, la session, le nombre de passagers et l’adresse de départ. La réservation est confirmée après le paiement d’un acompte de 30 % ; le solde se règle à bord en espèces ou par carte, ou la totalité à l’avance. Une facture est fournie pour chaque course. L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement intégral des sommes versées (acompte ou paiement total).
 
 ## Un exemple de journée
 

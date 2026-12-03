@@ -78,7 +78,7 @@ Pour certaines destinations, le train concurrence l’avion. Le principe est le 
 
 ## Annulation et imprévus
 
-Un rendez-vous annulé la veille ? L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement de l’acompte ; à moins de 24 h, la course est due à 100 %. Pour un aller tôt le matin, cela signifie décider la veille au matin au plus tard.
+Un rendez-vous annulé la veille ? L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement intégral des sommes versées (acompte ou paiement total) ; à moins de 24 h, la course est due à 100 %. Pour un aller tôt le matin, cela signifie décider la veille au matin au plus tard.
 
 Le jour même, gardez votre téléphone allumé : le chauffeur vous contacte en cas d’imprévu. Sans nouvelles de votre part 20 minutes après l’heure prévue d’une prise en charge à une adresse, la course est facturée à 100 %.
 

@@ -106,4 +106,4 @@ L’annulation est gratuite jusqu’à 24 h avant l’heure de prise en charge. 
 - Envoyez une demande avec le formulaire ou appelez le +33 6 65 69 96 78.
 - L’estimation affichée est un tarif indicatif, confirmé avant la course.
 - La course est confirmée par téléphone ou WhatsApp : donnez alors votre numéro de vol, votre terminal et vos bagages.
-- La réservation est confirmée après un acompte de 30 % (virement ou lien de paiement) ; l’annulation gratuite jusqu’à 24 h avant la prise en charge donne lieu au remboursement de l’acompte.
+- La réservation est confirmée après un acompte de 30 % (virement ou lien de paiement) ; l’annulation gratuite jusqu’à 24 h avant la prise en charge donne lieu au remboursement intégral des sommes versées.

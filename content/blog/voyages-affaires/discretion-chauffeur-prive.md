@@ -83,7 +83,7 @@ Les informations du formulaire de réservation servent à traiter votre demande.
 
 ## Paiement et facture
 
-La réservation est confirmée après le paiement de l’acompte ; le solde se règle à bord en espèces ou par carte, ou la totalité à l’avance. Une facture est fournie pour chaque course. L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement de l’acompte.
+La réservation est confirmée après le paiement de l’acompte ; le solde se règle à bord en espèces ou par carte, ou la totalité à l’avance. Une facture est fournie pour chaque course. L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement intégral des sommes versées (acompte ou paiement total).
 
 ## Préparer la prise en charge avec soin
 

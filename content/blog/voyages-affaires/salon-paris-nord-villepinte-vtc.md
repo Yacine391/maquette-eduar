@@ -87,7 +87,7 @@ Les grands salons mobilisent beaucoup de véhicules en même temps. Réservez d�
 - **votre numéro de vol**, si vous arrivez par avion ;
 - **l’heure souhaitée pour le retour**, même approximative.
 
-La réservation est confirmée par téléphone ou WhatsApp, avec le prix, après le paiement d’un acompte de 30 %. Une facture est fournie pour chaque course, ce qui facilite la note de frais : notre article sur la [facture au nom de la société](/blog/voyages-affaires/facture-societe-note-de-frais-vtc) donne quelques conseils. L’annulation gratuite reste possible jusqu’à 24 h avant la prise en charge, avec remboursement de l’acompte.
+La réservation est confirmée par téléphone ou WhatsApp, avec le prix, après le paiement d’un acompte de 30 %. Une facture est fournie pour chaque course, ce qui facilite la note de frais : notre article sur la [facture au nom de la société](/blog/voyages-affaires/facture-societe-note-de-frais-vtc) donne quelques conseils. L’annulation gratuite reste possible jusqu’à 24 h avant la prise en charge, avec remboursement intégral des sommes versées (acompte ou paiement total).
 
 ## Ce qui est inclus
 

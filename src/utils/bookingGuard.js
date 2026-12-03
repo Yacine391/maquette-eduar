@@ -7,12 +7,14 @@
 //   • rateLimited / recordSend : 3 demandes maximum par navigateur en 10 min
 //     (localStorage ; sans stockage disponible, pas de limite côté client)
 //   • numéro de vol / train facultatif, passagers 1–8, bagages 0–10
+//   • animal, fauteuil roulant pliant, mineur sans ses parents : facultatifs
+//     (Non par défaut) ; textes récapitulatifs pour EmailJS / WhatsApp / API
 //   • cleanText / cleanParams : texte brut uniquement avant l'envoi à
 //     EmailJS — caractères de contrôle, < > { } et caractères de direction
 //     retirés, espaces réduits, longueur limitée.
 // ────────────────────────────────────────────────────────────────────
 
-export const LIMITS = { name: 80, email: 254, phone: 20, address: 200, flight: 20 }
+export const LIMITS = { name: 80, email: 254, phone: 20, address: 200, flight: 20, petType: 40 }
 export const MIN_DELAY_MS = 3000
 export const RATE = { max: 3, windowMs: 10 * 60 * 1000, key: 'cdgtv-booking-sends' }
 const MAX_AHEAD_MS = 548 * 24 * 3600 * 1000   // 18 mois
@@ -27,6 +29,21 @@ export const PASSENGERS = ['1', '2', '3', '4', '5', '6', '7', '8']
 export const LUGGAGE    = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '10']
 // Numéro de vol ou de train (facultatif) : lettres, chiffres, espace, tiret
 const FLIGHT_RE = /^[A-Za-z0-9][A-Za-z0-9 .\/-]*$/
+// Oui / Non, espèce de l'animal (lettres, espaces, tirets), âge d'un mineur
+export const YES_NO = ['no', 'yes']
+const PET_RE = /^[\p{L}\p{M}][\p{L}\p{M}'’ ,-]*$/u
+export const MINOR_AGES = Array.from({ length: 17 }, (_, i) => String(i + 1))
+
+// Textes récapitulatifs (en français : lus par le chauffeur), paramètres
+// EmailJS animal / wheelchair / unaccompanied_minor
+export function animalSummary(form) {
+  if ((form.pet ?? 'no') !== 'yes') return 'Non'
+  if (form.petAssist === 'yes') return 'Oui – chien guide ou d’assistance'
+  return `Oui – ${cleanText(form.petType, LIMITS.petType)}, en cage ou panier : ${form.petCarrier === 'yes' ? 'oui' : 'non'}`
+}
+export const wheelchairSummary = (form) => ((form.wheelchair ?? 'no') === 'yes' ? 'Oui' : 'Non')
+export const minorSummary = (form) =>
+  ((form.minor ?? 'no') === 'yes' ? `Oui – ${form.minorAge} ans, autorisation parentale à fournir` : 'Non')
 
 // Texte brut, une ligne, longueur limitée
 export function cleanText(value, max) {
@@ -45,6 +62,7 @@ const PARAM_MAX = {
   booking_date: 10, booking_time: 5, pickup: LIMITS.address, dropoff: LIMITS.address,
   vehicle: 60, child_seats: 1, price: 20,
   flight_number: LIMITS.flight, passengers: 1, luggage: 2,
+  animal: 80, wheelchair: 3, unaccompanied_minor: 60,
 }
 export function cleanParams(params) {
   return Object.fromEntries(Object.entries(params).map(([k, v]) => [k, cleanText(v, PARAM_MAX[k] ?? 200)]))
@@ -77,6 +95,20 @@ export function checkBooking(form, now = new Date()) {
   // Numéro de vol / train facultatif : vérifié seulement s'il est renseigné
   const flight = String(form.flightNumber ?? '').trim()
   if (flight && (flight.length > LIMITS.flight || !FLIGHT_RE.test(flight))) errs.push('errFlight')
+
+  // Animal : espèce (2 à 40 caractères) et cage / panier obligatoires si Oui,
+  // sauf chien guide ou d'assistance (toujours accepté)
+  const pet = form.pet ?? 'no'
+  if (!YES_NO.includes(pet)) errs.push('errInvalid')
+  else if (pet === 'yes' && form.petAssist !== 'yes') {
+    const kind = cleanText(form.petType, 200)
+    if (kind.length < 2 || kind.length > LIMITS.petType || !PET_RE.test(kind) || !YES_NO.includes(form.petCarrier)) errs.push('errPet')
+  }
+  // Mineur sans ses parents : âge 1 à 17 ans si Oui
+  const minor = form.minor ?? 'no'
+  if (!YES_NO.includes(minor)) errs.push('errInvalid')
+  else if (minor === 'yes' && !MINOR_AGES.includes(String(form.minorAge ?? ''))) errs.push('errMinor')
+  if (!YES_NO.includes(form.wheelchair ?? 'no')) errs.push('errInvalid')
 
   if (!VEHICLES.includes(form.vehicleId) || !SEATS.includes(form.childSeats)
     || !PASSENGERS.includes(form.passengers ?? '1') || !LUGGAGE.includes(form.luggage ?? '0')) errs.push('errInvalid')

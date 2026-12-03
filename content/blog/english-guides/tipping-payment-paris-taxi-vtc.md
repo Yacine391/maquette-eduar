@@ -88,7 +88,7 @@ Tolls are always included, and a flight or train delay is never charged.
 
 ## Cancellation
 
-Free cancellation is possible up to 24 hours before pick-up, with the deposit refunded; with less than 24 hours’ notice, the full fare is due. See our guide to the [cancellation policy explained](/blog/english-guides/cancellation-policy-explained).
+Free cancellation is possible up to 24 hours before pick-up, with a full refund of the amounts paid (deposit or full payment); with less than 24 hours’ notice, the full fare is due. See our guide to the [cancellation policy explained](/blog/english-guides/cancellation-policy-explained).
 
 ## A worked example
 

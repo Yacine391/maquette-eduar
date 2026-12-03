@@ -87,7 +87,7 @@ Certains enchaînent une soirée et un vol au petit matin. Si c’est votre cas,
 
 ## Réserver
 
-Réservez par le formulaire du site, par téléphone ou par WhatsApp, avec l’adresse de prise en charge, l’heure, la ou les adresses d’arrivée et le nombre de passagers. La réservation est confirmée après le paiement d’un acompte de 30 % ; le solde se règle à bord en espèces ou par carte. L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement de l’acompte. Pour une soirée d’anniversaire, notre article sur l’[anniversaire avec chauffeur](/blog/evenements/anniversaire-sortie-chauffeur) donne d’autres idées.
+Réservez par le formulaire du site, par téléphone ou par WhatsApp, avec l’adresse de prise en charge, l’heure, la ou les adresses d’arrivée et le nombre de passagers. La réservation est confirmée après le paiement d’un acompte de 30 % ; le solde se règle à bord en espèces ou par carte. L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement intégral des sommes versées (acompte ou paiement total). Pour une soirée d’anniversaire, notre article sur l’[anniversaire avec chauffeur](/blog/evenements/anniversaire-sortie-chauffeur) donne d’autres idées.
 
 ## Un exemple de soirée
 

@@ -87,7 +87,7 @@ Pour une prise en charge à l’hôtel, l’attente est incluse jusqu’à 20 mi
 
 ## Réserver pour un groupe
 
-Faites une seule demande pour l’ensemble du groupe, en précisant le nombre de participants, les bagages, les lieux et les horaires. La réservation est confirmée après le paiement d’un acompte de 30 % ; le solde se règle à bord ou la totalité à l’avance. Une facture est fournie pour chaque course ; notre article sur la [facture au nom de la société](/blog/voyages-affaires/facture-societe-note-de-frais-vtc) donne les informations à prévoir. L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement de l’acompte.
+Faites une seule demande pour l’ensemble du groupe, en précisant le nombre de participants, les bagages, les lieux et les horaires. La réservation est confirmée après le paiement d’un acompte de 30 % ; le solde se règle à bord ou la totalité à l’avance. Une facture est fournie pour chaque course ; notre article sur la [facture au nom de la société](/blog/voyages-affaires/facture-societe-note-de-frais-vtc) donne les informations à prévoir. L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement intégral des sommes versées (acompte ou paiement total).
 
 ## Désigner un référent transport
 

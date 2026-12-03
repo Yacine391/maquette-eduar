@@ -83,7 +83,7 @@ For families, the [Mercedes V-Class van](/en/van-6-places-paris) is often the be
 
 ## Booking
 
-Book online, by phone or on WhatsApp. The booking is confirmed once a 30% deposit is paid, by bank transfer or through a payment link sent by the chauffeur; the balance is paid on board in cash or by card, or in full in advance. Free cancellation is possible up to 24 hours before pick-up, with the deposit refunded. Our guide on [how booking and the 30% deposit work](/blog/english-guides/booking-and-deposit-explained) explains the process.
+Book online, by phone or on WhatsApp. The booking is confirmed once a 30% deposit is paid, by bank transfer or through a payment link sent by the chauffeur; the balance is paid on board in cash or by card, or in full in advance. Free cancellation is possible up to 24 hours before pick-up, with a full refund of the amounts paid (deposit or full payment). Our guide on [how booking and the 30% deposit work](/blog/english-guides/booking-and-deposit-explained) explains the process.
 
 ## A worked example
 

@@ -69,6 +69,14 @@ Au-delà de 6 passagers ou de 6 valises, plusieurs véhicules peuvent être orga
 
 Le champ « Siège enfant / rehausseur » permet d’indiquer leur nombre, jusqu’à 4. Ils sont disponibles sur demande pour tous les véhicules. Précisez l’âge des enfants lors de la confirmation.
 
+## Besoins particuliers : animal, fauteuil, mineur
+
+Trois questions facultatives, réglées sur « Non » par défaut, complètent le formulaire :
+
+- **« Voyagez-vous avec un animal ? »** : si oui, indiquez l’animal et s’il sera dans une cage ou un panier de transport ; le chauffeur peut demander qu’il voyage en cage ou en panier. Les chiens guides et chiens d’assistance sont toujours acceptés : répondez « Oui » à la question « Chien guide ou chien d’assistance ? » pour que le chauffeur soit prévenu. Voir notre article sur les [animaux en VTC](/blog/conseils-voyageurs/animal-de-compagnie-vtc).
+- **« Fauteuil roulant pliant à transporter ? »** : à indiquer obligatoirement, car il occupe le coffre ; en berline ou en Tesla, le formulaire vous propose alors la Classe V si vous avez aussi des valises. Transporter une personne restant assise dans son fauteuil est impossible (véhicules non aménagés).
+- **« Un mineur voyage-t-il sans ses parents ? »** : si oui, indiquez son âge. Les jeunes enfants doivent être accompagnés ; un mineur plus âgé voyage seul uniquement avec une autorisation écrite de ses parents et l’accord préalable du chauffeur. Âge et conditions sont confirmés lors de la réservation.
+
 ## Le véhicule et l’estimation
 
 Le véhicule proposé par défaut est la Mercedes Classe E, conduite par le responsable de l’entreprise lui-même. Vous pouvez choisir la Classe S, la Classe V ou la Tesla. Pour un trajet du tableau, le formulaire affiche une estimation : c’est un tarif indicatif, TTC (TVA 10 % incluse), confirmé avant la course. Les tarifs figurent aussi sur nos pages [VTC aéroport CDG](/vtc-aeroport-cdg) et [VTC aéroport d’Orly](/vtc-aeroport-orly).

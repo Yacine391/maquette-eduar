@@ -27,7 +27,7 @@ Partir en vacances avec son chien, ramener un chat de chez le vétérinaire ou a
 
 ## Toujours le préciser à la réservation
 
-Le transport d’un animal ne va pas de soi : il se fait sur demande, à préciser à la réservation. Dans le formulaire du site, utilisez les champs disponibles et précisez la présence de l’animal lors de la confirmation par téléphone ou WhatsApp :
+Le transport d’un animal ne va pas de soi : il se fait sur demande, à préciser à la réservation. Dans le formulaire du site, répondez « Oui » à la question « Voyagez-vous avec un animal ? », indiquez de quel animal il s’agit et s’il sera dans une cage ou un panier de transport. Le chauffeur peut demander que l’animal voyage en cage ou en panier. Lors de la confirmation par téléphone ou WhatsApp, précisez au besoin :
 
 - **l’espèce** : chien, chat, autre ;
 - **la taille et le poids** approximatifs ;
@@ -90,11 +90,11 @@ Au retour, le vol est suivi en temps réel : un retard n’est jamais facturé, 
 
 ## Réserver
 
-La réservation est confirmée après le paiement d’un acompte de 30 % ; le solde se règle à bord en espèces ou par carte. L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement de l’acompte. Notre article sur le [formulaire de réservation](/blog/conseils-voyageurs/remplir-formulaire-reservation) détaille les informations à donner.
+La réservation est confirmée après le paiement d’un acompte de 30 % ; le solde se règle à bord en espèces ou par carte. L’annulation gratuite est possible jusqu’à 24 h avant la prise en charge, avec remboursement intégral des sommes versées (acompte ou paiement total). Notre article sur le [formulaire de réservation](/blog/conseils-voyageurs/remplir-formulaire-reservation) détaille les informations à donner.
 
 ## Les animaux d’assistance
 
-Les chiens guides d’aveugle et les chiens d’assistance accompagnent leur maître dans les transports, conformément à la réglementation. Signalez simplement leur présence lors de la réservation, pour que le véhicule choisi offre assez d’espace aux pieds du passager.
+Les chiens guides d’aveugle et les chiens d’assistance sont toujours acceptés : la loi leur permet d’accompagner leur maître dans les transports. Indiquez-les tout de même à la réservation (question « Chien guide ou chien d’assistance ? » du formulaire), pour que le chauffeur soit prévenu et que le véhicule offre assez d’espace aux pieds du passager.
 
 ## Pour un trajet chez le vétérinaire
 
