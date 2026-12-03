@@ -52,7 +52,7 @@ export default {
           'Les sièges auto et rehausseurs sont fournis sur demande pour tous les véhicules : leur nombre est à indiquer lors de la réservation, avec l’âge des enfants. Le port de la ceinture de sécurité est obligatoire pour tous les passagers.',
           'De l’eau est à la disposition des passagers à bord.',
           'Animaux : acceptés sur demande, à préciser obligatoirement lors de la réservation (espèce, cage ou panier de transport). Le chauffeur peut demander que l’animal voyage en cage ou en panier. Les chiens guides et chiens d’assistance sont toujours acceptés, conformément à la loi ; ils sont aussi à indiquer lors de la réservation afin que le chauffeur soit prévenu.',
-          'Fauteuil roulant : un fauteuil roulant pliant est accepté dans le coffre, à préciser obligatoirement lors de la réservation ; il réduit la place disponible pour les bagages. Le transport d’une personne restant assise dans son fauteuil est impossible, les véhicules n’étant pas aménagés à cet effet.',
+          'Fauteuil roulant : un fauteuil roulant pliant est accepté dans le coffre, à préciser obligatoirement lors de la réservation ; il réduit la place disponible pour les bagages (il occupe le coffre d’une berline ou d’une Tesla ; dans la Mercedes Classe V, il prend la place d’une valise). Le transport d’une personne restant assise dans son fauteuil est impossible, les véhicules n’étant pas aménagés à cet effet.',
           'Mineurs : un mineur peut voyager sans ses parents à partir de 12 ans uniquement, avec une autorisation écrite de ceux-ci, présentée à la prise en charge, et avec l’accord préalable du chauffeur donné lors de la confirmation. En dessous de 12 ans, l’enfant doit être accompagné d’un adulte : le chauffeur refuse de prendre en charge seul un enfant de moins de 12 ans.',
         ] },
         { h2: '6. Mise à disposition (à l’heure)', paras: [
@@ -113,7 +113,7 @@ export default {
           'Child seats and boosters are provided on request for every vehicle: state how many when booking, with the children’s ages. Seat belts are compulsory for all passengers.',
           'Water is available for passengers on board.',
           'Animals: accepted on request, to be stated when booking (species, cage or pet carrier). The chauffeur may ask for the animal to travel in a cage or carrier. Guide dogs and assistance dogs are always accepted, as required by law; they must also be stated when booking so that the chauffeur is informed.',
-          'Wheelchair: a folding wheelchair is accepted in the boot, to be stated when booking; it reduces the room available for luggage. Carrying a person who stays seated in their wheelchair is not possible, as the vehicles are not adapted for this.',
+          'Wheelchair: a folding wheelchair is accepted in the boot, to be stated when booking; it reduces the room available for luggage (it fills the boot of a saloon or a Tesla; in the Mercedes V-Class, it takes the space of one suitcase). Carrying a person who stays seated in their wheelchair is not possible, as the vehicles are not adapted for this.',
           'Minors: a minor may travel without their parents only from the age of 12, with their written permission, shown at pick-up, and with the chauffeur’s prior agreement given when the booking is confirmed. Under 12, the child must travel with an adult: the chauffeur refuses to carry a child under 12 alone.',
         ] },
         { h2: '6. Chauffeur by the hour', paras: [
@@ -174,7 +174,7 @@ export default {
           'Детские автокресла и бустеры предоставляются по запросу для всех автомобилей: укажите их количество при бронировании вместе с возрастом детей. Ремень безопасности обязателен для всех пассажиров.',
           'В салоне для пассажиров есть вода.',
           'Животные: по запросу, обязательно укажите при бронировании (вид, клетка или переноска). Водитель может попросить перевозить животное в клетке или переноске. Собаки-поводыри и собаки-помощники принимаются всегда в соответствии с законом; их также нужно указать при бронировании, чтобы водитель был предупреждён.',
-          'Инвалидное кресло: складное кресло принимается в багажник, обязательно укажите его при бронировании; места для багажа становится меньше. Перевозка человека, остающегося в кресле, невозможна: автомобили для этого не оборудованы.',
+          'Инвалидное кресло: складное кресло принимается в багажник, обязательно укажите его при бронировании; места для багажа становится меньше (в седане или Tesla оно занимает весь багажник; в Mercedes V-класса — место одного чемодана). Перевозка человека, остающегося в кресле, невозможна: автомобили для этого не оборудованы.',
           'Несовершеннолетние: несовершеннолетний может ехать без родителей только с 12 лет, с их письменным разрешением, предъявленным при посадке, и с предварительного согласия водителя при подтверждении. Детей младше 12 лет должен сопровождать взрослый: водитель не берёт ребёнка младше 12 лет одного.',
         ] },
         { h2: '6. Водитель на час', paras: [
@@ -235,7 +235,7 @@ export default {
           'Scaunele auto și înălțătoarele sunt oferite la cerere pentru toate vehiculele: indicați numărul lor la rezervare, împreună cu vârsta copiilor. Centura de siguranță este obligatorie pentru toți pasagerii.',
           'La bord, pasagerii au apă la dispoziție.',
           'Animale: acceptate la cerere, de precizat obligatoriu la rezervare (specie, cușcă sau cutie de transport). Șoferul poate cere ca animalul să călătorească în cușcă sau cutie. Câinii ghid și câinii de asistență sunt acceptați întotdeauna, conform legii; trebuie indicați și ei la rezervare, pentru ca șoferul să fie informat.',
-          'Scaun cu rotile: un scaun cu rotile pliabil este acceptat în portbagaj, de precizat obligatoriu la rezervare; reduce locul disponibil pentru bagaje. Transportul unei persoane care rămâne în scaunul cu rotile este imposibil, vehiculele nefiind adaptate.',
+          'Scaun cu rotile: un scaun cu rotile pliabil este acceptat în portbagaj, de precizat obligatoriu la rezervare; reduce locul disponibil pentru bagaje (ocupă portbagajul unei berline sau al unei Tesla; în Mercedes Clasa V ocupă locul unei valize). Transportul unei persoane care rămâne în scaunul cu rotile este imposibil, vehiculele nefiind adaptate.',
           'Minori: un minor poate călători fără părinți doar de la 12 ani, cu autorizația scrisă a acestora, prezentată la preluare, și cu acordul prealabil al șoferului dat la confirmare. Sub 12 ani, copilul trebuie însoțit de un adult: șoferul refuză să preia singur un copil sub 12 ani.',
         ] },
         { h2: '6. Șofer la dispoziție (cu ora)', paras: [

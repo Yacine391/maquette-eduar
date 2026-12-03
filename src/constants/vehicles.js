@@ -138,8 +138,9 @@ export const luggageMax = (v) => v.luggage.total ?? v.luggage.large + v.luggage.
 //   'several' → au-delà de la Classe V : plusieurs véhicules, sur demande
 //
 // Fauteuil roulant pliant : il occupe le coffre. Berlines et Tesla : plus
-// aucune valise possible ; Classe V : il compte pour WHEELCHAIR_LUGGAGE valises.
-export const WHEELCHAIR_LUGGAGE = 2
+// aucune valise possible ; Classe V : il prend la place de WHEELCHAIR_LUGGAGE valise
+// (confirmé par le client).
+export const WHEELCHAIR_LUGGAGE = 1
 const roomFor = (v, wheelchair) => (!wheelchair ? luggageMax(v) : v.id === 'van' ? luggageMax(v) - WHEELCHAIR_LUGGAGE : 0)
 
 export function capacityAdvice(vehicleId, passengers, luggage, wheelchair = false) {
