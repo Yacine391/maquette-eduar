@@ -1,0 +1,195 @@
+{
+  "chauffeur-accueil-aeroport-pancarte": {
+    "width": 1600,
+    "height": 900,
+    "avif": [
+      [
+        800,
+        "/img/chauffeur/chauffeur-accueil-aeroport-pancarte-800-514dad0c.avif"
+      ],
+      [
+        1600,
+        "/img/chauffeur/chauffeur-accueil-aeroport-pancarte-1600-85d3529d.avif"
+      ]
+    ],
+    "webp": [
+      [
+        800,
+        "/img/chauffeur/chauffeur-accueil-aeroport-pancarte-800-78ffc94d.webp"
+      ],
+      [
+        1600,
+        "/img/chauffeur/chauffeur-accueil-aeroport-pancarte-1600-11e29fc4.webp"
+      ]
+    ],
+    "og": {
+      "url": "/img/chauffeur/chauffeur-accueil-aeroport-pancarte-og-78f16a99.jpg",
+      "width": 1200,
+      "height": 630
+    }
+  },
+  "chauffeur-bouteille-eau-interieur": {
+    "width": 1536,
+    "height": 1024,
+    "avif": [
+      [
+        800,
+        "/img/chauffeur/chauffeur-bouteille-eau-interieur-800-3f364089.avif"
+      ],
+      [
+        1536,
+        "/img/chauffeur/chauffeur-bouteille-eau-interieur-1536-374959e0.avif"
+      ]
+    ],
+    "webp": [
+      [
+        800,
+        "/img/chauffeur/chauffeur-bouteille-eau-interieur-800-3df6c231.webp"
+      ],
+      [
+        1536,
+        "/img/chauffeur/chauffeur-bouteille-eau-interieur-1536-21e193e6.webp"
+      ]
+    ]
+  },
+  "chauffeur-mercedes-aeroport-orly": {
+    "width": 1536,
+    "height": 1024,
+    "avif": [
+      [
+        800,
+        "/img/chauffeur/chauffeur-mercedes-aeroport-orly-800-8fed5bf3.avif"
+      ],
+      [
+        1536,
+        "/img/chauffeur/chauffeur-mercedes-aeroport-orly-1536-dc20a28a.avif"
+      ]
+    ],
+    "webp": [
+      [
+        800,
+        "/img/chauffeur/chauffeur-mercedes-aeroport-orly-800-775e3236.webp"
+      ],
+      [
+        1536,
+        "/img/chauffeur/chauffeur-mercedes-aeroport-orly-1536-febe1cbd.webp"
+      ]
+    ],
+    "og": {
+      "url": "/img/chauffeur/chauffeur-mercedes-aeroport-orly-og-20b803c8.jpg",
+      "width": 1200,
+      "height": 630
+    }
+  },
+  "chauffeur-mercedes-tour-eiffel": {
+    "width": 1600,
+    "height": 900,
+    "avif": [
+      [
+        800,
+        "/img/chauffeur/chauffeur-mercedes-tour-eiffel-800-24df636d.avif"
+      ],
+      [
+        1600,
+        "/img/chauffeur/chauffeur-mercedes-tour-eiffel-1600-8a74add8.avif"
+      ]
+    ],
+    "webp": [
+      [
+        800,
+        "/img/chauffeur/chauffeur-mercedes-tour-eiffel-800-ebe6002e.webp"
+      ],
+      [
+        1600,
+        "/img/chauffeur/chauffeur-mercedes-tour-eiffel-1600-87f1f8aa.webp"
+      ]
+    ],
+    "og": {
+      "url": "/img/chauffeur/chauffeur-mercedes-tour-eiffel-og-9b3c83d5.jpg",
+      "width": 1200,
+      "height": 630
+    }
+  },
+  "chauffeur-ouvre-porte-client": {
+    "width": 1536,
+    "height": 1024,
+    "avif": [
+      [
+        800,
+        "/img/chauffeur/chauffeur-ouvre-porte-client-800-fbd94f2d.avif"
+      ],
+      [
+        1536,
+        "/img/chauffeur/chauffeur-ouvre-porte-client-1536-0e8b8ca6.avif"
+      ]
+    ],
+    "webp": [
+      [
+        800,
+        "/img/chauffeur/chauffeur-ouvre-porte-client-800-98615288.webp"
+      ],
+      [
+        1536,
+        "/img/chauffeur/chauffeur-ouvre-porte-client-1536-ea4c2b9c.webp"
+      ]
+    ],
+    "og": {
+      "url": "/img/chauffeur/chauffeur-ouvre-porte-client-og-032946ba.jpg",
+      "width": 1200,
+      "height": 630
+    }
+  },
+  "chauffeur-valises-aeroport-cdg": {
+    "width": 1600,
+    "height": 900,
+    "avif": [
+      [
+        800,
+        "/img/chauffeur/chauffeur-valises-aeroport-cdg-800-83c723c4.avif"
+      ],
+      [
+        1600,
+        "/img/chauffeur/chauffeur-valises-aeroport-cdg-1600-d78442c6.avif"
+      ]
+    ],
+    "webp": [
+      [
+        800,
+        "/img/chauffeur/chauffeur-valises-aeroport-cdg-800-736fe779.webp"
+      ],
+      [
+        1600,
+        "/img/chauffeur/chauffeur-valises-aeroport-cdg-1600-6cb18d89.webp"
+      ]
+    ],
+    "og": {
+      "url": "/img/chauffeur/chauffeur-valises-aeroport-cdg-og-05b9cb15.jpg",
+      "width": 1200,
+      "height": 630
+    }
+  },
+  "portrait-chauffeur-prive": {
+    "width": 1122,
+    "height": 1402,
+    "avif": [
+      [
+        800,
+        "/img/chauffeur/portrait-chauffeur-prive-800-ffd2c919.avif"
+      ],
+      [
+        1122,
+        "/img/chauffeur/portrait-chauffeur-prive-1122-f44e0bb6.avif"
+      ]
+    ],
+    "webp": [
+      [
+        800,
+        "/img/chauffeur/portrait-chauffeur-prive-800-dca74128.webp"
+      ],
+      [
+        1122,
+        "/img/chauffeur/portrait-chauffeur-prive-1122-f87f4805.webp"
+      ]
+    ]
+  }
+}

@@ -3,7 +3,9 @@
 // texte : src/content/services/pages/<slug>.js (prop body) ──────────────
 // Structure : fil d'Ariane, H1, intro + bouton Réserver (haut), sections
 // (tarifs du tableau, temps de trajet, rendez-vous, inclus…), conditions
-// officielles (attente, annulation, inclus : content/conditions.js),
+// officielles (attente, annulation, inclus : content/conditions.js,
+// photo de l'eau offerte), photo du chauffeur de la page (PAGE_PHOTO,
+// sous la première section, hors de la ligne de flottaison),
 // véhicules, services associés, FAQ, appel à réserver (bas) + formulaire.
 // ────────────────────────────────────────────────────────────────────
 import { SERVICE_META } from '../../content/services/meta'
@@ -16,6 +18,18 @@ import { homeAnchor } from '../Header'
 import ServiceRates from '../ServiceRates'
 import Faq from '../Faq'
 import BookingModule from '../BookingModule'
+import ChauffeurPhoto from '../ChauffeurPhoto'
+import { PAGE_PHOTO, WATER } from '../../content/chauffeurPhotos'
+
+// Photo en largeur de colonne (max-w-3xl = 768 px), chargement différé
+const COLUMN_SIZES = '(min-width: 816px) 768px, calc(100vw - 48px)'
+function ColumnPhoto({ name, lang }) {
+  return (
+    <figure className="my-8 border border-divider">
+      <ChauffeurPhoto name={name} lang={lang} sizes={COLUMN_SIZES} className="block w-full h-auto" />
+    </figure>
+  )
+}
 
 const P = ({ children }) => <p className="text-silver font-sans font-light leading-relaxed mb-4">{children}</p>
 const H2 = ({ children }) => <h2 className="font-serif text-3xl md:text-4xl text-offwhite mb-6">{children}</h2>
@@ -93,7 +107,7 @@ export default function ServicePage({ slug, body, lang, t }) {
       </section>
 
       {/* ── Sections de contenu ── */}
-      {c.sections.map((s) => (
+      {c.sections.map((s, i) => (
         <section key={s.h2} className="py-12 md:py-14 px-6 border-t border-divider/60">
           <div className="max-w-3xl mx-auto">
             <H2>{s.h2}</H2>
@@ -102,6 +116,7 @@ export default function ServicePage({ slug, body, lang, t }) {
             {s.times && <Times rows={s.times} head={s.timesHead === 'trip' ? [ui.trip, ui.duration] : undefined} ui={ui} />}
             {s.list && <List items={s.list} />}
             {s.after?.map(p => <P key={p}>{p}</P>)}
+            {i === 0 && PAGE_PHOTO[slug] && <ColumnPhoto name={PAGE_PHOTO[slug]} lang={lang} />}
           </div>
         </section>
       ))}
@@ -110,6 +125,7 @@ export default function ServicePage({ slug, body, lang, t }) {
       <section className="py-12 md:py-14 px-6 border-t border-divider/60">
         <div className="max-w-3xl mx-auto">
           <H2>{CONDITIONS[lang].title}</H2>
+          <ColumnPhoto name={WATER} lang={lang} />
           <List items={conditionsList(lang)} />
         </div>
       </section>
