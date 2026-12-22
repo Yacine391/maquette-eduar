@@ -136,8 +136,11 @@
 /* ── Rendu différé des sections hors écran ──────────────────────────────
    Le navigateur ne calcule le style et la mise en page des sections sous le
    hero qu'à leur approche (moins de travail au chargement, aucun effet
-   visuel). `auto` mémorise la hauteur réelle une fois la section affichée. */
-main > section:not(:first-child),
+   visuel). `auto` mémorise la hauteur réelle une fois la section affichée.
+   Sauf le formulaire de réservation : sa hauteur réelle (bien plus de
+   900 px) placerait sinon le pied de page sous ses boutons tant qu'il n'est
+   pas affiché (mesure de contraste faussée). */
+main > section:not(:first-child):not(#booking),
 footer {
   content-visibility: auto;
   contain-intrinsic-size: auto 900px;
