@@ -2,8 +2,14 @@
 // CDG TRANSFERT VTC — site en production (cdgtransfertvtc.fr)
 // Arguments confirmés par le client (suivi des arrivées et attente,
 // chauffeurs partenaires vérifiés, eau offerte, péages inclus et facture).
-// Conversion avant les tarifs.
+// Conversion avant les tarifs. Portrait du chauffeur à gauche des
+// arguments (au-dessus sur mobile), sans texte ajouté.
 // ────────────────────────────────────────────────────────────────────
+import ChauffeurPhoto from '../ChauffeurPhoto'
+import { PORTRAIT } from '../../content/chauffeurPhotos'
+
+// Bordures de la grille 2 × 2 (1 colonne sur mobile)
+const CELL_BORDERS = ['border-b sm:border-r', 'border-b', 'border-b sm:border-b-0 sm:border-r', '']
 
 const PILLARS = [
   {
@@ -100,33 +106,38 @@ export default function WhyUs({ lang }) {
           </div>
         </div>
 
-        {/* Grille 4 colonnes */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 border border-divider">
-          {PILLARS.map(({ icon, title, desc }, i) => (
-            <div
-              key={i}
-              className={`p-8 group hover:bg-gold/[0.03] transition-all duration-300
-                ${i < PILLARS.length - 1 ? 'border-b sm:border-b-0 sm:border-r border-divider' : ''}
-                ${i === 1 ? 'border-b sm:border-b-0' : ''}
-                ${i === 2 ? 'lg:border-b-0 sm:border-b border-b border-divider' : ''}
-              `}
-            >
-              {/* Icône */}
-              <div className="text-gold/50 group-hover:text-gold mb-5 transition-colors duration-300">
-                {icon}
+        <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] gap-10 lg:gap-12 items-center">
+          {/* Portrait du chauffeur */}
+          <div className="max-w-sm w-full mx-auto lg:max-w-none border border-divider">
+            <ChauffeurPhoto
+              name={PORTRAIT}
+              lang={lang}
+              sizes="(min-width: 1280px) 400px, (min-width: 1024px) 31vw, (min-width: 640px) 384px, calc(100vw - 48px)"
+              className="block w-full h-auto"
+            />
+          </div>
+
+          {/* Arguments : grille 2 × 2 */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-0 border border-divider">
+            {PILLARS.map(({ icon, title, desc }, i) => (
+              <div key={i} className={`p-8 group hover:bg-gold/[0.03] transition-all duration-300 border-divider ${CELL_BORDERS[i]}`}>
+                {/* Icône */}
+                <div className="text-gold/50 group-hover:text-gold mb-5 transition-colors duration-300">
+                  {icon}
+                </div>
+                {/* Titre */}
+                <h3 className="font-serif text-xl text-offwhite mb-3 group-hover:text-gold transition-colors duration-300">
+                  {title[lang] ?? title.fr}
+                </h3>
+                {/* Description */}
+                <p className="text-sm text-silver font-sans font-light leading-relaxed">
+                  {desc[lang] ?? desc.fr}
+                </p>
+                {/* Gold line bottom sur hover */}
+                <div className="mt-6 h-px w-0 group-hover:w-10 bg-gold transition-all duration-500" />
               </div>
-              {/* Titre */}
-              <h3 className="font-serif text-xl text-offwhite mb-3 group-hover:text-gold transition-colors duration-300">
-                {title[lang] ?? title.fr}
-              </h3>
-              {/* Description */}
-              <p className="text-sm text-silver font-sans font-light leading-relaxed">
-                {desc[lang] ?? desc.fr}
-              </p>
-              {/* Gold line bottom sur hover */}
-              <div className="mt-6 h-px w-0 group-hover:w-10 bg-gold transition-all duration-500" />
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -1,6 +1,8 @@
 // ── Balises <head> d'une route (pré-rendu) ───────────────────────────
 // title / description uniques, robots, canonical, hreflang, Open Graph,
-// Twitter Card, JSON-LD.
+// Twitter Card, JSON-LD. Image de partage : photo du chauffeur de la
+// page (PAGE_PHOTO, JPG 1200×630), sinon og-image.jpg. Accueil :
+// préchargement de la photo du hero (AVIF, 800 px sur mobile).
 // Pages du site : hreflang réciproques (fr, en, ru, ro + x-default = fr).
 // Blog : une seule langue par page (fr, ou en pour english-guides) →
 // hreflang de la page elle-même + x-default ; og:type article pour les
@@ -15,6 +17,7 @@ import { BLOG_HOME } from '../content/blog/blog.js'
 import { CATEGORY } from '../content/blog/categories.js'
 import { findPost } from '../blog/routes.js'
 import { jsonLd, parisDateTime } from './schema.js'
+import { PAGE_PHOTO, HERO_SIZES, chauffeurPhoto } from '../content/chauffeurPhotos.js'
 
 const OG_ALT = {
   fr: 'CDG TRANSFERT VTC — chauffeur privé Paris · CDG · Orly, Mercedes Classe S sur le tarmac',
@@ -54,15 +57,19 @@ export function headFor(route) {
   const url = routeUrl(route)
   const blog = isBlog(route)
   const post = page === 'blog-article' ? findPost(route.category, route.slug) : null
+  const photo = !blog && PAGE_PHOTO[page] ? chauffeurPhoto(PAGE_PHOTO[page], lang) : null
   const image = post
     ? { url: SITE + post.image.og.url, width: post.image.og.width, height: post.image.og.height, alt: post.image.alt }
-    : { url: `${SITE}/og-image.jpg`, width: 1200, height: 630, alt: OG_ALT[lang] }
+    : photo
+      ? { url: SITE + photo.og.url, width: photo.og.width, height: photo.og.height, alt: photo.alt }
+      : { url: `${SITE}/og-image.jpg`, width: 1200, height: 630, alt: OG_ALT[lang] }
   const alternates = blog
     ? [[lang, url], ['x-default', url]]
     : [...LANGS.map(l => [l, pageUrl(l, page)]), ['x-default', pageUrl('fr', page)]]
 
   const tags = [
     `<title>${esc(meta.title)}</title>`,
+    ...(page === 'home' ? [`<link rel="preload" as="image" type="image/avif" imagesrcset="${photo.avifSet}" imagesizes="${HERO_SIZES}" fetchpriority="high" />`] : []),
     `<meta name="description" content="${esc(meta.description)}" />`,
     `<meta name="robots" content="index, follow, max-image-preview:large" />`,
     `<link rel="canonical" href="${url}" />`,

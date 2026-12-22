@@ -1,9 +1,14 @@
 // ── Hero — Section plein écran premium ──────────────────────────────
 // CDG TRANSFERT VTC — site en production (cdgtransfertvtc.fr)
-// Design : fond multi-couches, titre Cormorant Garamond, stats bar,
-// éléments décoratifs dorés animés. Aucun fondu au chargement : le
-// contenu est visible dès le premier affichage (HTML pré-généré).
+// Design : fond multi-couches, photo du chauffeur (seule image au-dessus
+// de la ligne de flottaison : bandeau 16:9 sur mobile, moitié droite à
+// partir de 768 px, dégradé sombre pour la lisibilité du texte), titre
+// Cormorant Garamond, stats bar, éléments décoratifs dorés animés. Aucun
+// fondu au chargement : le contenu est visible dès le premier affichage
+// (HTML pré-généré). Photo prioritaire, préchargée dans le <head>.
 // ────────────────────────────────────────────────────────────────────
+import ChauffeurPhoto from '../ChauffeurPhoto'
+import { PAGE_PHOTO, HERO_SIZES } from '../../content/chauffeurPhotos'
 
 // Bandeau sous le hero : uniquement des informations confirmées par le
 // client, aucun chiffre inventé. Cohérentes avec le reste du site :
@@ -36,7 +41,7 @@ function highlightAirports(text) {
 
 export default function Hero({ t, lang }) {
   return (
-    <section id="hero" className="relative min-h-screen flex flex-col justify-center overflow-hidden pt-28">
+    <section id="hero" className="relative min-h-screen flex flex-col justify-center overflow-hidden pt-[101px] md:pt-28">
 
       {/* ── Fond : multi-couches radial + diagonal ── */}
       <div className="absolute inset-0" aria-hidden="true">
@@ -48,9 +53,22 @@ export default function Hero({ t, lang }) {
         <div className="absolute bottom-0 left-0 w-[50vw] h-[50vh] bg-hero-glow-bl" />
         {/* Lignes diagonales fines */}
         <div className="absolute inset-0 opacity-[0.035] bg-hero-lines" />
-        {/* Masque bas vers le contenu suivant */}
-        <div className="absolute bottom-0 left-0 right-0 h-40 bg-fade-bottom" />
       </div>
+
+      {/* ── Photo : bandeau sur mobile, moitié droite à partir de 768 px ── */}
+      <div className="relative md:absolute md:inset-y-0 md:right-0 md:w-[58%]">
+        <ChauffeurPhoto
+          name={PAGE_PHOTO.home}
+          lang={lang}
+          sizes={HERO_SIZES}
+          priority
+          className="block w-full h-auto md:h-full md:object-cover md:object-[30%_35%]"
+        />
+        <div className="absolute inset-0 hero-photo-fade" aria-hidden="true" />
+      </div>
+
+      {/* Masque bas vers le contenu suivant */}
+      <div className="absolute bottom-0 left-0 right-0 h-40 bg-fade-bottom pointer-events-none" aria-hidden="true" />
 
       {/* ── Éléments décoratifs dorés ── */}
       <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
@@ -64,7 +82,7 @@ export default function Hero({ t, lang }) {
       </div>
 
       {/* ── Contenu principal ── */}
-      <div className="relative z-10 max-w-7xl mx-auto px-6 w-full">
+      <div className="relative z-10 max-w-7xl mx-auto px-6 w-full mt-6 md:mt-0">
         <div className="max-w-4xl">
 
           {/* Eyebrow (texte) puis H1 unique de la page : titre concret
@@ -100,7 +118,7 @@ export default function Hero({ t, lang }) {
       </div>
 
       {/* ── Stats bar ── */}
-      <div className="relative z-10 mt-20 md:mt-24 border-t border-divider">
+      <div className="relative z-10 mt-20 md:mt-24 border-t border-divider md:bg-[#050507]/95">
         <div className="max-w-7xl mx-auto px-6">
           <div className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 divide-x-0 md:divide-x divide-divider">
             {STATS.map(({ value, label }, i) => (

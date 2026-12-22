@@ -22,6 +22,7 @@ import { UI } from '../content/ui.js'
 import { CONDITIONS } from '../content/conditions.js'
 import { SERVICES, SERVICE_LIST } from '../content/services/index.js'
 import { LEGAL_META } from '../content/legal/meta.js'
+import { PAGE_PHOTO, chauffeurPhoto } from '../content/chauffeurPhotos.js'
 
 const BUSINESS_ID = `${SITE}/#entreprise`
 const WEBSITE_ID  = `${SITE}/#website`
@@ -186,7 +187,9 @@ function webpageNode(lang, page, meta, withBreadcrumb) {
   const node = {
     '@type': 'WebPage', '@id': `${url}#webpage`, url, name: meta.title, description: meta.description,
     inLanguage: lang, isPartOf: { '@id': WEBSITE_ID }, about: { '@id': BUSINESS_ID },
-    primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}/og-image.jpg`, width: 1200, height: 630 },
+    primaryImageOfPage: PAGE_PHOTO[page]
+      ? { '@type': 'ImageObject', url: SITE + chauffeurPhoto(PAGE_PHOTO[page], lang).og.url, width: 1200, height: 630 }
+      : { '@type': 'ImageObject', url: `${SITE}/og-image.jpg`, width: 1200, height: 630 },
   }
   if (withBreadcrumb) node.breadcrumb = { '@id': `${url}#breadcrumb` }
   return node
