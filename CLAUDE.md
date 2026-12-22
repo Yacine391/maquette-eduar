@@ -36,6 +36,7 @@ npm run preview    # preview the production build (no vercel.json headers, no cl
 python3 scripts/optimize-images.py        # regenerate AVIF/WebP after changing a fleet photo
 python3 scripts/optimize-logo.py          # regenerate the cropped header logo (logo-mark-*)
 python3 scripts/optimize-blog-images.py   # regenerate blog images after adding one to images-src/blog/
+python3 scripts/optimize-chauffeur-images.py  # regenerate the chauffeur photos after changing one in images-src/chauffeur/
 ```
 
 ## Build Pipeline (performance)
@@ -63,7 +64,8 @@ Rules:
 - Originals (not deployed): `images-src/vehicles/*.jpg`, `images-src/logo.png`.
 - `scripts/optimize-images.py` writes AVIF + WebP variants to `src/assets/` (hashed by Vite, cached 1 year), `sizes.json`, the logo variants, the favicon and the background grain tile.
 - Fleet covers are cropped per card layout (`COVERS` in the script, `COVER_LARGE` / `COVER_SMALL` in `Fleet`), reproducing the `object-fit: cover` framing: update both if a cover photo or the card size changes.
-- Every `<img>` has `width` / `height`, `srcset` / `sizes`, `loading="lazy"` and `decoding="async"` (nothing above the fold is an image).
+- Chauffeur photos (client's own photos, approved by the owner in Dec. 2026): originals `images-src/chauffeur/<name>.jpg` → `scripts/optimize-chauffeur-images.py` (deterministic) writes `public/img/chauffeur/<name>-<width>-<hash>.avif|webp` (2 sizes: 800 px and full width ≤ 1600 px, original framing; `AVIF_Q_PHOTO` = stronger compression for very detailed photos, to stay under the Lighthouse « image delivery » threshold), a 1200×630 share JPG `<name>-og-<hash>.jpg` for the photos in `OG_FOCUS`, and the manifest `src/constants/chauffeur-photos.json`. Alt texts (4 languages, descriptive, never presenting the people next to the chauffeur as clients, airport not named when it cannot be verified) and placements: `src/content/chauffeurPhotos.js` (`PAGE_PHOTO`, `PORTRAIT`, `WATER`, `HERO_SIZES`); component `<ChauffeurPhoto>`. Commit `public/img/chauffeur/` and the manifest; `tests/photos.test.js` checks files, alts, og:image and loading.
+- Every `<img>` has `width` / `height`, `srcset` / `sizes`, `loading="lazy"` and `decoding="async"` — **except the home hero photo** (`chauffeur-accueil-aeroport-pancarte`): the only image above the fold, `loading="eager"` + `fetchpriority="high"`, preloaded in the `<head>` of the home page only (`<link rel="preload" as="image" type="image/avif" imagesrcset imagesizes>`, same `HERO_SIZES` as the `<picture>`: 800 px on mobile, 1600 px from 768 px). No other image above the fold (service pages: the photo comes after the first content section). Target: Lighthouse mobile performance ≥ 95 on the home page (minimum 90; measured 95–99 in Dec. 2026, LCP = the hero photo), 100 on the other pages.
 
 ## Google Search Console verification
 
@@ -98,8 +100,8 @@ Generous spacing between sections. Buttons transition to `#D6B471` on hover, `0.
 
 Every page: Header (cropped transparent logo `logo-mark-*` from `scripts/optimize-logo.py`, 36 px high on mobile; menu with « Blog »; full menu from 1280 px, burger below; language links → same page in the other language) → `<main>` → Footer (Navigation incl. « Blog », « Nos services » links, NAP block), plus, below 768 px, a fixed bottom bar « Réserver / Appeler / WhatsApp » (hidden with a transform while `#booking` is on screen; the root has matching bottom padding) and, from 768 px, the floating WhatsApp button (never both). Booking links point to `#booking` when the page has the form, otherwise to the home page form (`hasBooking` in `src/routes.js`).
 
-- Home (`/`, `/en`, `/ru`, `/ro`): Hero (single h1 = `hero_h1` « Votre chauffeur privé VTC pour CDG et Orly », subtitle `hero_sub` with official information only, button « Réserver mon trajet ») → Booking → Fleet → Services (8 cards: 7 service pages + « Autre trajet » on quote) → WhyUs → Reviews (« Votre avis compte ») → Rates → FAQ → Contact.
-- Service pages (`/vtc-aeroport-cdg`, `/vtc-aeroport-orly`, `/vtc-aeroport-beauvais`, `/vtc-gares-paris`, `/vtc-disneyland-paris`, `/mise-a-disposition-chauffeur`, `/van-6-places-paris` — the old `/van-7-places-paris` (and `/en|ru|ro/…`) is redirected 308 in `vercel.json`, same slugs under `/en`, `/ru`, `/ro`): breadcrumb → H1 → intro + « Réserver » button (top) → sections (rates from `rateTable`, travel times, meeting point, what is included…) → vehicles → related services → FAQ → « Réserver » (bottom) → Booking form.
+- Home (`/`, `/en`, `/ru`, `/ro`): Hero (chauffeur photo: 16:9 band under the header on mobile, right part of the hero from 768 px with a dark gradient under the text; single h1 = `hero_h1` « Votre chauffeur privé VTC pour CDG et Orly », subtitle `hero_sub` with official information only, button « Réserver mon trajet ») → Booking → Fleet → Services (8 cards: 7 service pages + « Autre trajet » on quote) → WhyUs (chauffeur portrait left of the 4 arguments, above them on mobile) → Reviews (« Votre avis compte ») → Rates → FAQ → Contact.
+- Service pages (`/vtc-aeroport-cdg`, `/vtc-aeroport-orly`, `/vtc-aeroport-beauvais`, `/vtc-gares-paris`, `/vtc-disneyland-paris`, `/mise-a-disposition-chauffeur`, `/van-6-places-paris` — the old `/van-7-places-paris` (and `/en|ru|ro/…`) is redirected 308 in `vercel.json`, same slugs under `/en`, `/ru`, `/ro`): breadcrumb → H1 → intro + « Réserver » button (top) → sections (rates from `rateTable`, travel times, meeting point, what is included…; chauffeur photo of the page under the first section: CDG, Orly, mise à disposition, gares — `PAGE_PHOTO`) → official conditions (with the water-bottle photo, every service page) → vehicles → related services → FAQ → « Réserver » (bottom) → Booking form.
 
 - Legal pages (`LEGAL_SLUGS`, `src/content/legal/`, component `LegalPage`): breadcrumb → H1 → last update → « Projet à valider par le client » banner while `[À COMPLÉTER : …]` / `[À VÉRIFIER : …]` markers remain (highlighted) → note « the French version prevails » on EN / RU / RO → sections. No booking form (booking links go to the home form). Footer links « Mentions légales · Confidentialité · CGV » on every page and language. Texts support `[label](url)` links.
 
@@ -117,9 +119,10 @@ src/
   entry-server.jsx     build-time render + head / sitemap helpers (used by scripts/prerender.mjs)
   components/          Header, Hero, BookingModule (+ AddressAutocomplete), Fleet,
                        Gallery/Lightbox, WhyUs, Reviews, Rates, Contact, Footer,
-                       ServicesSection, ServiceRates, Faq, Picture (+ CoverPicture), Logo
+                       ServicesSection, ServiceRates, Faq, Picture (+ CoverPicture), ChauffeurPhoto, Logo
     Pages/             HomePage, ServicePage (one chunk each)
   content/
+    chauffeurPhotos.js chauffeur photos: alt texts (4 languages), page placements, hero sizes
     conditions.js      official client conditions (waiting, cancellation, included,
                        child seats, partner fleet, hourly hire) — 4 languages
     legal/             meta.js (labels, title, description), pages/<slug>.js (mentions légales,
@@ -156,10 +159,10 @@ src/
 content/blog/          <category>/<slug>.md articles + images.json (blog image manifest)
 scripts/               prerender.mjs, app-loader.js, optimize-images.py, optimize-blog-images.py,
                        check-links.mjs, blog/generate.mjs
-images-src/            original photos and logo (not deployed); blog/ = blog image originals
-tests/                 priceZone.test.js, seo.test.js, blog.test.js, security.test.js, routing.test.js, bookingGuard.test.js, legal.test.js,
+images-src/            original photos and logo (not deployed); blog/ = blog image originals; chauffeur/ = chauffeur photo originals
+tests/                 priceZone.test.js, seo.test.js, blog.test.js, security.test.js, routing.test.js, bookingGuard.test.js, legal.test.js, photos.test.js,
                        conversion.test.js, rules.js (forbidden claims shared by the tests)
-public/                og-image.jpg (1200×630), logo.png (512×512, JSON-LD logo), img/blog/ (hashed AVIF / WebP / JPEG, cached 1 year),
+public/                og-image.jpg (1200×630), logo.png (512×512, JSON-LD logo), img/blog/ and img/chauffeur/ (hashed AVIF / WebP / JPEG, cached 1 year),
                        google9b82adfd484120a1.html (Search Console verification — never delete)
 index.html             template: charset, viewport, favicon, robots + <!--app-head--> placeholder
 ```
@@ -211,10 +214,11 @@ index.html             template: charset, viewport, favicon, robots + <!--app-he
 ## Content & SEO Rules (production)
 
 - Only true, verifiable content: no fake reviews, ratings, statistics or invented claims; no « démo / simulé / maquette » wording.
-- Structured data is generated from the displayed sources (`src/seo/schema.js`) and must match them: `priceRange` = min – max of `rateTable`, offers = rows of the displayed rate table (hourly hire: `UnitPriceSpecification`, `unitCode` `HUR`, `eligibleQuantity` min 3), FAQPage = displayed FAQ text, `logo` = `public/logo.png`, article dates in full ISO 8601 with the Paris offset (`parisDateTime`, e.g. `2026-11-23T09:00:00+01:00`); no street address; never add `aggregateRating` / `review` markup (all checked by `npm test`).
+- Structured data is generated from the displayed sources (`src/seo/schema.js`) and must match them: `priceRange` = min – max of `rateTable`, offers = rows of the displayed rate table (hourly hire: `UnitPriceSpecification`, `unitCode` `HUR`, `eligibleQuantity` min 3), FAQPage = displayed FAQ text, `logo` = `public/logo.png`, `primaryImageOfPage` = the page's share image, article dates in full ISO 8601 with the Paris offset (`parisDateTime`, e.g. `2026-11-23T09:00:00+01:00`); no street address; never add `aggregateRating` / `review` markup (all checked by `npm test`).
 - NAP (name « CDG TRANSFERT VTC », phone +33 6 65 69 96 78, area) comes only from `src/constants/business.js` and must stay identical to the Google Business Profile.
 - Google review button: `https://g.page/r/CfqSDSmBkk6BEBM/review` (direct link, no third-party shortener).
 - `hreflang`: `fr`, `en`, `ru`, `ro` + `x-default` (= French), reciprocal on every page; canonical = the page's own URL.
+- Share image (`og:image` / `twitter:image`, `src/seo/head.js`): the chauffeur photo of the page (`PAGE_PHOTO`: home, CDG, Orly, mise à disposition, gares — 1200×630 JPG, alt translated), the article image on the blog, otherwise `public/og-image.jpg`.
 - Every page: unique `<title>` ≤ 60 characters and meta description ≤ 155 (checked by `npm test`); service pages ≥ 600 words per language.
 - Service pages: prices only from `rateTable`, always with « tarif indicatif, confirmé avant la course »; trips outside the table (Disneyland, other towns, CDG ↔ Orly, extra mileage of hourly hire) are « sur devis ». Each service page shows the official conditions block (`src/content/conditions.js`).
 - **Official client information (allowed, use these exact terms, 4 languages):**
