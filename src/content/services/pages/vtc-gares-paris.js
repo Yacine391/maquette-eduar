@@ -7,6 +7,7 @@ export default {
   i18n: {
     fr: {
       h1: 'VTC gares de Paris : chauffeur privé à la descente du train',
+      brief: 'Depuis une gare parisienne, un VTC coûte à partir de 50 € TTC pour une adresse dans Paris et 65 € pour CDG ou Orly, péages inclus. Comptez 35 min à 1 h 15 entre la gare du Nord et CDG, 25 à 50 min entre la gare de Lyon et Orly. L’attente est incluse pendant 20 min après l’heure prévue et un train en retard n’est jamais facturé.',
       intro: [
         'Vous arrivez en TGV, en Eurostar ou en train de nuit dans l’une des grandes gares parisiennes, ou vous devez y être à l’heure pour un départ ? CDG TRANSFERT VTC vous prend en charge à la gare et vous conduit à votre hôtel, à votre domicile, à votre rendez-vous ou directement à l’aéroport, 24 heures sur 24 et 7 jours sur 7.',
         'Les files aux stations de taxis des gares peuvent être longues aux heures d’affluence, et le métro avec des valises n’est jamais simple. En réservant un chauffeur privé, vous connaissez le prix à l’avance et votre trajet est organisé avant même de descendre du train. Vous réservez en ligne, puis votre course est confirmée par téléphone ou par WhatsApp.',
@@ -67,6 +68,7 @@ export default {
     },
     en: {
       h1: 'Paris train station transfers: a private chauffeur as you step off the train',
+      brief: 'From a Paris station, a chauffeur costs from €50 to an address in Paris and from €65 to CDG or Orly, VAT and tolls included. Allow 35 min to 1 h 15 between Gare du Nord and CDG, and 25 to 50 min between Gare de Lyon and Orly. Waiting is included for 20 minutes after the scheduled time, and a train delay is never charged.',
       intro: [
         'Arriving by TGV, Eurostar or night train at one of the main Paris stations, or need to be there on time for a departure? CDG TRANSFERT VTC picks you up at the station and drives you to your hotel, your home, your meeting or straight to the airport, 24 hours a day, 7 days a week.',
         'Taxi rank queues at the stations can be long at busy times, and the metro with suitcases is never easy. When you book a private chauffeur, you know the fare in advance and your trip is arranged before you even step off the train. You book online, and your ride is then confirmed by phone or WhatsApp.',
@@ -127,6 +129,7 @@ export default {
     },
     ru: {
       h1: 'Трансфер с вокзалов Парижа: частный водитель прямо с поезда',
+      brief: 'Поездка с парижского вокзала стоит от 50 € до адреса в Париже и от 65 € до CDG или Орли, с НДС и платными дорогами. Между Северным вокзалом и CDG — от 35 мин до 1 ч 15 мин, между Лионским вокзалом и Орли — 25–50 мин. Ожидание включено в течение 20 минут после назначенного времени, а задержка поезда никогда не оплачивается.',
       intro: [
         'Приезжаете на TGV, Eurostar или ночном поезде на один из крупных вокзалов Парижа или вам нужно вовремя успеть на поезд? CDG TRANSFERT VTC встретит вас на вокзале и отвезёт в отель, домой, на деловую встречу или прямо в аэропорт — круглосуточно и без выходных.',
         'Очереди на стоянках такси у вокзалов в часы наплыва бывают длинными, а метро с чемоданами — всегда непросто. Заказав частного водителя, вы заранее знаете цену, а поездка организована ещё до того, как вы выйдете из поезда. Вы бронируете онлайн, а затем поездка подтверждается по телефону или в WhatsApp.',
@@ -187,6 +190,7 @@ export default {
     },
     ro: {
       h1: 'VTC gările din Paris: șofer privat la coborârea din tren',
+      brief: 'De la o gară din Paris, o cursă cu șofer costă de la 50 € până la o adresă din Paris și de la 65 € până la CDG sau Orly, cu TVA și taxe de autostradă incluse. Drumul durează 35 min – 1 h 15 între Gare du Nord și CDG și 25 – 50 min între Gare de Lyon și Orly. Așteptarea este inclusă timp de 20 de minute după ora programată, iar întârzierea trenului nu se facturează niciodată.',
       intro: [
         'Ajungeți cu TGV-ul, cu Eurostar sau cu un tren de noapte într-una dintre marile gări din Paris, ori trebuie să fiți acolo la timp pentru o plecare? CDG TRANSFERT VTC vă preia de la gară și vă duce la hotel, acasă, la o întâlnire sau direct la aeroport, 24 de ore din 24, 7 zile din 7.',
         'Cozile la stațiile de taxi din gări pot fi lungi la orele aglomerate, iar metroul cu valize nu este niciodată simplu. Rezervând un șofer privat, cunoașteți prețul dinainte, iar drumul este organizat înainte chiar să coborâți din tren. Rezervați online, apoi cursa vă este confirmată prin telefon sau WhatsApp.',

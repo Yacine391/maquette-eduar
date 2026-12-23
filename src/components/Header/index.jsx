@@ -9,7 +9,7 @@ import { useState, useEffect } from 'react'
 import Logo from '../Logo'
 import { BUSINESS } from '../../constants/business'
 import { UI } from '../../content/ui'
-import { pagePath, langPath, hasBooking, isBlog, isLegal, LANG_NAMES } from '../../routes'
+import { pagePath, langPath, hasBooking, isBlog, isLegal, LANG_NAMES, RATES_SLUG } from '../../routes'
 import { BLOG_LINK } from '../../content/blog/link'
 
 const LANGS = ['fr', 'en', 'ro', 'ru']
@@ -46,7 +46,7 @@ export default function Header({ t, lang, route }) {
   const { page } = route
   const [scrolled,  setScrolled]  = useState(false)
   const [menuOpen,  setMenuOpen]  = useState(false)
-  const [activeNav, setActiveNav] = useState(page === 'home' ? 'home' : isBlog(route) ? 'blog' : isLegal(route) ? null : 'services')
+  const [activeNav, setActiveNav] = useState(page === 'home' ? 'home' : isBlog(route) ? 'blog' : isLegal(route) ? null : page === RATES_SLUG ? 'rates' : 'services')
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 80)
@@ -60,6 +60,7 @@ export default function Header({ t, lang, route }) {
   const navLinks = [
     { id: 'home',     label: t('nav_home'),    href: pagePath(lang, 'home') },
     { id: 'services', label: ui.services,      href: homeAnchor(lang, 'services') },
+    { id: 'rates',    label: ui.rates,         href: pagePath(lang, RATES_SLUG) },
     { id: 'fleet',    label: t('nav_fleet'),   href: homeAnchor(lang, 'fleet') },
     { id: 'blog',     label: BLOG_LINK[lang].label, href: BLOG_LINK[lang].href },
     { id: 'booking',  label: t('nav_booking'), href: bookingHref },
@@ -113,14 +114,14 @@ export default function Header({ t, lang, route }) {
             </a>
 
             {/* ── Nav desktop ── */}
-            {/* Menu complet à partir de 1280 px (6 liens + bouton), menu burger en dessous */}
+            {/* Menu complet à partir de 1280 px (7 liens + bouton), menu burger en dessous */}
             <nav className="hidden xl:flex items-center gap-6" aria-label={NAV_LABEL[lang]}>
               {navLinks.map(({ id, label, href }) => (
                 <a
                   key={id}
                   href={href}
                   onClick={() => setActiveNav(id)}
-                  aria-current={(id === 'home' && page === 'home') || (id === 'blog' && href === langPath(route, lang) && page === 'blog') ? 'page' : undefined}
+                  aria-current={(id === 'home' && page === 'home') || (id === 'rates' && page === RATES_SLUG) || (id === 'blog' && href === langPath(route, lang) && page === 'blog') ? 'page' : undefined}
                   className={`relative text-xs font-medium tracking-[0.15em] uppercase whitespace-nowrap transition-colors duration-300 py-1
                     ${activeNav === id ? 'text-gold' : 'text-silver hover:text-offwhite'}
                     group`}

@@ -117,7 +117,7 @@ test('mesure d’audience : sans cookie, événements, CSP et politique de confi
 })
 
 test('après un build : un seul h1 par page, barre mobile pré-rendue', { skip: !existsSync(new URL('../dist/index.html', import.meta.url)) && 'dist/ absent' }, () => {
-  for (const f of ['index', 'en', 'ru', 'ro', 'vtc-aeroport-cdg', 'cgv', 'blog']) {
+  for (const f of ['index', 'en', 'ru', 'ro', 'vtc-aeroport-cdg', 'tarifs', 'ru/tarifs', 'cgv', 'blog']) {
     const html = read(`dist/${f}.html`)
     assert.equal((html.match(/<h1[\s>]/g) ?? []).length, 1, f)
     assert.ok(html.includes('md:hidden fixed bottom-0'), `${f} : barre mobile`)

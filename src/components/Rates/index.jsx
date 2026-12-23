@@ -7,6 +7,8 @@
 import { rateTable, PER_HOUR } from '../../constants/rates'
 import { CONDITIONS } from '../../content/conditions'
 import { vehicles } from '../../constants/vehicles'
+import { UI } from '../../content/ui'
+import { pagePath, RATES_SLUG } from '../../routes'
 
 export default function Rates({ t, lang }) {
   const categories = [
@@ -118,6 +120,9 @@ export default function Rates({ t, lang }) {
         </p>
         <p className="mt-2 text-[11px] text-silver-dim italic text-center tracking-wide">
           {CONDITIONS[lang].hourly}
+        </p>
+        <p className="mt-8 text-center">
+          <a href={pagePath(lang, RATES_SLUG)} className="btn-outline">{UI[lang].allRates}</a>
         </p>
       </div>
     </section>

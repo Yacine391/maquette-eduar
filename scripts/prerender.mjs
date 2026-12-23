@@ -145,8 +145,7 @@ if (notFound.includes('<script data-entry')) fail('404 : loader non retiré')
 writeFileSync(path.join(dist, '404.html'), notFound)
 
 // 6. Fichiers d'indexation
-const lastmod = new Date().toISOString().slice(0, 10)
-writeFileSync(path.join(dist, 'sitemap.xml'), sitemapXml(lastmod))
+writeFileSync(path.join(dist, 'sitemap.xml'), sitemapXml())
 writeFileSync(path.join(dist, 'robots.txt'), robotsTxt())
 writeFileSync(path.join(dist, 'llms.txt'), llmsTxt())
 writeFileSync(path.join(dist, 'blog', 'rss.xml'), rssXml())

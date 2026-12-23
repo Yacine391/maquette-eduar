@@ -10,6 +10,7 @@ export default {
   i18n: {
     fr: {
       h1: 'Van 6 places avec chauffeur à Paris : le Mercedes Classe V pour 6 passagers',
+      brief: 'Un van Mercedes Classe V avec chauffeur, pour 6 passagers et 6 valises maximum, coûte 130 € TTC entre Paris et CDG ou Orly, 250 € pour Beauvais et 80 € dans Paris, péages inclus. Comptez 30 min à 1 h 30 pour CDG et 20 min à 1 h 15 pour Orly. L’attente est incluse pendant 1 h après l’atterrissage, 20 min ailleurs.',
       intro: [
         'Vous voyagez en famille, entre amis ou en équipe ? Le van Mercedes Classe V de CDG TRANSFERT VTC accueille jusqu’à 6 passagers et 6 bagages. Tout le groupe voyage ensemble, dans un seul véhicule, entre Paris, l’Île-de-France et les aéroports de Roissy-Charles-de-Gaulle, d’Orly et de Beauvais.',
         'Le service est disponible 24 heures sur 24 et 7 jours sur 7. Vous réservez en ligne en choisissant la catégorie Van, vous voyez immédiatement une estimation du prix, puis votre course est confirmée par téléphone ou par WhatsApp.',
@@ -65,6 +66,7 @@ export default {
     },
     en: {
       h1: '6-seater van with driver in Paris: the Mercedes V-Class for 6 passengers',
+      brief: 'A Mercedes V-Class van with driver, for up to 6 passengers and 6 suitcases, costs €130 between Paris and CDG or Orly, €250 to Beauvais and €80 within Paris, VAT and tolls included. Allow 30 min to 1 h 30 for CDG and 20 min to 1 h 15 for Orly. Waiting is included for 1 hour after landing, 20 minutes elsewhere.',
       intro: [
         'Travelling with family, friends or colleagues? The CDG TRANSFERT VTC Mercedes V-Class van takes up to 6 passengers and 6 bags. The whole group travels together, in a single vehicle, between Paris, the Île-de-France region and Roissy-Charles de Gaulle, Orly and Beauvais airports.',
         'The service is available 24 hours a day, 7 days a week. You book online by choosing the Van category, see an instant fare estimate, and your ride is then confirmed by phone or WhatsApp.',
@@ -120,6 +122,7 @@ export default {
     },
     ru: {
       h1: 'Минивэн на 6 мест с водителем в Париже: Mercedes V-класса для 6 пассажиров',
+      brief: 'Минивэн Mercedes V-класса с водителем, максимум 6 пассажиров и 6 чемоданов, стоит 130 € между Парижем и CDG или Орли, 250 € до Бове и 80 € по Парижу, с НДС и платными дорогами. Время в пути — от 30 мин до 1 ч 30 мин до CDG и от 20 мин до 1 ч 15 мин до Орли. Ожидание включено: 1 час после посадки в аэропорту, 20 минут в других местах.',
       intro: [
         'Путешествуете с семьёй, друзьями или коллегами? В минивэне Mercedes V-класса от CDG TRANSFERT VTC до 6 пассажиров и 6 мест багажа. Вся группа едет вместе, в одном автомобиле, между Парижем, регионом Иль-де-Франс и аэропортами Руасси — Шарль-де-Голль, Орли и Бове.',
         'Услуга доступна круглосуточно и без выходных. Вы бронируете онлайн, выбрав категорию Van, сразу видите ориентировочную стоимость, а затем поездка подтверждается по телефону или в WhatsApp.',
@@ -175,6 +178,7 @@ export default {
     },
     ro: {
       h1: 'Van de 6 locuri cu șofer în Paris: Mercedes Clasa V pentru 6 pasageri',
+      brief: 'Un van Mercedes Clasa V cu șofer, pentru maximum 6 pasageri și 6 valize, costă 130 € între Paris și CDG sau Orly, 250 € până la Beauvais și 80 € în Paris, cu TVA și taxe de autostradă incluse. Drumul durează 30 min – 1 h 30 până la CDG și 20 min – 1 h 15 până la Orly. Așteptarea este inclusă timp de 1 oră după aterizare și 20 de minute în rest.',
       intro: [
         'Călătoriți cu familia, cu prietenii sau cu colegii? Van-ul Mercedes Clasa V al CDG TRANSFERT VTC primește până la 6 pasageri și 6 bagaje. Tot grupul călătorește împreună, într-un singur vehicul, între Paris, regiunea Île-de-France și aeroporturile Roissy-Charles de Gaulle, Orly și Beauvais.',
         'Serviciul este disponibil 24 de ore din 24, 7 zile din 7. Rezervați online alegând categoria Van, vedeți imediat o estimare a prețului, iar cursa vă este apoi confirmată prin telefon sau WhatsApp.',
