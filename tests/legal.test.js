@@ -22,7 +22,7 @@ const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')
 
 test('pages légales : 3 pages × 4 langues, routes et sitemap', () => {
   assert.deepEqual(LEGAL_SLUGS, ['mentions-legales', 'confidentialite', 'cgv'])
-  const sitemap = sitemapXml('2026-01-01')
+  const sitemap = sitemapXml()
   for (const slug of LEGAL_SLUGS) for (const lang of LANGS) {
     assert.ok(ROUTES.some(r => r.page === slug && r.lang === lang), `${slug} ${lang}`)
     assert.ok(sitemap.includes(`<loc>${pageUrl(lang, slug)}</loc>`), `sitemap ${slug} ${lang}`)

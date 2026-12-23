@@ -7,6 +7,7 @@ export default {
   i18n: {
     fr: {
       h1: 'VTC aéroport de Beauvais : chauffeur privé entre Paris et Beauvais-Tillé',
+      brief: 'Un VTC entre Paris et l’aéroport de Beauvais coûte à partir de 150 € TTC en Tesla et 200 € en Mercedes Classe E, péages inclus. Le trajet dure de 1 h à 2 h 15 selon l’heure. L’attente est incluse pendant 1 h après l’atterrissage et un vol en retard n’est jamais facturé.',
       intro: [
         'L’aéroport de Paris-Beauvais, situé à Tillé dans l’Oise, est à environ 85 kilomètres au nord de Paris. Il accueille principalement des compagnies à bas coûts, avec de nombreux vols tôt le matin ou tard le soir, à des heures où les transports en commun sont rares. CDG TRANSFERT VTC vous y conduit depuis Paris, ou vous ramène chez vous, 24 heures sur 24 et 7 jours sur 7.',
         'Avec un chauffeur privé, vous partez directement de votre domicile ou de votre hôtel, sans rejoindre d’abord un point de départ de navette en autocar. Vous réservez en ligne, vous voyez immédiatement une estimation, puis votre course est confirmée par téléphone ou par WhatsApp.',
@@ -62,6 +63,7 @@ export default {
     },
     en: {
       h1: 'Beauvais airport transfer: private chauffeur between Paris and Beauvais-Tillé',
+      brief: 'A chauffeur between Paris and Beauvais airport costs from €150 in a Tesla and €200 in a Mercedes E-Class, VAT and tolls included. The trip takes 1 h to 2 h 15 depending on the time of day. Waiting is included for 1 hour after landing, and a flight delay is never charged.',
       intro: [
         'Paris-Beauvais airport, located in Tillé in the Oise department, is about 85 kilometres north of Paris. It mainly serves low-cost airlines, with many flights early in the morning or late at night, when public transport is scarce. CDG TRANSFERT VTC takes you there from Paris, or brings you back home, 24 hours a day, 7 days a week.',
         'With a private chauffeur you leave straight from your home or hotel, without first travelling to a coach shuttle departure point. You book online, see an instant estimate, and your ride is then confirmed by phone or WhatsApp.',
@@ -117,6 +119,7 @@ export default {
     },
     ru: {
       h1: 'Трансфер в аэропорт Бове: частный водитель между Парижем и Бове-Тилле',
+      brief: 'Поездка с водителем между Парижем и аэропортом Бове стоит от 150 € на Tesla и 200 € на Mercedes E-класса, с НДС и платными дорогами. Время в пути — от 1 ч до 2 ч 15 мин в зависимости от времени суток. Ожидание включено в течение 1 часа после посадки, а задержка рейса никогда не оплачивается.',
       intro: [
         'Аэропорт Париж — Бове находится в коммуне Тилле в департаменте Уаза, примерно в 85 километрах к северу от Парижа. Он принимает в основном лоукостеров, и многие рейсы вылетают рано утром или прилетают поздно вечером — в часы, когда общественный транспорт почти не ходит. CDG TRANSFERT VTC отвезёт вас туда из Парижа или доставит обратно домой круглосуточно и без выходных.',
         'С частным водителем вы выезжаете прямо от дома или отеля, и вам не нужно сначала добираться до остановки автобусного шаттла. Вы бронируете онлайн, сразу видите ориентировочную стоимость, а затем поездка подтверждается по телефону или в WhatsApp.',
@@ -172,6 +175,7 @@ export default {
     },
     ro: {
       h1: 'Transfer aeroport Beauvais: șofer privat între Paris și Beauvais-Tillé',
+      brief: 'O cursă cu șofer între Paris și aeroportul Beauvais costă de la 150 € cu Tesla și 200 € cu Mercedes Clasa E, cu TVA și taxe de autostradă incluse. Drumul durează între 1 h și 2 h 15, în funcție de oră. Așteptarea este inclusă timp de 1 oră după aterizare, iar întârzierea zborului nu se facturează niciodată.',
       intro: [
         'Aeroportul Paris-Beauvais, situat la Tillé, în departamentul Oise, se află la aproximativ 85 de kilometri nord de Paris. Este folosit mai ales de companiile low-cost, cu multe zboruri dis-de-dimineață sau seara târziu, la ore la care transportul public este rar. CDG TRANSFERT VTC vă duce acolo din Paris sau vă aduce înapoi acasă, 24 de ore din 24, 7 zile din 7.',
         'Cu un șofer privat plecați direct de acasă sau de la hotel, fără să mergeți mai întâi la punctul de plecare al unui autocar-navetă. Rezervați online, vedeți imediat o estimare, iar cursa vă este apoi confirmată prin telefon sau WhatsApp.',

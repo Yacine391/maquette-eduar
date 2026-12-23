@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 **CDG TRANSFERT VTC** — production website of a real client: private VTC chauffeur in Paris, airport transfers (CDG, Orly, Beauvais). Live at **https://cdgtransfertvtc.fr**.
 
-Pre-rendered multi-page React site (static), plus Vercel serverless functions for the private administration area (`/admin`, `/api` — see docs/admin.md): home + 7 service pages + 3 legal pages (`/mentions-legales`, `/confidentialite`, `/cgv`), each in 4 languages (44 URLs — French at the root, then `/en/…`, `/ru/…`, `/ro/…`), plus a blog (`/blog`, 10 categories, Markdown articles). Booking requests are sent by e-mail through EmailJS. Everything shown to visitors must be true: this is no longer a mockup.
+Pre-rendered multi-page React site (static), plus Vercel serverless functions for the private administration area (`/admin`, `/api` — see docs/admin.md): home + 7 service pages + the rates page (`/tarifs`) + 3 legal pages (`/mentions-legales`, `/confidentialite`, `/cgv`), each in 4 languages (48 URLs — French at the root, then `/en/…`, `/ru/…`, `/ro/…`), plus a blog (`/blog`, 10 categories, Markdown articles). Booking requests are sent by e-mail through EmailJS. Everything shown to visitors must be true: this is no longer a mockup.
 
 ## Deployment
 
@@ -49,7 +49,7 @@ python3 scripts/optimize-chauffeur-images.py  # regenerate the chauffeur photos 
 - `dist/404.html`: static not-found page (no JS, `noindex`), served by Vercel with a 404 status;
 - the above-the-fold fonts are preloaded per language (latin, + latin-ext for RO, + cyrillic for RU) and page type (Cormorant italic on the home page only);
 - the JS entry is loaded by the inline loader `scripts/app-loader.js` (low fetch priority), allowed by its **sha256 hash in the CSP** of `vercel.json`;
-- `sitemap.xml` (44 URLs with hreflang alternates + blog), `robots.txt` (search engines and AI crawlers allowed), `llms.txt` and `blog/rss.xml` are generated from `src/seo/files.js`.
+- `sitemap.xml` (48 URLs with hreflang alternates + blog; `lastmod` = real content date, `src/content/updated.js`), `robots.txt` (search engines and AI crawlers allowed), `llms.txt` and `blog/rss.xml` are generated from `src/seo/files.js`.
 
 Rules:
 - Render code must not touch `window` / `document`; values that differ between build time and visit (today's date, current year) are set in `useEffect`.
@@ -98,10 +98,12 @@ Generous spacing between sections. Buttons transition to `#D6B471` on hover, `0.
 
 ## Page Architecture (DOM order)
 
-Every page: Header (cropped transparent logo `logo-mark-*` from `scripts/optimize-logo.py`, 36 px high on mobile; menu with « Blog »; full menu from 1280 px, burger below; language links → same page in the other language) → `<main>` → Footer (Navigation incl. « Blog », « Nos services » links, NAP block), plus, below 768 px, a fixed bottom bar « Réserver / Appeler / WhatsApp » (hidden with a transform while `#booking` is on screen; the root has matching bottom padding) and, from 768 px, the floating WhatsApp button (never both). Booking links point to `#booking` when the page has the form, otherwise to the home page form (`hasBooking` in `src/routes.js`).
+Every page: Header (cropped transparent logo `logo-mark-*` from `scripts/optimize-logo.py`, 36 px high on mobile; menu with « Tarifs » and « Blog »; full menu from 1280 px, burger below; language links → same page in the other language) → `<main>` → Footer (Navigation incl. « Tarifs » and « Blog », « Cette page existe aussi en : English · Русский · Română » on every non-blog page — `LangVersions`, « Nos services » links, NAP block), plus, below 768 px, a fixed bottom bar « Réserver / Appeler / WhatsApp » (hidden with a transform while `#booking` is on screen; the root has matching bottom padding) and, from 768 px, the floating WhatsApp button (never both). Booking links point to `#booking` when the page has the form, otherwise to the home page form (`hasBooking` in `src/routes.js`).
 
 - Home (`/`, `/en`, `/ru`, `/ro`): Hero (chauffeur photo: 16:9 band under the header on mobile, right part of the hero from 768 px with a dark gradient under the text; single h1 = `hero_h1` « Votre chauffeur privé VTC pour CDG et Orly », subtitle `hero_sub` with official information only, button « Réserver mon trajet ») → Booking → Fleet → Services (8 cards: 7 service pages + « Autre trajet » on quote) → WhyUs (chauffeur portrait left of the 4 arguments, above them on mobile) → Reviews (« Votre avis compte ») → Rates → FAQ → Contact.
-- Service pages (`/vtc-aeroport-cdg`, `/vtc-aeroport-orly`, `/vtc-aeroport-beauvais`, `/vtc-gares-paris`, `/vtc-disneyland-paris`, `/mise-a-disposition-chauffeur`, `/van-6-places-paris` — the old `/van-7-places-paris` (and `/en|ru|ro/…`) is redirected 308 in `vercel.json`, same slugs under `/en`, `/ru`, `/ro`): breadcrumb → H1 → intro + « Réserver » button (top) → sections (rates from `rateTable`, travel times, meeting point, what is included…; chauffeur photo of the page under the first section: CDG, Orly, mise à disposition, gares — `PAGE_PHOTO`) → official conditions (with the water-bottle photo, every service page) → vehicles → related services → FAQ → « Réserver » (bottom) → Booking form.
+- Service pages (`/vtc-aeroport-cdg`, `/vtc-aeroport-orly`, `/vtc-aeroport-beauvais`, `/vtc-gares-paris`, `/vtc-disneyland-paris`, `/mise-a-disposition-chauffeur`, `/van-6-places-paris` — the old `/van-7-places-paris` (and `/en|ru|ro/…`) is redirected 308 in `vercel.json`, same slugs under `/en`, `/ru`, `/ro`): breadcrumb → H1 → « En bref » box (`brief`, 2–3 sentences: starting price, travel time, included waiting — figures already published on the page only, checked by `npm test`; link to `/tarifs`) → intro + « Réserver » button (top), update date, links to the other languages → sections (rates from `rateTable`, travel times, meeting point, what is included…; chauffeur photo of the page under the first section: CDG, Orly, mise à disposition, gares — `PAGE_PHOTO`) → official conditions (with the water-bottle photo, every service page) → vehicles → related services → FAQ → « Réserver » (bottom) → Booking form.
+
+- Rates page (`/tarifs`, `RATES_SLUG`, text `src/content/tarifs.js`, component `RatesPage`): breadcrumb → H1 → direct answer of 40–60 words to « Combien coûte un VTC Paris-CDG ? » → table by trip and vehicle (`TRIPS`: every row points to a `rateTable` row, or `null` = « Sur devis », e.g. Disneyland) → hourly hire → what is included (`CONDITIONS`) → trips on quote → links to the services → FAQ → booking form. No amount written by hand: sentences and FAQ read `rateTable`. JSON-LD: Service + one Offer per trip and vehicle, FAQPage (opening question + FAQ), BreadcrumbList.
 
 - Legal pages (`LEGAL_SLUGS`, `src/content/legal/`, component `LegalPage`): breadcrumb → H1 → last update → « Projet à valider par le client » banner while `[À COMPLÉTER : …]` / `[À VÉRIFIER : …]` markers remain (highlighted) → note « the French version prevails » on EN / RU / RO → sections. No booking form (booking links go to the home form). Footer links « Mentions légales · Confidentialité · CGV » on every page and language. Texts support `[label](url)` links.
 
@@ -120,13 +122,16 @@ src/
   components/          Header, Hero, BookingModule (+ AddressAutocomplete), Fleet,
                        Gallery/Lightbox, WhyUs, Reviews, Rates, Contact, Footer,
                        ServicesSection, ServiceRates, Faq, Picture (+ CoverPicture), ChauffeurPhoto, Logo
-    Pages/             HomePage, ServicePage (one chunk each)
+    Pages/             HomePage, ServicePage, RatesPage, LegalPage (one chunk each), parts.jsx (shared blocks)
+    LangVersions.jsx   visible links to the same page in the other languages
   content/
     chauffeurPhotos.js chauffeur photos: alt texts (4 languages), page placements, hero sizes
     conditions.js      official client conditions (waiting, cancellation, included,
                        child seats, partner fleet, hourly hire) — 4 languages
     legal/             meta.js (labels, title, description), pages/<slug>.js (mentions légales,
                        confidentialité, CGV — 4 languages, French prevails), index.js
+    tarifs.js          /tarifs page: trips, texts, FAQ (4 languages)
+    updated.js         real content date of each page → dateModified, sitemap lastmod, displayed date
     ui.js              shared labels of the new pages (4 languages)
     home.js            home title / description / FAQ (4 languages)
     services/meta.js   per service: rates rows, vehicle columns, related pages, JSON-LD
@@ -160,7 +165,7 @@ content/blog/          <category>/<slug>.md articles + images.json (blog image m
 scripts/               prerender.mjs, app-loader.js, optimize-images.py, optimize-blog-images.py,
                        check-links.mjs, blog/generate.mjs
 images-src/            original photos and logo (not deployed); blog/ = blog image originals; chauffeur/ = chauffeur photo originals
-tests/                 priceZone.test.js, seo.test.js, blog.test.js, security.test.js, routing.test.js, bookingGuard.test.js, legal.test.js, photos.test.js,
+tests/                 priceZone.test.js, seo.test.js, blog.test.js, security.test.js, routing.test.js, bookingGuard.test.js, legal.test.js, photos.test.js, tarifs.test.js,
                        conversion.test.js, rules.js (forbidden claims shared by the tests)
 public/                og-image.jpg (1200×630), logo.png (512×512, JSON-LD logo), img/blog/ and img/chauffeur/ (hashed AVIF / WebP / JPEG, cached 1 year),
                        google9b82adfd484120a1.html (Search Console verification — never delete)
@@ -232,6 +237,7 @@ index.html             template: charset, viewport, favicon, robots + <!--app-he
 - Google review button: `https://g.page/r/CfqSDSmBkk6BEBM/review` (direct link, no third-party shortener).
 - `hreflang`: `fr`, `en`, `ru`, `ro` + `x-default` (= French), reciprocal on every page; canonical = the page's own URL.
 - Share image (`og:image` / `twitter:image`, `src/seo/head.js`): the chauffeur photo of the page (`PAGE_PHOTO`: home, CDG, Orly, mise à disposition, gares — 1200×630 JPG, alt translated), the article image on the blog, otherwise `public/og-image.jpg`.
+- `dateModified` (JSON-LD WebPage), the sitemap `lastmod` and the date shown on service pages and `/tarifs` all come from `src/content/updated.js`: change the date there when the content or a price changes, never use the build date.
 - Every page: unique `<title>` ≤ 60 characters and meta description ≤ 155 (checked by `npm test`); service pages ≥ 600 words per language.
 - Service pages: prices only from `rateTable`, always with « tarif indicatif, confirmé avant la course »; trips outside the table (Disneyland, other towns, CDG ↔ Orly, extra mileage of hourly hire) are « sur devis ». Each service page shows the official conditions block (`src/content/conditions.js`).
 - **Official client information (allowed, use these exact terms, 4 languages):**

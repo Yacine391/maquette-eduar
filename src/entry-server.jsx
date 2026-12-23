@@ -8,17 +8,20 @@ import { renderToString } from 'react-dom/server'
 import App from './App'
 import HomePage from './components/Pages/HomePage'
 import ServicePage from './components/Pages/ServicePage'
+import RatesPage from './components/Pages/RatesPage'
 import BlogList from './components/Blog/BlogList'
 import BlogArticle from './components/Blog/BlogArticle'
 import LegalPage from './components/Pages/LegalPage'
 import { LEGAL_BODIES } from './content/legal/index.js'
 import { SERVICE_BODIES } from './content/services/index.js'
 import { ARTICLES } from './content/blog/generated/articles.js'
+import { RATES_SLUG } from './routes.js'
 
 function pageFor(route) {
   if (route.page === 'home') return [HomePage]
   if (route.page === 'blog' || route.page === 'blog-category') return [BlogList]
   if (route.page === 'blog-article') return [BlogArticle, ARTICLES[`${route.category}/${route.slug}`]]
+  if (route.page === RATES_SLUG) return [RatesPage]
   if (LEGAL_BODIES[route.page]) return [LegalPage, LEGAL_BODIES[route.page]]
   return [ServicePage, SERVICE_BODIES[route.page]]
 }

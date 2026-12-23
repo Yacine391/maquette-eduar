@@ -9,19 +9,10 @@ import { Fragment } from 'react'
 import { LEGAL_META, LEGAL_UI, LEGAL_UPDATED } from '../../content/legal/meta'
 import { UI } from '../../content/ui'
 import { pagePath } from '../../routes'
+import { formatDate } from '../../utils/formatDate'
 
 const TOKEN = /(\[À (?:COMPLÉTER|VÉRIFIER)[^\]]*\]|\[[^\]]+\]\([^)\s]+\))/
 const LINK = /^\[([^\]]+)\]\(([^)\s]+)\)$/
-const MONTHS = {
-  fr: ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'],
-  en: ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'],
-  ru: ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря'],
-  ro: ['ianuarie', 'februarie', 'martie', 'aprilie', 'mai', 'iunie', 'iulie', 'august', 'septembrie', 'octombrie', 'noiembrie', 'decembrie'],
-}
-const formatDate = (iso, lang) => {
-  const [y, m, d] = iso.split('-').map(Number)
-  return lang === 'en' ? `${d} ${MONTHS.en[m - 1]} ${y}` : `${d} ${MONTHS[lang][m - 1]} ${y}`
-}
 
 // Texte avec liens et marqueurs mis en évidence
 function Rich({ text }) {

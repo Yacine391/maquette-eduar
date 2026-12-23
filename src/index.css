@@ -192,6 +192,7 @@ footer {
 .bg-fade-card    { background: linear-gradient(to top, rgba(17,17,21,0.9), transparent); }
 .bg-page-glow    { background: radial-gradient(ellipse 70% 60% at 80% 0%, rgba(197,160,89,0.07) 0%, transparent 70%); }
 .bg-dots-gold    { background-image: radial-gradient(circle at 1px 1px, #C5A059 1px, transparent 0); background-size: 40px 40px; }
+.font-system     { font-family: system-ui, sans-serif; }
 .bg-onyx         { background-color: #0A0A0C; }
 .hero-ring-inner { animation-delay: -2s; top: calc(25% + 24px); right: calc(15% + 24px); }
 

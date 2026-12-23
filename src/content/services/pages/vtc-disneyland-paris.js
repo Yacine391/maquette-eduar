@@ -7,6 +7,7 @@ export default {
   i18n: {
     fr: {
       h1: 'VTC Disneyland Paris : chauffeur privé depuis Paris et les aéroports',
+      brief: 'Le prix d’un VTC pour Disneyland Paris est établi sur devis et confirmé avant la course, péages inclus. Comptez 40 min à 1 h 15 depuis le centre de Paris, 35 à 55 min depuis CDG et 40 min à 1 h 10 depuis Orly. Attente incluse : 1 h après l’atterrissage à l’aéroport, 20 min ailleurs.',
       intro: [
         'Vous partez en famille à Disneyland Paris ? CDG TRANSFERT VTC vous conduit de votre hôtel parisien, de votre domicile, de la gare ou directement de l’aéroport jusqu’aux parcs et aux hôtels du domaine, à Marne-la-Vallée. Le service est disponible 24 heures sur 24 et 7 jours sur 7, à l’aller comme au retour.',
         'Disneyland Paris se trouve à environ 32 kilomètres à l’est de Paris, en Seine-et-Marne, et se rejoint par l’autoroute A4. Avec des enfants, une poussette et plusieurs valises, un chauffeur privé vous évite les correspondances en RER ou en navette : vous partez de votre porte et arrivez à destination sans changement.',
@@ -59,6 +60,7 @@ export default {
     },
     en: {
       h1: 'Disneyland Paris transfer: private chauffeur from Paris and the airports',
+      brief: 'The price of a chauffeur to Disneyland Paris is given on quote and confirmed before the ride, tolls included. Allow 40 min to 1 h 15 from central Paris, 35 to 55 min from CDG and 40 min to 1 h 10 from Orly. Waiting included: 1 hour after landing at the airport, 20 minutes elsewhere.',
       intro: [
         'Heading to Disneyland Paris with the family? CDG TRANSFERT VTC drives you from your Paris hotel, your home, the station or straight from the airport to the parks and hotels of the resort in Marne-la-Vallée. The service is available 24 hours a day, 7 days a week, there and back.',
         'Disneyland Paris lies about 32 kilometres east of Paris, in the Seine-et-Marne department, and is reached by the A4 motorway. With children, a pushchair and several suitcases, a private chauffeur spares you RER or shuttle changes: you leave from your door and arrive at your destination without changing.',
@@ -111,6 +113,7 @@ export default {
     },
     ru: {
       h1: 'Трансфер в Диснейленд Париж: частный водитель из Парижа и аэропортов',
+      brief: 'Стоимость поездки в Диснейленд Париж рассчитывается по запросу и подтверждается до поездки, платные дороги включены. Время в пути: от 40 мин до 1 ч 15 мин из центра Парижа, 35–55 мин из CDG и от 40 мин до 1 ч 10 мин из Орли. Ожидание включено: 1 час после посадки в аэропорту, 20 минут в других местах.',
       intro: [
         'Едете всей семьёй в Диснейленд Париж? CDG TRANSFERT VTC отвезёт вас из парижского отеля, из дома, с вокзала или прямо из аэропорта к паркам и отелям курорта в Марн-ла-Валле. Услуга доступна круглосуточно и без выходных, в обе стороны.',
         'Диснейленд Париж находится примерно в 32 километрах к востоку от Парижа, в департаменте Сена и Марна; туда ведёт автомагистраль A4. С детьми, коляской и несколькими чемоданами частный водитель избавит вас от пересадок на RER или шаттл: вы выезжаете от своей двери и доезжаете до места без пересадок.',
@@ -163,6 +166,7 @@ export default {
     },
     ro: {
       h1: 'Transfer Disneyland Paris: șofer privat din Paris și de la aeroporturi',
+      brief: 'Prețul unei curse la Disneyland Paris se stabilește la cerere și se confirmă înainte de cursă, cu taxele de autostradă incluse. Drumul durează 40 min – 1 h 15 din centrul Parisului, 35 – 55 min de la CDG și 40 min – 1 h 10 de la Orly. Așteptare inclusă: 1 oră după aterizare la aeroport, 20 de minute în rest.',
       intro: [
         'Plecați în familie la Disneyland Paris? CDG TRANSFERT VTC vă duce de la hotelul din Paris, de acasă, de la gară sau direct de la aeroport până la parcurile și hotelurile complexului din Marne-la-Vallée. Serviciul este disponibil 24 de ore din 24, 7 zile din 7, la dus și la întors.',
         'Disneyland Paris se află la aproximativ 32 de kilometri est de Paris, în departamentul Seine-et-Marne, și se ajunge acolo pe autostrada A4. Cu copii, un cărucior și mai multe valize, un șofer privat vă scutește de schimbările de RER sau de autobuz-navetă: plecați de la ușa dumneavoastră și ajungeți la destinație fără schimbări.',

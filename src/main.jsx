@@ -10,7 +10,7 @@
 import { StrictMode, startTransition } from 'react'
 import { createRoot, hydrateRoot } from 'react-dom/client'
 import App from './App'
-import { LEGAL_SLUGS } from './routes'
+import { LEGAL_SLUGS, RATES_SLUG } from './routes'
 import { initAnalytics } from './utils/analytics'
 // Polices auto-hébergées, variables (woff2, font-display: swap) : un seul
 // fichier par famille et par style couvre toutes les graisses utilisées
@@ -37,6 +37,7 @@ function pageModule({ page }) {
   if (page === 'home') return import('./components/Pages/HomePage')
   if (page === 'blog' || page === 'blog-category') return import('./components/Blog/BlogList')
   if (page === 'blog-article') return import('./components/Blog/BlogArticle')
+  if (page === RATES_SLUG) return import('./components/Pages/RatesPage')
   if (LEGAL_SLUGS.includes(page)) return import('./components/Pages/LegalPage')
   return import('./components/Pages/ServicePage')
 }

@@ -10,7 +10,9 @@ import { rateTable, HOURLY } from '../constants/rates.js'
 import { vehicles, luggageLabel } from '../constants/vehicles.js'
 import { CONDITIONS } from '../content/conditions.js'
 import { parisDateTime } from './schema.js'
-import { SITE, LANGS, ROUTES, pageUrl, routeUrl, LANG_NAMES, LEGAL_SLUGS } from '../routes.js'
+import { SITE, LANGS, ROUTES, pageUrl, routeUrl, LANG_NAMES, LEGAL_SLUGS, RATES_SLUG } from '../routes.js'
+import { pageUpdated } from '../content/updated.js'
+import { TARIFS } from '../content/tarifs.js'
 import { LEGAL_META } from '../content/legal/meta.js'
 import { SERVICE_LIST } from '../content/services/index.js'
 import { BLOG_HOME } from '../content/blog/blog.js'
@@ -23,20 +25,20 @@ const latest = (posts) => posts.map(p => p.updated).sort().at(-1)
 // Pages du blog du sitemap (src/blog/routes.js) ; date = dernière mise à
 // jour du contenu
 export const blogSitemapRoutes = () => BLOG_ROUTES.filter(inSitemap)
-function blogLastmod(route, fallback) {
+function blogLastmod(route) {
   if (route.page === 'blog-article') return findPost(route.category, route.slug).updated
-  return latest(route.page === 'blog' ? POSTS : postsIn(route.category)) ?? fallback
+  return latest(route.page === 'blog' ? POSTS : postsIn(route.category))
 }
 
-export function sitemapXml(lastmod) {
+export function sitemapXml() {
   const urls = ROUTES.map(({ lang, page }) => {
     const alternates = [
       ...LANGS.map(l => `    <xhtml:link rel="alternate" hreflang="${l}" href="${pageUrl(l, page)}"/>`),
       `    <xhtml:link rel="alternate" hreflang="x-default" href="${pageUrl('fr', page)}"/>`,
     ].join('\n')
-    return `  <url>\n    <loc>${pageUrl(lang, page)}</loc>\n    <lastmod>${lastmod}</lastmod>\n${alternates}\n  </url>`
+    return `  <url>\n    <loc>${pageUrl(lang, page)}</loc>\n    <lastmod>${pageUpdated(page)}</lastmod>\n${alternates}\n  </url>`
   })
-  const blog = blogSitemapRoutes().map(r => `  <url>\n    <loc>${routeUrl(r)}</loc>\n    <lastmod>${blogLastmod(r, lastmod)}</lastmod>\n  </url>`)
+  const blog = blogSitemapRoutes().map(r => `  <url>\n    <loc>${routeUrl(r)}</loc>\n    <lastmod>${blogLastmod(r)}</lastmod>\n  </url>`)
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${[...urls, ...blog].join('\n')}\n</urlset>\n`
 }
 
@@ -106,6 +108,10 @@ ${SERVICE_LIST.map(s => `- [${s.i18n.fr.nav}](${pageUrl('fr', s.slug)}) : ${s.i1
 
 ## Tarifs indicatifs (TTC, confirmés avant la course)
 
+${TARIFS.fr.answer}
+
+Détail par trajet : [page Tarifs](${pageUrl('fr', RATES_SLUG)})
+
 - CDG ou Orly ↔ Paris : ${price('airport')}
 - Paris (trajet dans Paris) : ${price('city')}
 - Beauvais ↔ Paris : ${price('beauvais')}
@@ -143,6 +149,7 @@ ${c.description}${postsIn(c.slug).length ? '\n\n' + postsIn(c.slug).map(p => `- 
 ## Pages
 
 - [Accueil et réservation](${pageUrl('fr', 'home')})
+- [Tarifs](${pageUrl('fr', RATES_SLUG)})
 ${LEGAL_SLUGS.map(slug => `- [${LEGAL_META[slug].fr.nav}](${pageUrl('fr', slug)})`).join('\n')}
 ${LANGS.filter(l => l !== 'fr').map(l => `- [${LANG_NAMES[l]}](${pageUrl(l, 'home')})`).join('\n')}
 - [Plan du site](${SITE}/sitemap.xml)

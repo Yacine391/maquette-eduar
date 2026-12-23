@@ -7,6 +7,7 @@ export default {
   i18n: {
     fr: {
       h1: 'VTC aéroport d’Orly : chauffeur privé entre Paris et Paris-Orly',
+      brief: 'Un VTC entre Paris et l’aéroport d’Orly coûte à partir de 65 € TTC en Tesla et 99 € en Mercedes Classe E, péages inclus. Le trajet dure de 20 min à 1 h 15 selon l’heure. L’attente est incluse pendant 1 h après l’atterrissage et un vol en retard n’est jamais facturé.',
       intro: [
         'Vous prenez un vol à l’aéroport Paris-Orly ou vous y atterrissez ? CDG TRANSFERT VTC vous conduit entre Paris, l’Île-de-France et Orly en voiture avec chauffeur, 24 heures sur 24 et 7 jours sur 7. La réservation se fait en ligne en quelques minutes : vous obtenez une estimation immédiate, puis votre course est confirmée par téléphone ou par WhatsApp.',
         'L’aéroport d’Orly se trouve à environ 14 kilomètres au sud de Paris, à cheval sur le Val-de-Marne et l’Essonne. C’est l’aéroport le plus proche de la capitale : il accueille surtout des vols vers la France métropolitaine, l’Europe, le Maghreb et l’outre-mer. Avec un chauffeur privé, vous partez de votre adresse et arrivez devant votre terminal, sans correspondance en métro ni en Orlyval avec vos valises.',
@@ -60,6 +61,7 @@ export default {
     },
     en: {
       h1: 'Orly airport transfer: private chauffeur between Paris and Paris-Orly',
+      brief: 'A chauffeur between Paris and Orly airport costs from €65 in a Tesla and €99 in a Mercedes E-Class, VAT and tolls included. The trip takes 20 min to 1 h 15 depending on the time of day. Waiting is included for 1 hour after landing, and a flight delay is never charged.',
       intro: [
         'Flying from Paris-Orly or landing there? CDG TRANSFERT VTC drives you between Paris, the Île-de-France region and Orly airport in a chauffeur-driven car, 24 hours a day, 7 days a week. Booking online takes a few minutes: you get an instant estimate, and your ride is then confirmed by phone or WhatsApp.',
         'Orly airport lies about 14 kilometres south of Paris, straddling the Val-de-Marne and Essonne departments. It is the airport closest to the capital and mainly handles flights to mainland France, Europe, North Africa and the French overseas territories. With a private chauffeur you leave from your own address and arrive in front of your terminal, with no metro or Orlyval changes while carrying your suitcases.',
@@ -113,6 +115,7 @@ export default {
     },
     ru: {
       h1: 'Трансфер в аэропорт Орли: частный водитель между Парижем и Париж-Орли',
+      brief: 'Поездка с водителем между Парижем и аэропортом Орли стоит от 65 € на Tesla и 99 € на Mercedes E-класса, с НДС и платными дорогами. Время в пути — от 20 мин до 1 ч 15 мин в зависимости от времени суток. Ожидание включено в течение 1 часа после посадки, а задержка рейса никогда не оплачивается.',
       intro: [
         'Вылетаете из аэропорта Париж — Орли или прилетаете туда? CDG TRANSFERT VTC отвезёт вас между Парижем, регионом Иль-де-Франс и аэропортом Орли на автомобиле с водителем — круглосуточно и без выходных. Бронирование онлайн занимает несколько минут: вы сразу видите ориентировочную стоимость, а затем поездка подтверждается по телефону или в WhatsApp.',
         'Аэропорт Орли расположен примерно в 14 километрах к югу от Парижа, на границе департаментов Валь-де-Марн и Эссонна. Это ближайший к столице аэропорт: отсюда летают в основном рейсы по Франции, в Европу, страны Магриба и заморские территории Франции. С частным водителем вы выезжаете от своего адреса и выходите прямо у терминала — без пересадок в метро или на Orlyval с чемоданами.',
@@ -166,6 +169,7 @@ export default {
     },
     ro: {
       h1: 'Transfer aeroport Orly: șofer privat între Paris și Paris-Orly',
+      brief: 'O cursă cu șofer între Paris și aeroportul Orly costă de la 65 € cu Tesla și 99 € cu Mercedes Clasa E, cu TVA și taxe de autostradă incluse. Drumul durează între 20 min și 1 h 15, în funcție de oră. Așteptarea este inclusă timp de 1 oră după aterizare, iar întârzierea zborului nu se facturează niciodată.',
       intro: [
         'Zburați de pe aeroportul Paris-Orly sau aterizați acolo? CDG TRANSFERT VTC vă duce între Paris, regiunea Île-de-France și aeroportul Orly cu mașină și șofer, 24 de ore din 24, 7 zile din 7. Rezervarea online durează câteva minute: obțineți imediat o estimare, iar cursa vă este apoi confirmată prin telefon sau WhatsApp.',
         'Aeroportul Orly se află la aproximativ 14 kilometri sud de Paris, între departamentele Val-de-Marne și Essonne. Este aeroportul cel mai apropiat de capitală și deservește mai ales zboruri spre Franța continentală, Europa, Maghreb și teritoriile franceze de peste mări. Cu un șofer privat plecați de la adresa dumneavoastră și ajungeți în fața terminalului, fără schimbări de metrou sau de Orlyval cu bagajele după dumneavoastră.',

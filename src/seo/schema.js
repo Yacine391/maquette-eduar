@@ -12,7 +12,7 @@
 import { BUSINESS, DEPARTMENTS, AIRPORTS, LEGAL_ENTITY } from '../constants/business.js'
 import { rateTable, HOURLY } from '../constants/rates.js'
 import { vehicles } from '../constants/vehicles.js'
-import { SITE, LANGS, pageUrl, routeUrl, isBlog } from '../routes.js'
+import { SITE, LANGS, pageUrl, routeUrl, isBlog, RATES_SLUG } from '../routes.js'
 import { BLOG_HOME, BLOG_UI } from '../content/blog/blog.js'
 import { CATEGORY } from '../content/blog/categories.js'
 import { findPost } from '../blog/routes.js'
@@ -21,6 +21,8 @@ import { HOME } from '../content/home.js'
 import { UI } from '../content/ui.js'
 import { CONDITIONS } from '../content/conditions.js'
 import { SERVICES, SERVICE_LIST } from '../content/services/index.js'
+import { TARIFS, TRIPS, TARIF_COLS } from '../content/tarifs.js'
+import { pageUpdated } from '../content/updated.js'
 import { LEGAL_META } from '../content/legal/meta.js'
 import { PAGE_PHOTO, chauffeurPhoto } from '../content/chauffeurPhotos.js'
 
@@ -113,35 +115,49 @@ function websiteNode() {
   return { '@type': 'WebSite', '@id': WEBSITE_ID, url: `${SITE}/`, name: BUSINESS.name, inLanguage: LANGS, publisher: { '@id': BUSINESS_ID } }
 }
 
-// Offres d'un service : une par ligne du tableau et par catégorie de véhicule.
+// Une offre = une ligne du tableau (rateTable) pour une catégorie de véhicule.
 // Ligne à l'heure : prix unitaire par heure (HUR), quantité minimale 3 h.
-function offers(service, lang) {
-  const url = pageUrl(lang, service.slug)
-  const cols = service.vehicleCols ?? COLS
-  return (service.rates ?? []).flatMap(key => {
-    const row = rateTable.find(r => r.key === key)
-    return cols.filter(c => typeof row[c] === 'number').map(c => {
-      const v = vehicles.find(x => x.id === c)
-      const offer = {
-        '@type': 'Offer',
-        name: `${row.zone[lang] ?? row.zone.fr} — ${v.model}`,
-        price: String(row[c]),
-        priceCurrency: 'EUR',
-        description: `${UI[lang].ratesNote} ${CONDITIONS[lang].vat}`,
-        url: `${url}#booking`,
-        // Prix TTC (TVA 10 % incluse)
-        priceSpecification: { '@type': 'PriceSpecification', price: String(row[c]), priceCurrency: 'EUR', valueAddedTaxIncluded: true },
+function rowOffers(row, cols, lang, url, name = row.zone[lang]) {
+  return cols.filter(c => typeof row[c] === 'number').map(c => {
+    const offer = {
+      '@type': 'Offer',
+      name: `${name} — ${vehicles.find(x => x.id === c).model}`,
+      price: String(row[c]),
+      priceCurrency: 'EUR',
+      description: `${UI[lang].ratesNote} ${CONDITIONS[lang].vat}`,
+      url: `${url}#booking`,
+      // Prix TTC (TVA 10 % incluse)
+      priceSpecification: { '@type': 'PriceSpecification', price: String(row[c]), priceCurrency: 'EUR', valueAddedTaxIncluded: true },
+    }
+    if (row.unit === 'hour') {
+      offer.priceSpecification = {
+        '@type': 'UnitPriceSpecification', price: String(row[c]), priceCurrency: 'EUR', valueAddedTaxIncluded: true,
+        unitCode: 'HUR', unitText: { fr: 'heure', en: 'hour', ru: 'час', ro: 'oră' }[lang],
       }
-      if (row.unit === 'hour') {
-        offer.priceSpecification = {
-          '@type': 'UnitPriceSpecification', price: String(row[c]), priceCurrency: 'EUR', valueAddedTaxIncluded: true,
-          unitCode: 'HUR', unitText: { fr: 'heure', en: 'hour', ru: 'час', ro: 'oră' }[lang],
-        }
-        offer.eligibleQuantity = { '@type': 'QuantitativeValue', minValue: HOURLY.minHours, unitCode: 'HUR' }
-      }
-      return offer
-    })
+      offer.eligibleQuantity = { '@type': 'QuantitativeValue', minValue: HOURLY.minHours, unitCode: 'HUR' }
+    }
+    return offer
   })
+}
+const rateRow = (key) => rateTable.find(r => r.key === key)
+
+// Offres d'une page service : lignes du tableau affiché
+const offers = (service, lang) => (service.rates ?? [])
+  .flatMap(key => rowOffers(rateRow(key), service.vehicleCols ?? COLS, lang, pageUrl(lang, service.slug)))
+
+// Page /tarifs : une offre par trajet et par véhicule du tableau affiché
+// (trajets sur devis : pas de prix, donc pas d'offre) + mise à disposition
+function ratesNode(lang) {
+  const c = TARIFS[lang]
+  const url = pageUrl(lang, RATES_SLUG)
+  return {
+    '@type': 'Service', '@id': `${url}#service`, name: c.serviceType, serviceType: c.serviceType, description: c.description, url,
+    provider: { '@id': BUSINESS_ID }, areaServed: area(FULL_AREA),
+    offers: [
+      ...TRIPS.filter(trip => trip.rate).flatMap(trip => rowOffers(rateRow(trip.rate), TARIF_COLS, lang, url, trip.label[lang])),
+      ...rowOffers(rateRow('hourly'), TARIF_COLS, lang, url),
+    ],
+  }
 }
 
 function serviceNode(service, lang) {
@@ -170,23 +186,16 @@ function faqNode(url, faq) {
   }
 }
 
-function breadcrumbNode(lang, service) {
-  const url = pageUrl(lang, service.slug)
-  return {
-    '@type': 'BreadcrumbList',
-    '@id': `${url}#breadcrumb`,
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: UI[lang].home, item: pageUrl(lang, 'home') },
-      { '@type': 'ListItem', position: 2, name: service.i18n[lang].nav, item: url },
-    ],
-  }
-}
+// Accueil › page
+const breadcrumbNode = (lang, page, name) => crumbs(pageUrl(lang, page), [[UI[lang].home, pageUrl(lang, 'home')], [name, pageUrl(lang, page)]])
 
 function webpageNode(lang, page, meta, withBreadcrumb) {
   const url = pageUrl(lang, page)
   const node = {
     '@type': 'WebPage', '@id': `${url}#webpage`, url, name: meta.title, description: meta.description,
     inLanguage: lang, isPartOf: { '@id': WEBSITE_ID }, about: { '@id': BUSINESS_ID },
+    // Date réelle de mise à jour du contenu (content/updated.js)
+    dateModified: parisDateTime(pageUpdated(page)),
     primaryImageOfPage: PAGE_PHOTO[page]
       ? { '@type': 'ImageObject', url: SITE + chauffeurPhoto(PAGE_PHOTO[page], lang).og.url, width: 1200, height: 630 }
       : { '@type': 'ImageObject', url: `${SITE}/og-image.jpg`, width: 1200, height: 630 },
@@ -262,23 +271,21 @@ export function jsonLd(route) {
       description: LONG_DISTANCE[lang].description, url: `${url}#rates`, provider: { '@id': BUSINESS_ID }, areaServed: area(FULL_AREA),
     })
     graph.push(faqNode(url, HOME[lang].faq))
+  } else if (page === RATES_SLUG) {
+    const c = TARIFS[lang]
+    graph.push(webpageNode(lang, page, c, true), ratesNode(lang), breadcrumbNode(lang, page, UI[lang].rates))
+    // Question d'ouverture (affichée sous le h1) + FAQ
+    graph.push(faqNode(pageUrl(lang, page), [{ q: c.question, a: c.answer }, ...c.faq]))
   } else if (LEGAL_META[page]) {
     // Page légale : WebPage + fil d'Ariane (ni service, ni FAQ, ni adresse)
     const meta = LEGAL_META[page][lang]
-    const url = pageUrl(lang, page)
     graph.push(webpageNode(lang, page, meta, true))
-    graph.push({
-      '@type': 'BreadcrumbList', '@id': `${url}#breadcrumb`,
-      itemListElement: [
-        { '@type': 'ListItem', position: 1, name: UI[lang].home, item: pageUrl(lang, 'home') },
-        { '@type': 'ListItem', position: 2, name: meta.nav, item: url },
-      ],
-    })
+    graph.push(breadcrumbNode(lang, page, meta.nav))
   } else {
     const s = SERVICES[page]
     graph.push(webpageNode(lang, page, s.i18n[lang], true))
     graph.push(serviceNode(s, lang))
-    graph.push(breadcrumbNode(lang, s))
+    graph.push(breadcrumbNode(lang, page, s.i18n[lang].nav))
     graph.push(faqNode(pageUrl(lang, page), s.i18n[lang].faq))
   }
   return { '@context': 'https://schema.org', '@graph': graph }

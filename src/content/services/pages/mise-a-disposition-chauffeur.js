@@ -7,6 +7,7 @@ export default {
   i18n: {
     fr: {
       h1: 'Mise à disposition d’un chauffeur privé à Paris et en Île-de-France',
+      brief: 'Un chauffeur à disposition coûte à partir de 55 € TTC de l’heure en Tesla et 70 € en Mercedes Classe E, avec un minimum de 3 heures. Chaque heure réservée comprend 20 km ; au-delà, le prix est établi sur devis. Les péages, l’eau à bord et la facture sont inclus.',
       intro: [
         'Plusieurs rendez-vous dans la journée, un salon professionnel, un dîner suivi d’un spectacle ou une journée de visites ? Avec la mise à disposition, un chauffeur et son véhicule vous sont réservés pour la durée convenue : il vous conduit d’un lieu à l’autre selon votre programme, sans que vous ayez à réserver chaque trajet séparément.',
         'CDG TRANSFERT VTC propose ce service à Paris et dans toute l’Île-de-France, 24 heures sur 24 et 7 jours sur 7, avec la même flotte que pour nos transferts : Mercedes Classe E, Mercedes Classe S, van Mercedes Classe V et Tesla.',
@@ -66,6 +67,7 @@ export default {
     },
     en: {
       h1: 'Private chauffeur at your disposal in Paris and Île-de-France',
+      brief: 'A chauffeur by the hour costs from €55 per hour in a Tesla and €70 in a Mercedes E-Class, VAT included, with a 3-hour minimum. Each hour booked includes 20 km; beyond that, the price is given on quote. Tolls, water on board and an invoice are included.',
       intro: [
         'Several meetings in one day, a trade fair, dinner followed by a show or a day of sightseeing? With chauffeur hire by the hour, a chauffeur and car are reserved for you for the agreed time: you are driven from one place to the next according to your schedule, without booking each trip separately.',
         'CDG TRANSFERT VTC offers this service in Paris and throughout the Île-de-France region, 24 hours a day, 7 days a week, with the same fleet as our transfers: Mercedes E-Class, Mercedes S-Class, Mercedes V-Class van and Tesla.',
@@ -125,6 +127,7 @@ export default {
     },
     ru: {
       h1: 'Частный водитель в вашем распоряжении в Париже и Иль-де-Франс',
+      brief: 'Водитель на час стоит от 55 € в час на Tesla и 70 € на Mercedes E-класса, с НДС, минимум 3 часа. Каждый забронированный час включает 20 км; сверх этого цена рассчитывается по запросу. Платные дороги, вода в салоне и счёт включены.',
       intro: [
         'Несколько встреч за день, профессиональная выставка, ужин и спектакль или день экскурсий? При аренде водителя на час автомобиль с водителем закрепляется за вами на согласованное время: водитель возит вас с места на место по вашей программе, и вам не нужно бронировать каждую поездку отдельно.',
         'CDG TRANSFERT VTC предлагает эту услугу в Париже и во всём регионе Иль-де-Франс — круглосуточно и без выходных, на тех же автомобилях, что и для трансферов: Mercedes E-класса, Mercedes S-класса, минивэн Mercedes V-класса и Tesla.',
@@ -184,6 +187,7 @@ export default {
     },
     ro: {
       h1: 'Șofer privat la dispoziția dumneavoastră în Paris și Île-de-France',
+      brief: 'Un șofer la dispoziție costă de la 55 € pe oră cu Tesla și 70 € cu Mercedes Clasa E, cu TVA inclus, minimum 3 ore. Fiecare oră rezervată include 20 km; peste această limită, prețul se stabilește la cerere. Taxele de autostradă, apa la bord și factura sunt incluse.',
       intro: [
         'Mai multe întâlniri în aceeași zi, un târg profesional, o cină urmată de un spectacol sau o zi de vizite? Cu serviciul de șofer la dispoziție, un șofer și mașina sa vă sunt rezervate pentru durata convenită: vă duce dintr-un loc în altul după programul dumneavoastră, fără să rezervați fiecare cursă separat.',
         'CDG TRANSFERT VTC oferă acest serviciu în Paris și în toată regiunea Île-de-France, 24 de ore din 24, 7 zile din 7, cu aceeași flotă ca pentru transferuri: Mercedes Clasa E, Mercedes Clasa S, van Mercedes Clasa V și Tesla.',

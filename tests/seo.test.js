@@ -22,6 +22,7 @@ import { UI } from '../src/content/ui.js'
 import { SERVICES } from '../src/content/services/index.js'
 import { headFor, pageMeta } from '../src/seo/head.js'
 import { jsonLd } from '../src/seo/schema.js'
+import { TARIFS } from '../src/content/tarifs.js'
 import { sitemapXml, robotsTxt, llmsTxt, ALLOWED_BOTS, blogSitemapRoutes } from '../src/seo/files.js'
 
 const COLS = ['business', 'luxe', 'van', 'eco']
@@ -41,7 +42,7 @@ const SOURCES = (function walk(dir) {
 
 // Texte visible d'une page service dans une langue
 const serviceText = (c) => [
-  c.h1, ...c.intro,
+  c.h1, c.brief, ...c.intro,
   ...c.sections.flatMap(s => [s.h2, ...(s.paras ?? []), ...(s.list ?? []), ...(s.after ?? []), ...(s.times ?? []).flat()]),
   ...c.faq.flatMap(f => [f.q, f.a]),
 ].join(' ')
@@ -55,10 +56,11 @@ const ALL_TEXT = [
     return [c.nav, c.title, c.description, c.card, c.serviceType, serviceText(c)]
   })),
   ...LANGS.flatMap(l => Object.values(CONDITIONS[l])),
+  ...LANGS.flatMap(l => { const { faq, quotes, ...c } = TARIFS[l]; return [...Object.values(c), ...quotes, ...faq.flatMap(f => [f.q, f.a])] }),
 ].join('\n')
 
-test('title ≤ 60 caractères et description ≤ 155, uniques sur les 44 pages (dont 12 pages légales)', () => {
-  assert.equal(ROUTES.length, 44)
+test('title ≤ 60 caractères et description ≤ 155, uniques sur les 48 pages (dont 12 pages légales)', () => {
+  assert.equal(ROUTES.length, 48)
   const titles = new Set(), descs = new Set()
   for (const route of ROUTES) {
     const { title, description } = pageMeta(route)
@@ -236,7 +238,7 @@ test('JSON-LD : offres des services = lignes du tableau affiché', () => {
 })
 
 test('sitemap.xml, robots.txt et llms.txt', () => {
-  const sitemap = sitemapXml('2026-01-01')
+  const sitemap = sitemapXml()
   assert.equal((sitemap.match(/<loc>/g) ?? []).length, ROUTES.length + blogSitemapRoutes().length)
   for (const route of ROUTES) assert.ok(sitemap.includes(`<loc>${pageUrl(route.lang, route.page)}</loc>`))
   const robots = robotsTxt()
