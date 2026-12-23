@@ -160,7 +160,7 @@ test('pagination : 12 articles par page', () => {
 })
 
 test('sitemap, RSS et llms.txt : chaque article ajouté automatiquement', () => {
-  const sitemap = sitemapXml('2026-01-01'), rss = rssXml(), llms = llmsTxt()
+  const sitemap = sitemapXml(), rss = rssXml(), llms = llmsTxt()
   assert.ok(sitemap.includes('<loc>https://cdgtransfertvtc.fr/blog</loc>'))
   for (const p of POSTS) {
     const url = `https://cdgtransfertvtc.fr${p.url}`

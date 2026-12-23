@@ -1,8 +1,9 @@
 // ── Page service (CDG, Orly, Beauvais, gares, Disneyland, mise à
 // disposition, van) — métadonnées : src/content/services/meta.js,
 // texte : src/content/services/pages/<slug>.js (prop body) ──────────────
-// Structure : fil d'Ariane, H1, intro + bouton Réserver (haut), sections
-// (tarifs du tableau, temps de trajet, rendez-vous, inclus…), conditions
+// Structure : fil d'Ariane, H1, encadré « En bref » (réponse directe + lien
+// /tarifs), intro + bouton Réserver (haut), sections (tarifs du tableau,
+// temps de trajet, rendez-vous, inclus…), conditions
 // officielles (attente, annulation, inclus : content/conditions.js,
 // photo de l'eau offerte), photo du chauffeur de la page (PAGE_PHOTO,
 // sous la première section, hors de la ligne de flottaison),
@@ -13,13 +14,14 @@ import { UI } from '../../content/ui'
 import { BUSINESS, AREA } from '../../constants/business'
 import { vehicles, luggageLabel } from '../../constants/vehicles'
 import { CONDITIONS, conditionsList } from '../../content/conditions'
-import { pagePath } from '../../routes'
+import { pagePath, RATES_SLUG } from '../../routes'
 import { homeAnchor } from '../Header'
 import ServiceRates from '../ServiceRates'
 import Faq from '../Faq'
 import BookingModule from '../BookingModule'
 import ChauffeurPhoto from '../ChauffeurPhoto'
 import { PAGE_PHOTO, WATER } from '../../content/chauffeurPhotos'
+import { P, H2, List, Breadcrumb, Brief, PageInfo } from './parts'
 
 // Photo en largeur de colonne (max-w-3xl = 768 px), chargement différé
 const COLUMN_SIZES = '(min-width: 816px) 768px, calc(100vw - 48px)'
@@ -28,22 +30,6 @@ function ColumnPhoto({ name, lang }) {
     <figure className="my-8 border border-divider">
       <ChauffeurPhoto name={name} lang={lang} sizes={COLUMN_SIZES} className="block w-full h-auto" />
     </figure>
-  )
-}
-
-const P = ({ children }) => <p className="text-silver font-sans font-light leading-relaxed mb-4">{children}</p>
-const H2 = ({ children }) => <h2 className="font-serif text-3xl md:text-4xl text-offwhite mb-6">{children}</h2>
-
-function List({ items }) {
-  return (
-    <ul className="space-y-3 mb-5">
-      {items.map(item => (
-        <li key={item} className="flex gap-3 text-silver font-sans font-light leading-relaxed">
-          <span className="mt-2.5 w-1.5 h-1.5 rotate-45 bg-gold/70 flex-shrink-0" aria-hidden="true" />
-          <span>{item}</span>
-        </li>
-      ))}
-    </ul>
   )
 }
 
@@ -89,20 +75,20 @@ export default function ServicePage({ slug, body, lang, t }) {
       <section className="relative pt-36 md:pt-44 pb-14 px-6 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none bg-page-glow" aria-hidden="true" />
         <div className="relative max-w-4xl mx-auto">
-          <nav aria-label={ui.breadcrumb} className="mb-8">
-            <ol className="flex flex-wrap items-center gap-2 text-[11px] tracking-[0.2em] uppercase text-silver-dim">
-              <li><a href={pagePath(lang, 'home')} className="hover:text-gold transition-colors duration-300">{ui.home}</a></li>
-              <li aria-hidden="true">›</li>
-              <li><span aria-current="page" className="text-gold">{c.nav}</span></li>
-            </ol>
-          </nav>
+          <Breadcrumb lang={lang} label={c.nav} />
           <h1 className="font-serif text-4xl md:text-5xl text-offwhite leading-tight mb-8">{c.h1}</h1>
+          <Brief title={ui.brief} text={c.brief}>
+            <a href={pagePath(lang, RATES_SLUG)} className="inline-block mt-4 text-[11px] font-semibold tracking-widest uppercase text-gold hover:text-gold-hover transition-colors duration-300">
+              {ui.allRates} <span aria-hidden="true">→</span>
+            </a>
+          </Brief>
           {c.intro.map(p => <P key={p}>{p}</P>)}
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-4 mt-8">
             <a href="#booking" className="btn-primary">{ui.bookTrip}</a>
             <a href={`tel:${BUSINESS.phoneE164}`} className="btn-outline">{ui.call} <span className="whitespace-nowrap">{BUSINESS.phoneDisplay}</span></a>
           </div>
           <p className="mt-6 text-xs text-silver-dim tracking-wide">{ui.available} · {AREA[lang]}</p>
+          <PageInfo page={slug} lang={lang} />
         </div>
       </section>
 

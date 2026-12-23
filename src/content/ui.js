@@ -5,6 +5,8 @@
 
 export const UI = {
   fr: {
+    rates: 'Tarifs', allRates: 'Voir tous les tarifs', brief: 'En bref',
+    updated: 'Mis à jour le', alsoIn: 'Cette page existe aussi en :',
     book: 'Réserver', bookTrip: 'Réserver ce trajet', call: 'Appeler',
     home: 'Accueil', breadcrumb: "Fil d'Ariane",
     services: 'Services', servicesTitle: 'Nos services',
@@ -24,6 +26,8 @@ export const UI = {
     otherText: 'Trajet de longue distance (plus de 100 km) ou autre destination en Île-de-France : prix sur devis.',
   },
   en: {
+    rates: 'Rates', allRates: 'See all rates', brief: 'In brief',
+    updated: 'Updated', alsoIn: 'This page is also available in:',
     book: 'Book', bookTrip: 'Book this trip', call: 'Call',
     home: 'Home', breadcrumb: 'Breadcrumb',
     services: 'Services', servicesTitle: 'Our services',
@@ -43,6 +47,8 @@ export const UI = {
     otherText: 'Long-distance trip (over 100 km) or another destination in Île-de-France: price on quote.',
   },
   ru: {
+    rates: 'Тарифы', allRates: 'Все тарифы', brief: 'Коротко',
+    updated: 'Обновлено', alsoIn: 'Эта страница также доступна на языках:',
     book: 'Забронировать', bookTrip: 'Забронировать поездку', call: 'Позвонить',
     home: 'Главная', breadcrumb: 'Навигационная цепочка',
     services: 'Услуги', servicesTitle: 'Наши услуги',
@@ -62,6 +68,8 @@ export const UI = {
     otherText: 'Дальняя поездка (более 100 км) или другой пункт назначения в Иль-де-Франс: цена по запросу.',
   },
   ro: {
+    rates: 'Tarife', allRates: 'Vedeți toate tarifele', brief: 'Pe scurt',
+    updated: 'Actualizat la', alsoIn: 'Această pagină există și în:',
     book: 'Rezervați', bookTrip: 'Rezervați acest traseu', call: 'Sunați',
     home: 'Acasă', breadcrumb: 'Fir de navigare',
     services: 'Servicii', servicesTitle: 'Serviciile noastre',

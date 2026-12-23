@@ -1,12 +1,13 @@
 // ── Page service : VTC aéroport Paris-Charles-de-Gaulle (Roissy) ─────
 // Contenu unique par langue. Prix : lignes du tableau (rates), jamais en dur
-// hors FAQ (et alors identiques au tableau — vérifié par tests/seo.test.js).
+// hors FAQ et encadré « En bref » (brief) (alors identiques au tableau — vérifié par tests/seo.test.js).
 // ────────────────────────────────────────────────────────────────────
 
 export default {
   i18n: {
     fr: {
       h1: 'VTC aéroport CDG : chauffeur privé entre Paris et Roissy-Charles-de-Gaulle',
+      brief: 'Un VTC entre Paris et l’aéroport CDG coûte à partir de 65 € TTC en Tesla et 99 € en Mercedes Classe E, péages inclus. Le trajet dure de 30 min à 1 h 30 selon l’heure. L’attente est incluse pendant 1 h après l’atterrissage et un vol en retard n’est jamais facturé.',
       intro: [
         'Vous arrivez à l’aéroport Paris-Charles-de-Gaulle ou vous devez y être à l’heure pour un vol ? CDG TRANSFERT VTC assure vos transferts en voiture avec chauffeur entre Paris, l’Île-de-France et l’aéroport de Roissy, 24 heures sur 24 et 7 jours sur 7. Vous réservez en ligne en quelques minutes, vous voyez immédiatement une estimation du prix, puis votre course est confirmée par téléphone ou par WhatsApp.',
         'Situé à environ 25 kilomètres au nord-est de Paris, l’aéroport Charles-de-Gaulle est relié à la capitale par les autoroutes A1 et A3, souvent chargées. Un chauffeur privé vous évite les correspondances en RER, les files aux stations de taxis et le transport de vos bagages dans les transports en commun : il vous prend en charge à l’adresse de votre choix et vous dépose devant votre terminal.',
@@ -60,6 +61,7 @@ export default {
     },
     en: {
       h1: 'CDG airport transfer: private chauffeur between Paris and Charles de Gaulle',
+      brief: 'A chauffeur between Paris and CDG airport costs from €65 in a Tesla and €99 in a Mercedes E-Class, VAT and tolls included. The trip takes 30 min to 1 h 30 depending on the time of day. Waiting is included for 1 hour after landing, and a flight delay is never charged.',
       intro: [
         'Landing at Paris-Charles de Gaulle or need to catch a flight on time? CDG TRANSFERT VTC provides chauffeur-driven transfers between Paris, the Île-de-France region and Roissy airport, 24 hours a day, 7 days a week. You book online in a few minutes, see an instant fare estimate, and your ride is then confirmed by phone or WhatsApp.',
         'Located about 25 kilometres north-east of Paris, Charles de Gaulle airport is linked to the city by the A1 and A3 motorways, which are often congested. A private chauffeur spares you RER train changes, taxi rank queues and dragging your luggage through public transport: you are picked up at the address of your choice and dropped off in front of your terminal.',
@@ -113,6 +115,7 @@ export default {
     },
     ru: {
       h1: 'Трансфер в аэропорт CDG: частный водитель между Парижем и Шарль-де-Голлем',
+      brief: 'Поездка с водителем между Парижем и аэропортом CDG стоит от 65 € на Tesla и 99 € на Mercedes E-класса, с НДС и платными дорогами. Время в пути — от 30 мин до 1 ч 30 мин в зависимости от времени суток. Ожидание включено в течение 1 часа после посадки, а задержка рейса никогда не оплачивается.',
       intro: [
         'Прилетаете в аэропорт Париж — Шарль-де-Голль или боитесь опоздать на рейс? CDG TRANSFERT VTC выполняет трансферы на автомобиле с водителем между Парижем, регионом Иль-де-Франс и аэропортом Руасси круглосуточно и без выходных. Вы бронируете онлайн за несколько минут, сразу видите ориентировочную стоимость, а затем поездка подтверждается по телефону или в WhatsApp.',
         'Аэропорт Шарль-де-Голль находится примерно в 25 километрах к северо-востоку от Парижа и связан с городом автомагистралями A1 и A3, которые часто загружены. Частный водитель избавляет от пересадок на RER, очередей на стоянках такси и перевозки багажа в общественном транспорте: он забирает вас по выбранному адресу и высаживает у вашего терминала.',
@@ -166,6 +169,7 @@ export default {
     },
     ro: {
       h1: 'Transfer aeroport CDG: șofer privat între Paris și Charles de Gaulle',
+      brief: 'O cursă cu șofer între Paris și aeroportul CDG costă de la 65 € cu Tesla și 99 € cu Mercedes Clasa E, cu TVA și taxe de autostradă incluse. Drumul durează între 30 min și 1 h 30, în funcție de oră. Așteptarea este inclusă timp de 1 oră după aterizare, iar întârzierea zborului nu se facturează niciodată.',
       intro: [
         'Aterizați la Paris-Charles de Gaulle sau trebuie să prindeți un zbor la timp? CDG TRANSFERT VTC asigură transferuri cu mașină și șofer între Paris, regiunea Île-de-France și aeroportul Roissy, 24 de ore din 24, 7 zile din 7. Rezervați online în câteva minute, vedeți imediat o estimare a prețului, iar cursa vă este apoi confirmată prin telefon sau WhatsApp.',
         'Situat la aproximativ 25 de kilometri nord-est de Paris, aeroportul Charles de Gaulle este legat de capitală prin autostrăzile A1 și A3, adesea aglomerate. Un șofer privat vă scutește de schimbările de tren RER, de cozile de la stațiile de taxi și de transportul bagajelor cu mijloacele de transport în comun: vă preia de la adresa aleasă și vă lasă în fața terminalului.',

@@ -5,10 +5,11 @@
 // ────────────────────────────────────────────────────────────────────
 import { Fragment, useEffect, useState } from 'react'
 import Logo from '../Logo'
+import LangVersions from '../LangVersions'
 import { BUSINESS, AREA } from '../../constants/business'
 import { UI } from '../../content/ui'
 import { SERVICE_META_LIST } from '../../content/services/meta'
-import { pagePath, hasBooking, LEGAL_SLUGS } from '../../routes'
+import { pagePath, hasBooking, isBlog, LEGAL_SLUGS, RATES_SLUG } from '../../routes'
 import { LEGAL_META, LEGAL_UI } from '../../content/legal/meta'
 import { homeAnchor } from '../Header'
 import { BLOG_LINK } from '../../content/blog/link'
@@ -23,6 +24,7 @@ export default function Footer({ t, lang, route }) {
   const navLinks = [
     { label: t('nav_home'),    href: pagePath(lang, 'home') },
     { label: ui.services,      href: homeAnchor(lang, 'services') },
+    { label: ui.rates,         href: pagePath(lang, RATES_SLUG) },
     { label: t('nav_fleet'),   href: homeAnchor(lang, 'fleet') },
     { label: BLOG_LINK[lang].label, href: BLOG_LINK[lang].href },
     { label: t('nav_booking'), href: bookingHref },
@@ -99,6 +101,9 @@ export default function Footer({ t, lang, route }) {
           </div>
         </div>
       </div>
+
+      {/* ── Même page dans les autres langues (hors blog, en une seule langue) ── */}
+      {!isBlog(route) && <LangVersions lang={lang} page={route.page} className="max-w-7xl mx-auto px-6 pb-6 text-center" />}
 
       {/* ── Barre légale ── */}
       <div className="border-t border-divider">
