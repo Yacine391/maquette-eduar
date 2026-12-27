@@ -280,24 +280,24 @@ test('Stripe Checkout : price_data calculé côté serveur, métadonnées, sans 
   assert.ok(![...p.keys()].some(k => k.includes('[price]')), 'aucun produit Stripe à maintenir')
 })
 
-test('lien de paiement : désactivé sans clés Stripe ; avec clés, montant depuis les tarifs en base + e-mail', async () => {
+test('lien de paiement : désactivé sans clés Stripe ; avec clés, prix annoncé au client conservé après un changement de tarifs + e-mail', async () => {
   const id = await createBooking()
   let { cookie, csrf } = await signIn()
   const link = (body) => linkApi.POST(req('/api/admin/payment-link', { method: 'POST', body: { id, ...body }, cookie, csrf }))
   assert.equal((await link({ kind: 'deposit' })).status, 503)
   setEnv({ STRIPE_SECRET_KEY: 'sk_test_x', STRIPE_WEBHOOK_SECRET: 'whsec_x', RESEND_API_KEY: 're_x', MAIL_FROM: 'x <r@cdgtransfertvtc.fr>' })
-  // tarif modifié en base : le lien utilise le prix en base, pas celui du navigateur
+  // tarif modifié depuis la demande : le lien garde le prix annoncé (99 €), jamais un montant du navigateur
   await store.saveSettings({ ...DEFAULTS, rates: { ...DEFAULTS.rates, airport: { ...DEFAULTS.rates.airport, business: 110 } } }, DEFAULTS)
   const res = await link({ kind: 'deposit', send: true, amount_cents: 1 })
   assert.equal(res.status, 200)
   const data = await res.json()
-  assert.equal(data.amount_cents, 3300)
+  assert.equal(data.amount_cents, 2970)
   assert.equal(data.booking.status, 'confirmed')
   assert.equal(data.mail.sent, true)
   const stripeCall = calls.find(c => c.url.includes('stripe.com'))
   assert.equal(stripeCall.init.headers.Authorization, 'Bearer sk_test_x')
-  assert.equal(new URLSearchParams(stripeCall.init.body.toString()).get('line_items[0][price_data][unit_amount]'), '3300')
-  assert.equal(store.db.bookings.get(id).price_cents, 11000)
+  assert.equal(new URLSearchParams(stripeCall.init.body.toString()).get('line_items[0][price_data][unit_amount]'), '2970')
+  assert.equal(store.db.bookings.get(id).price_cents, 9900)
 })
 
 test('webhook : signature vérifiée, paiement enregistré une seule fois → Acompte payé', async () => {
@@ -327,14 +327,15 @@ test('verifyWebhook : plusieurs signatures v1 acceptées, en-tête absent refus�
 })
 
 // ── Fiche, RGPD, tarifs ──────────────────────────────────────────────
-test('fiche : prix sur devis modifiable, prix du tableau non modifiable ; export et suppression', async () => {
+test('fiche : prix modifiable (devis et tableau), montants invalides refusés ; export et suppression', async () => {
   const quoteId = await createBooking({ dropoff: 'Versailles 78000' })
   const tableId = await createBooking({ phone: '+33 6 99 99 99 99' })
   const { cookie, csrf } = await signIn()
   const patch = (id, body) => bookingApi.PATCH(req(`/api/admin/booking?id=${id}`, { method: 'PATCH', body, cookie, csrf }))
   assert.equal((await patch(quoteId, { price_cents: 18000 })).status, 200)
   assert.equal(store.db.bookings.get(quoteId).price_cents, 18000)
-  assert.equal((await patch(tableId, { price_cents: 100 })).status, 400)
+  assert.equal((await patch(tableId, { price_cents: 12000 })).status, 200)
+  assert.equal((await patch(tableId, { price_cents: null })).status, 400)
   assert.equal((await patch(quoteId, { price_cents: -5 })).status, 400)
   const exp = await bookingApi.GET(req(`/api/admin/booking?id=${quoteId}&export=1`, { cookie }))
   assert.match(exp.headers.get('content-disposition'), /attachment; filename="reservation-/)
@@ -567,4 +568,35 @@ test('paiement Stripe et saisie manuelle s’additionnent, aucun n’écrase l�
   assert.equal(store.db.bookings.get(id).paid_cents, 9900)
   await manual(0)
   assert.equal(store.db.bookings.get(id).paid_cents, 2970, 'paiement Stripe conservé')
+})
+
+// ── Prix annoncé au client ───────────────────────────────────────────
+test('prix annoncé : celui vu sur le site est enregistré s’il est réel, un montant inventé est ignoré', async () => {
+  const rates = { ...DEFAULTS.rates, airport: { ...DEFAULTS.rates.airport, business: 110 } }
+  await store.saveSettings({ ...DEFAULTS, rates }, DEFAULTS)   // tarif changé, site pas encore redéployé
+  const price = async (over) => store.db.bookings.get(await createBooking(over)).price_cents
+  assert.equal(await price({ priceSeen: 99 }), 9900, 'ancien tarif encore affiché')
+  assert.equal(await price({ priceSeen: 110 }), 11000)
+  assert.equal(await price({ priceSeen: 1 }), 11000, 'montant inventé')
+  assert.equal(await price({}), 11000)
+  assert.equal(await price({ priceSeen: 99, dropoff: 'Versailles 78000' }), null, 'sur devis')
+})
+
+test('prix modifié à la main avant l’envoi : utilisé par le lien, ancien lien fermé', async () => {
+  setEnv(STRIPE_ENV)
+  const id = await createBooking()
+  const auth = await signIn()
+  const patch = (body) => api(bookingApi.PATCH, `/api/admin/booking?id=${id}`, 'PATCH', body, auth)
+  const link = async (kind) => (await api(linkApi.POST, '/api/admin/payment-link', 'POST', { id, kind }, auth)).json()
+  assert.equal((await link('deposit')).amount_cents, 2970)
+  const [first] = store.db.payments.keys()
+  assert.equal((await patch({ price_cents: 12000 })).status, 200)
+  assert.equal(store.db.payments.get(first).status, 'expired', 'lien à l’ancien prix fermé')
+  assert.equal((await link('deposit')).amount_cents, 3600)
+  assert.equal((await link('full')).amount_cents, 12000)
+  await patch({ status: 'deposit_paid', manual_cents: 3600 })
+  assert.equal((await patch({ price_cents: 3000 })).status, 400, 'inférieur au montant déjà payé')
+  assert.equal((await link('full')).amount_cents, 8400, 'solde')
+  await patch({ status: 'cancelled' })
+  assert.equal((await patch({ price_cents: 15000 })).status, 409, 'course annulée')
 })

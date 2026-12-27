@@ -34,6 +34,16 @@ export function tablePriceCents(rates, zone, vehicleId) {
   return Number.isInteger(euros) && euros > 0 ? euros * 100 : null
 }
 
+// Prix annoncé au client (centimes). Le site affiche les tarifs de son dernier
+// déploiement, parfois différents de ceux de la base : le prix vu par le
+// client (euros) est retenu s'il correspond à un tarif réel, actuel ou
+// passé ; sinon (valeur inventée), tarif actuel. null = sur devis.
+export function announcedPriceCents(seen, currentRates, pastRates, zone, vehicleId) {
+  const current = tablePriceCents(currentRates, zone, vehicleId)
+  const cents = Number.isInteger(seen) ? seen * 100 : null
+  return current !== null && cents !== null && pastRates.some(r => tablePriceCents(r, zone, vehicleId) === cents) ? cents : current
+}
+
 // Montant d'un lien de paiement (centimes), calculé côté serveur uniquement
 export function paymentAmountCents(priceCents, paidCents, kind, depositPct) {
   if (!Number.isInteger(priceCents) || priceCents <= 0) return { error: 'Prix de la course non défini' }

@@ -1,5 +1,5 @@
 // ── Actions de l'espace d'administration (partagées par les routes) ──
-import { canTransition, mailsForTransition, paymentAmountCents, tablePriceCents } from './booking-rules.js'
+import { canTransition, mailsForTransition, paymentAmountCents } from './booking-rules.js'
 import { buildMail, sendMail } from './mail.js'
 import { createCheckout, expireCheckout, LINK_HOURS } from './stripe.js'
 import { features, isStripeTestKey } from './features.js'
@@ -44,13 +44,9 @@ export async function createPaymentLink(store, booking, kind, send, env = proces
   if (!features(env).stripe) return { status: 503, error: 'Paiement Stripe non configuré (STRIPE_SECRET_KEY / STRIPE_WEBHOOK_SECRET)' }
   if (['completed', 'cancelled'].includes(booking.status)) return { status: 409, error: 'Course terminée ou annulée' }
   const settings = await store.getSettings()
-  // Trajet du tableau : prix recalculé depuis les tarifs en base ; sur devis : prix saisi dans la fiche
-  let price = booking.price_cents
-  if (booking.zone !== 'quote') {
-    price = tablePriceCents(settings.rates, booking.zone, booking.vehicle)
-    if (price !== booking.price_cents) booking = await store.updateBooking(booking.id, { price_cents: price })
-  }
-  const amount = paymentAmountCents(price, booking.paid_cents, kind, settings.policy.depositPct)
+  // Prix de la fiche : annoncé au client lors de sa demande, ou modifié à la
+  // main ; un changement de tarifs ne touche jamais une demande déjà reçue
+  const amount = paymentAmountCents(booking.price_cents, booking.paid_cents, kind, settings.policy.depositPct)
   if (amount.error) return { status: 409, error: amount.error }
   if (!(await closeOpenLinks(store, booking.id, env, deps))) return { status: 409, error: `${LINK_WARNING}, puis réessayez.` }
   const session = await createCheckout(booking, kind, amount.amount, settings.policy.depositPct, env, deps.fetch)

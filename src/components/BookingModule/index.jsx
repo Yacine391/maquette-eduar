@@ -145,7 +145,7 @@ export default function BookingModule({ t, lang }) {
     try {
       fetch('/api/bookings', {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
-        body: JSON.stringify({ ...form, flightNumber: flightValue, lang, elapsedMs: Date.now() - shownAt.current }),
+        body: JSON.stringify({ ...form, flightNumber: flightValue, lang, priceSeen: estimatePrice(form.vehicleId, form.pickup, form.dropoff), elapsedMs: Date.now() - shownAt.current }),
       }).catch(() => {})
     } catch { /* fetch indisponible */ }
 

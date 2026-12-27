@@ -1,6 +1,6 @@
 // ── /api/admin/booking?id=… — fiche d'une course ─────────────────────
 //   GET              : fiche + paiements (export=1 : téléchargement JSON, RGPD)
-//   PATCH            : statut (e-mails automatiques), prix sur devis, notes,
+//   PATCH            : statut (e-mails automatiques), prix de la course, notes,
 //                      total reçu hors Stripe (manual_cents : virement, espèces)
 //   DELETE           : suppression définitive (droit à l'effacement)
 import { json, fail, readJson, guard } from '../_lib/http.js'
@@ -42,8 +42,9 @@ export const PATCH = guard(async (request) => {
   const patch = {}
   if ('price_cents' in body) {
     const p = body.price_cents
-    if (booking.zone !== 'quote') return fail(400, 'Prix fixé par le tableau des tarifs')
-    if (p !== null && (!Number.isInteger(p) || p < 100 || p > 1000000)) return fail(400, 'Prix invalide')
+    if (['completed', 'cancelled'].includes(booking.status)) return fail(409, 'Course terminée ou annulée : prix non modifiable')
+    if ((p === null && booking.zone !== 'quote') || p !== null && (!Number.isInteger(p) || p < 100 || p > 1000000)) return fail(400, 'Prix invalide')
+    if ((p ?? 0) < booking.paid_cents) return fail(400, 'Prix inférieur au montant déjà payé')
     patch.price_cents = p
   }
   const manual = body.manual_cents
@@ -67,8 +68,9 @@ export const PATCH = guard(async (request) => {
     current = res.booking
     mails = res.mails
   }
-  // Paiement reçu autrement ou course annulée : l'ancien lien Stripe est fermé
-  const closed = manual === undefined && body.status !== 'cancelled' ? true : await closeOpenLinks(auth.store, id)
+  // Prix modifié, paiement reçu autrement ou course annulée : l'ancien lien Stripe est fermé
+  const newPrice = 'price_cents' in patch && patch.price_cents !== booking.price_cents
+  const closed = !newPrice && manual === undefined && body.status !== 'cancelled' ? true : await closeOpenLinks(auth.store, id)
   return json({ booking: current, mails, ...(closed ? {} : { warning: `${LINK_WARNING}.` }) })
 })
 

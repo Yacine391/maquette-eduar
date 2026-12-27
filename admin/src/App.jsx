@@ -308,6 +308,8 @@ function BookingDetail({ id, features, onClose, onChange }) {
     ['Langue', b.lang.toUpperCase()], ['Prix', euros(b.price_cents)], ['Payé', euros(b.paid_cents)], ['Reçue le', new Date(b.created_at).toLocaleString('fr-FR')],
   ]
   const canMail = features.mail && !!b.email
+  const priceEdited = (price ? toCents(price) : null) !== b.price_cents   // prix saisi, pas encore enregistré
+  const activeLink = link && data.payments.some(p => p.url === link && p.status === 'open')
   const awaiting = ['new', 'confirmed'].includes(b.status)   // acompte attendu
   const closed = ['completed', 'cancelled'].includes(b.status)
   return (
@@ -329,10 +331,10 @@ function BookingDetail({ id, features, onClose, onChange }) {
         {!nextStatuses(b.status).length && <p className="text-sm text-silver">Aucune action : course {STATUS_LABEL[b.status].toLowerCase()}.</p>}
       </div>
 
-      {b.zone === 'quote' && !closed && (
-        <form className="flex items-end gap-2 mb-4" onSubmit={e => { e.preventDefault(); run(() => api(`/api/admin/booking?id=${id}`, { method: 'PATCH', body: { price_cents: price ? toCents(price) : null } }), () => 'Prix enregistré.') }}>
-          <div><label className="label" htmlFor="price">Prix sur devis (€ TTC)</label><input id="price" className="input w-32" inputMode="decimal" value={price} onChange={e => setPrice(e.target.value)} /></div>
-          <button className="btn" disabled={busy}>Enregistrer le prix</button>
+      {!closed && (
+        <form className="flex items-end gap-2 mb-4" onSubmit={e => { e.preventDefault(); run(() => api(`/api/admin/booking?id=${id}`, { method: 'PATCH', body: { price_cents: price ? toCents(price) : null } }), () => 'Prix enregistré : il sera utilisé pour le prochain lien de paiement.') }}>
+          <div><label className="label" htmlFor="price">{b.zone === 'quote' ? 'Prix sur devis (€ TTC)' : 'Prix annoncé au client, modifiable (€ TTC)'}</label><input id="price" className="input w-32" inputMode="decimal" value={price} onChange={e => setPrice(e.target.value)} /></div>
+          <button className={`btn ${priceEdited ? 'btn-gold' : ''}`} disabled={busy || !priceEdited}>Enregistrer le prix</button>
         </form>
       )}
 
@@ -340,15 +342,16 @@ function BookingDetail({ id, features, onClose, onChange }) {
       {features.stripeTest && !closed && <p className="mb-2 inline-block rounded bg-amber-400 text-canvas text-xs font-semibold px-2 py-1">MODE TEST — paiements fictifs</p>}
       {features.stripe && !closed && <div className="flex flex-wrap items-center gap-2 mb-2">
         {[['deposit', 'Envoyer le lien d’acompte'], ['full', 'Lien paiement total']].map(([k, l]) => (
-          <button key={k} type="button" className="btn btn-gold" disabled={busy || b.price_cents == null || (k === 'deposit' && b.paid_cents > 0) || b.paid_cents >= b.price_cents}
+          <button key={k} type="button" className="btn btn-gold" disabled={busy || priceEdited || b.price_cents == null || (k === 'deposit' && b.paid_cents > 0) || b.paid_cents >= b.price_cents}
             onClick={() => run(() => api('/api/admin/payment-link', { method: 'POST', body: { id, kind: k, send: send && canMail } }), r => { setLink(r.url); return `Lien créé : ${euros(r.amount_cents)}. E-mail : ${r.mail.sent ? 'envoyé' : `non envoyé (${r.mail.reason})`}` })}>{l}</button>
         ))}
         {canMail
           ? <label className="text-sm flex items-center gap-1"><input type="checkbox" checked={send} onChange={e => setSend(e.target.checked)} /> envoyer par e-mail</label>
           : <span className="text-sm text-silver">Lien à copier puis à envoyer par WhatsApp ou SMS.</span>}
       </div>}
+      {features.stripe && !closed && priceEdited && <p className="text-sm text-amber-300 mb-2">Enregistrez d’abord le nouveau prix : le lien utilisera ce montant.</p>}
       {features.stripe && !closed && b.price_cents == null && <p className="text-sm text-silver mb-2">Définissez d’abord le prix (course sur devis).</p>}
-      {link && (
+      {activeLink && (
         <div className="flex gap-2 mb-2">
           <input className="input flex-1" readOnly value={link} aria-label="Lien de paiement" onFocus={e => e.target.select()} />
           <button type="button" className="btn" onClick={() => navigator.clipboard?.writeText(link).then(() => setMsg('Lien copié.'))}>Copier</button>
@@ -439,7 +442,7 @@ function Rates({ features }) {
     <section aria-labelledby="h-rates">
       <h1 id="h-rates" className="text-xl text-gold mb-3">Tarifs (€ TTC)</h1>
       <p className="text-sm text-silver mb-4 max-w-3xl">
-        Les liens de paiement Stripe utilisent toujours ces montants. Le site public les reprend au prochain déploiement
+        Ces montants valent pour les nouvelles demandes ; une demande déjà reçue garde le prix annoncé au client (modifiable dans sa fiche). Le site public les reprend au prochain déploiement
         {features.deploy ? ', lancé automatiquement à l’enregistrement' : ' (Deploy Hook non configuré : redéployez depuis Vercel)'}.
         Attention : des articles et des pages citent les prix, l’acompte (30 %) et l’attente incluse (1 h / 20 min) en toutes lettres ;
         si un montant cité change, le déploiement est refusé tant que ces textes n’ont pas été mis à jour, et le site reste sur les anciens tarifs.
