@@ -8,9 +8,10 @@ Espace privé pour le client (Eduard) : réservations, calendrier, liens de paie
 Visiteur ──► site statique (dist/, inchangé) ──► EmailJS (comme avant)
                  │  formulaire : POST /api/bookings (en plus, sans bloquer)
                  ▼
-         Fonctions serverless Vercel (/api, Node 22, 10 fonctions)
+         Fonctions serverless Vercel (/api, Node 22, 11 fonctions)
            ├─ bookings.js            demande publique (validation + anti-spam serveur)
            ├─ admin/login · logout · session      session cookie __Host-, CSRF
+           ├─ admin/password                      lien par e-mail, choix du mot de passe
            ├─ admin/bookings · booking            liste, fiche, statuts, export, suppression
            ├─ admin/payment-link                  Stripe Checkout (montant calculé côté serveur)
            ├─ admin/rates                         tarifs + historique + Deploy Hook
@@ -33,13 +34,15 @@ Administrateur ──► /admin (application React séparée, CSP dédiée, noin
 | Étape | Où | Résultat | Coût |
 |---|---|---|---|
 | 1. Base de données | Vercel → projet → Storage → Create → **Neon** (région **Europe, Francfort**) | `DATABASE_URL` ajoutée automatiquement | Offre gratuite Neon (0,5 Go, largement suffisant) |
-| 2. Compte administrateur | En local : `npm run admin:password` (mot de passe de 12 caractères min., saisie masquée) | `ADMIN_PASSWORD_HASH` à copier dans Vercel, + `ADMIN_EMAIL` | — |
+| 2. Compte administrateur | Vercel → Environment Variables : `ADMIN_EMAIL` (seule adresse du compte), `RESEND_API_KEY` et `ADMIN_MAIL_FROM` ; puis `/admin` → « Première connexion » → lien reçu par e-mail | Mot de passe créé par l'administrateur, aucun mot de passe dans Vercel | Offre gratuite Resend |
 | 3. Purge RGPD | Vercel → Environment Variables | `CRON_SECRET` = longue chaîne aléatoire (ex. `openssl rand -hex 32`) | Cron quotidien inclus |
 | 4. Redéploiement après changement de tarifs | Vercel → Settings → Git → **Deploy Hooks** → branche `main` | `VERCEL_DEPLOY_HOOK_URL` | — |
 | 5. Stripe (compte du client) | dashboard.stripe.com → Développeurs → Clés API ; Webhooks → endpoint `https://cdgtransfertvtc.fr/api/stripe/webhook`, événements `checkout.session.completed` et `checkout.session.async_payment_succeeded` | `STRIPE_SECRET_KEY` (**clé restreinte** `rk_…` avec un seul droit : « Checkout Sessions » = Écriture, tout le reste sur « Aucun »), `STRIPE_WEBHOOK_SECRET` (`whsec_…`) | Sans abonnement ; commission par paiement (voir stripe.com/fr/pricing) |
-| 6. E-mails | resend.com → Domains → Add `cdgtransfertvtc.fr` (région UE) → ajouter les DNS ci-dessous | `RESEND_API_KEY`, `MAIL_FROM` = `CDG TRANSFERT VTC <reservations@cdgtransfertvtc.fr>` | Offre gratuite : 3 000 e-mails / mois, 100 / jour |
+| 6. Domaine d'envoi et e-mails aux clients (facultatif) | resend.com → Domains → Add `cdgtransfertvtc.fr` (région UE) → ajouter les DNS ci-dessous | `RESEND_API_KEY`, `MAIL_FROM` = `CDG TRANSFERT VTC <reservations@cdgtransfertvtc.fr>` | Offre gratuite : 3 000 e-mails / mois, 100 / jour |
 
-**Ordre conseillé** : étapes 1 à 3 suffisent pour ouvrir l'admin. Sans clés Stripe : aucun bouton de paiement en ligne, l'acompte reçu (virement…) se saisit dans la fiche (« Acompte payé »). Sans Resend : aucun e-mail automatique depuis l'admin, EmailJS continue comme avant.
+**Compte administrateur** : un seul compte, à l'adresse `ADMIN_EMAIL`, sans inscription possible. Expéditeur `ADMIN_MAIL_FROM` : `Administration <admin@cdgtransfertvtc.fr>` une fois le domaine vérifié dans Resend. Sans domaine vérifié, `onboarding@resend.dev` ne livre qu'à l'adresse du compte Resend : cela suffit si c'est aussi `ADMIN_EMAIL`. `MAIL_FROM` (e-mails aux clients) est indépendant : tant qu'il manque, aucun e-mail n'est envoyé aux clients. L'ancienne variable `ADMIN_PASSWORD_HASH` n'est plus lue et peut être supprimée de Vercel. Changer `ADMIN_EMAIL` garde le mot de passe actuel : utiliser ensuite « Mot de passe oublié ». Pour repartir de zéro : `DELETE FROM admin_account;` dans la console SQL de Neon, puis « Première connexion ».
+
+**Ordre conseillé** : étapes 1 à 3 suffisent pour ouvrir l'admin. Sans clés Stripe : aucun bouton de paiement en ligne, l'acompte reçu (virement…) se saisit dans la fiche (« Acompte payé »). Sans `MAIL_FROM` : aucun e-mail automatique aux clients depuis l'admin, EmailJS continue comme avant.
 
 **Essai avec une clé de test** (`rk_test_…` ou `sk_test_…` + le secret `whsec_…` du webhook créé en mode test) : bandeau « MODE TEST » dans l'admin, paiements marqués « TEST » (carte `4242 4242 4242 4242`). Les aperçus Vercel sont protégés par la connexion Vercel : Stripe ne peut pas y appeler le webhook (sauf « Protection Bypass for Automation » dans Vercel). Avant le passage en réel, remplacer **les deux** valeurs et supprimer les réservations d'essai.
 
@@ -49,7 +52,7 @@ Toutes les variables se saisissent dans **Vercel → Settings → Environment Va
 
 Variable facultative : `PUBLIC_SITE_URL` (par défaut `https://cdgtransfertvtc.fr`).
 
-**À savoir — offre Vercel :** les conditions de Vercel réservent l'offre gratuite Hobby à un usage personnel et non commercial ; pour le site d'une entreprise, l'offre Pro (20 $ par mois et par membre) est celle prévue par Vercel. L'architecture tient dans les limites de Hobby (10 fonctions sur 12, un cron par jour), mais le choix de l'offre revient au client.
+**À savoir — offre Vercel :** les conditions de Vercel réservent l'offre gratuite Hobby à un usage personnel et non commercial ; pour le site d'une entreprise, l'offre Pro (20 $ par mois et par membre) est celle prévue par Vercel. L'architecture tient dans les limites de Hobby (11 fonctions sur 12, un cron par jour), mais le choix de l'offre revient au client.
 
 ### Enregistrements DNS pour Resend
 
@@ -75,7 +78,9 @@ Ces enregistrements concernent le sous-domaine `send` et la clé DKIM : ils ne t
 
 ## Sécurité
 
-- Mot de passe haché (scrypt, sel aléatoire), comparaison en temps constant ; 5 échecs par IP et 20 au total en 15 min → blocage.
+- Lien de connexion : envoyé uniquement à `ADMIN_EMAIL` (aucune adresse acceptée dans la requête), jeton aléatoire de 256 bits placé après `#`, empreinte SHA-256 seule en base, 30 minutes, usage unique, annulé par un nouveau lien. 3 demandes par IP et 5 au total par heure ; la réponse est la même que l'e-mail parte ou que la limite soit atteinte.
+- Création du mot de passe atomique (une seule requête SQL) : un seul envoi accepté, la première connexion ne marche qu'une fois. Tout changement ferme toutes les sessions (version du compte) et envoie une alerte à `ADMIN_EMAIL`.
+- Mot de passe (12 caractères minimum) haché (scrypt, sel aléatoire), comparaison en temps constant ; 5 échecs par IP et 20 au total en 15 min → blocage.
 - Session : jeton aléatoire de 256 bits, empreinte SHA-256 seule en base, cookie `__Host-cdgtv_admin` HttpOnly, Secure, SameSite=Strict, 8 h.
 - CSRF : origine du site + en-tête `X-CSRF-Token` (jeton propre à la session) exigés pour toute écriture.
 - Entrées validées strictement (identifiants UUID, statuts, montants entiers, dates) ; requêtes SQL paramétrées.

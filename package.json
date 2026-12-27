@@ -10,8 +10,7 @@
     "test": "node scripts/blog/generate.mjs && node --test tests/*.test.js",
     "blog": "node scripts/blog/generate.mjs",
     "check:links": "node scripts/check-links.mjs",
-    "dev:admin": "vite -c vite.admin.config.js",
-    "admin:password": "node scripts/admin-password.mjs"
+    "dev:admin": "vite -c vite.admin.config.js"
   },
   "dependencies": {
     "@emailjs/browser": "4.4.1",

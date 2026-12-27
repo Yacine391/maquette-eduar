@@ -31,6 +31,12 @@ const SCHEMA = [
     kind text NOT NULL, amount_cents int NOT NULL, url text, status text NOT NULL DEFAULT 'open',
     created_at timestamptz NOT NULL DEFAULT now(), paid_at timestamptz)`,
   `CREATE TABLE IF NOT EXISTS sessions (id_hash text PRIMARY KEY, csrf text NOT NULL, expires_at timestamptz NOT NULL)`,
+  'ALTER TABLE sessions ADD COLUMN IF NOT EXISTS version int NOT NULL DEFAULT 0',
+  // Une seule ligne possible (id = 1) : un seul compte, un seul lien valable
+  `CREATE TABLE IF NOT EXISTS admin_account (id int PRIMARY KEY DEFAULT 1 CHECK (id = 1), password_hash text NOT NULL,
+    version int NOT NULL DEFAULT 1, updated_at timestamptz NOT NULL DEFAULT now())`,
+  `CREATE TABLE IF NOT EXISTS admin_link (id int PRIMARY KEY DEFAULT 1 CHECK (id = 1), token_hash text NOT NULL,
+    kind text NOT NULL, expires_at timestamptz NOT NULL)`,
   `CREATE TABLE IF NOT EXISTS events (kind text NOT NULL, key text NOT NULL, at timestamptz NOT NULL DEFAULT now())`,
   'CREATE INDEX IF NOT EXISTS events_lookup ON events (kind, key, at)',
   `CREATE TABLE IF NOT EXISTS settings (id int PRIMARY KEY DEFAULT 1, data jsonb NOT NULL, updated_at timestamptz NOT NULL DEFAULT now())`,
@@ -95,17 +101,44 @@ export function createPgStore(url, sql = neon(url)) {
       return r.n
     },
     async clearEvents(kind, key) { await init(); await sql`DELETE FROM events WHERE kind = ${kind} AND key = ${key}` },
-    async createSession(idHash, csrf, expiresAt) {
+    async createSession(idHash, csrf, expiresAt, version) {
       await init()
       await sql`DELETE FROM sessions WHERE expires_at < now()`
-      await sql`INSERT INTO sessions (id_hash, csrf, expires_at) VALUES (${idHash}, ${csrf}, ${expiresAt})`
+      await sql`INSERT INTO sessions (id_hash, csrf, expires_at, version) VALUES (${idHash}, ${csrf}, ${expiresAt}, ${version})`
     },
     async getSession(idHash) {
       await init()
-      const [s] = await sql`SELECT * FROM sessions WHERE id_hash = ${idHash} AND expires_at > now()`
+      const [s] = await sql`SELECT s.* FROM sessions s JOIN admin_account a ON a.version = s.version
+        WHERE s.id_hash = ${idHash} AND s.expires_at > now()`
       return row(s)
     },
     async deleteSession(idHash) { await init(); await sql`DELETE FROM sessions WHERE id_hash = ${idHash}` },
+    async getAccount() { await init(); const [a] = await sql`SELECT password_hash, version FROM admin_account WHERE id = 1`; return a ?? null },
+    // Remplace le lien précédent, qui n'est donc plus valable
+    async saveAdminLink(tokenHash, kind, expiresAt) {
+      await init()
+      await sql`INSERT INTO admin_link (id, token_hash, kind, expires_at) VALUES (1, ${tokenHash}, ${kind}, ${expiresAt})
+        ON CONFLICT (id) DO UPDATE SET token_hash = EXCLUDED.token_hash, kind = EXCLUDED.kind, expires_at = EXCLUDED.expires_at`
+    },
+    async hasAdminLink(tokenHash) {
+      await init()
+      return (await sql`SELECT 1 FROM admin_link WHERE token_hash = ${tokenHash} AND expires_at > now()`).length > 0
+    },
+    // Une seule requête (atomique) : consomme le lien, enregistre le mot de
+    // passe et ferme les sessions. Un lien « setup » ne remplace jamais un
+    // mot de passe existant. Faux si le lien n'est plus valable.
+    async useAdminLink(tokenHash, passwordHash) {
+      await init()
+      const rows = await sql`WITH l AS (
+          DELETE FROM admin_link WHERE token_hash = ${tokenHash} AND expires_at > now() RETURNING kind),
+        a AS (
+          INSERT INTO admin_account (id, password_hash) SELECT 1, ${passwordHash}::text FROM l
+          ON CONFLICT (id) DO UPDATE SET password_hash = EXCLUDED.password_hash, version = admin_account.version + 1, updated_at = now()
+          WHERE (SELECT kind FROM l) = 'reset' RETURNING version),
+        s AS (DELETE FROM sessions WHERE EXISTS (SELECT 1 FROM a))
+        SELECT version FROM a`
+      return rows.length > 0
+    },
     async getSettings() {
       await init()
       const [s] = await sql`SELECT data FROM settings WHERE id = 1`
@@ -160,6 +193,7 @@ export function createPgStore(url, sql = neon(url)) {
         AND (status = 'new' OR (status = 'cancelled' AND paid_cents = 0))) OR ride_at < ${rideBefore} RETURNING id`
       await sql`DELETE FROM events WHERE at < now() - interval '1 day'`
       await sql`DELETE FROM sessions WHERE expires_at < now()`
+      await sql`DELETE FROM admin_link WHERE expires_at < now()`
       return rows.length
     },
   }

@@ -8,7 +8,7 @@
 // ────────────────────────────────────────────────────────────────────
 import { test, beforeEach } from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import { createMemoryStore } from '../api/_lib/memory-store.js'
 import { hashPassword, verifyPassword, COOKIE } from '../api/_lib/auth.js'
 import { features } from '../api/_lib/features.js'
@@ -17,6 +17,7 @@ import { verifyWebhook, signPayload, checkoutParams } from '../api/_lib/stripe.j
 import { buildMail } from '../api/_lib/mail.js'
 import * as bookingsApi from '../api/bookings.js'
 import * as loginApi from '../api/admin/login.js'
+import * as passwordApi from '../api/admin/password.js'
 import * as logoutApi from '../api/admin/logout.js'
 import * as sessionApi from '../api/admin/session.js'
 import * as listApi from '../api/admin/bookings.js'
@@ -31,17 +32,18 @@ import DEFAULTS from '../src/constants/rates-data.json' with { type: 'json' }
 const ORIGIN = 'https://cdgtransfertvtc.fr'
 const PASSWORD = 'motdepasse-de-test-123'
 const HASH = hashPassword(PASSWORD)
-const ENV_KEYS = ['DATABASE_URL', 'ADMIN_EMAIL', 'ADMIN_PASSWORD_HASH', 'STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET', 'RESEND_API_KEY', 'MAIL_FROM', 'VERCEL_DEPLOY_HOOK_URL', 'CRON_SECRET', 'VERCEL_URL', 'VERCEL_BRANCH_URL']
+const ENV_KEYS = ['DATABASE_URL', 'ADMIN_EMAIL', 'ADMIN_PASSWORD_HASH', 'ADMIN_MAIL_FROM', 'PUBLIC_SITE_URL', 'VERCEL_ENV', 'STRIPE_SECRET_KEY', 'STRIPE_WEBHOOK_SECRET', 'RESEND_API_KEY', 'MAIL_FROM', 'VERCEL_DEPLOY_HOOK_URL', 'CRON_SECRET', 'VERCEL_URL', 'VERCEL_BRANCH_URL']
 const realFetch = globalThis.fetch
 let store, calls
 
 function setEnv(extra = {}) {
   for (const k of ENV_KEYS) delete process.env[k]
-  Object.assign(process.env, { ADMIN_EMAIL: 'eduard@example.com', ADMIN_PASSWORD_HASH: HASH }, extra)
+  Object.assign(process.env, { ADMIN_EMAIL: 'eduard@example.com' }, extra)
 }
 
 beforeEach(() => {
   store = createMemoryStore()
+  store.db.account = { password_hash: HASH, version: 1 }
   globalThis.__CDGTV_TEST_STORE__ = store
   setEnv()
   calls = []
@@ -85,9 +87,8 @@ async function createBooking(over) {
 // ── Désactivation propre ─────────────────────────────────────────────
 test('sans clés : chaque fonction est désactivée (503), sans erreur', async () => {
   delete globalThis.__CDGTV_TEST_STORE__
-  setEnv({ ADMIN_EMAIL: '', ADMIN_PASSWORD_HASH: '' })
-  delete process.env.ADMIN_EMAIL; delete process.env.ADMIN_PASSWORD_HASH
-  assert.deepEqual(features(), { database: false, admin: false, stripe: false, stripeTest: false, mail: false, deploy: false, cron: false })
+  setEnv(); delete process.env.ADMIN_EMAIL
+  assert.deepEqual(features(), { database: false, admin: false, stripe: false, stripeTest: false, adminMail: false, mail: false, deploy: false, cron: false })
   assert.equal((await bookingsApi.POST(req('/api/bookings', { method: 'POST', body: validBooking() }))).status, 503)
   assert.equal((await loginApi.POST(req('/api/admin/login', { method: 'POST', body: { email: 'a@b.fr', password: 'x' } }))).status, 503)
   assert.equal((await sessionApi.GET(req('/api/admin/session'))).status, 503)
@@ -599,4 +600,148 @@ test('prix modifié à la main avant l’envoi : utilisé par le lien, ancien li
   assert.equal((await link('full')).amount_cents, 8400, 'solde')
   await patch({ status: 'cancelled' })
   assert.equal((await patch({ price_cents: 15000 })).status, 409, 'course annulée')
+})
+
+// ── Compte unique créé par e-mail ────────────────────────────────────
+const ADMIN_MAIL = { RESEND_API_KEY: 're_test', ADMIN_MAIL_FROM: 'Administration <admin@cdgtransfertvtc.fr>' }
+const NEW = 'un-nouveau-mot-de-passe'
+const askLink = (opts = {}) => passwordApi.POST(req('/api/admin/password', { method: 'POST', ...opts }))
+const choose = (token, password = NEW, confirm = password, opts = {}) => passwordApi.PUT(req('/api/admin/password', { method: 'PUT', body: { token, password, confirm }, ...opts }))
+const loginWith = (password, ip = '198.51.100.77') => loginApi.POST(req('/api/admin/login', { method: 'POST', ip, body: { email: 'eduard@example.com', password } }))
+const mailsSent = () => calls.filter(c => c.url.includes('resend.com')).map(c => JSON.parse(c.init.body))
+const lastToken = () => mailsSent().filter(m => m.text.includes('#lien=')).at(-1).text.match(/#lien=([\w-]+)/)[1]
+const quiet = async (fn) => { const log = console.error; console.error = () => {}; try { return await fn() } finally { console.error = log } }
+
+test('première connexion : proposée tant qu’aucun mot de passe n’existe, lien envoyé à ADMIN_EMAIL seulement', async () => {
+  setEnv(ADMIN_MAIL)
+  store.db.account = null
+  assert.equal((await (await sessionApi.GET(req('/api/admin/session'))).json()).firstLogin, true)
+  // une adresse glissée dans la requête est ignorée
+  assert.equal((await askLink({ body: { email: 'pirate@evil.example', to: 'pirate@evil.example' } })).status, 200)
+  const [mail] = mailsSent()
+  assert.deepEqual(mail.to, ['eduard@example.com'])
+  assert.equal(mail.from, ADMIN_MAIL.ADMIN_MAIL_FROM)
+  assert.match(mail.subject, /Première connexion/)
+  assert.match(mail.text, /https:\/\/cdgtransfertvtc\.fr\/admin#lien=[\w-]{43}\n/)
+  assert.doesNotMatch(JSON.stringify(calls), /pirate/)
+  // empreinte seule en base, 30 minutes
+  assert.ok(!JSON.stringify(store.db.link).includes(lastToken()))
+  assert.match(store.db.link.token_hash, /^[0-9a-f]{64}$/)
+  assert.ok(Math.abs(new Date(store.db.link.expires_at) - Date.now() - 30 * 60e3) < 5000)
+  assert.equal((await choose(lastToken())).status, 200)
+  assert.equal((await loginWith(NEW)).status, 200)
+  assert.equal((await (await sessionApi.GET(req('/api/admin/session'))).json()).firstLogin, false)
+})
+
+test('création du mot de passe : deux envois simultanés, un seul accepté ; lien à usage unique', async () => {
+  setEnv(ADMIN_MAIL)
+  store.db.account = null
+  await askLink()
+  const token = lastToken()
+  const res = await Promise.all([choose(token, 'mot-de-passe-numero-1'), choose(token, 'mot-de-passe-numero-2')])
+  assert.deepEqual(res.map(r => r.status).sort(), [200, 400])
+  assert.equal(store.db.account.version, 1)
+  assert.equal((await choose(token)).status, 400, 'déjà utilisé')
+  // un lien de première connexion ne remplace jamais un mot de passe existant
+  const { sha } = await import('../api/_lib/auth.js')
+  const t = 'A'.repeat(43)
+  await store.saveAdminLink(sha(t), 'setup', new Date(Date.now() + 1e6).toISOString())
+  assert.equal((await choose(t)).status, 400)
+  assert.equal(store.db.account.version, 1)
+})
+
+test('mot de passe oublié : nouveau lien = ancien annulé, lien expiré refusé, sessions fermées, alerte envoyée', async () => {
+  setEnv(ADMIN_MAIL)
+  const { cookie } = await signIn()
+  await askLink(); const old = lastToken()
+  await askLink(); const token = lastToken()
+  assert.notEqual(old, token)
+  assert.equal((await choose(old)).status, 400, 'ancien lien annulé')
+  const link = { ...store.db.link }
+  store.db.link.expires_at = new Date(Date.now() - 1000).toISOString()
+  assert.equal((await choose(token)).status, 400, 'expiré')
+  store.db.link = link
+  assert.equal((await sessionApi.GET(req('/api/admin/session', { cookie }))).status, 200)
+  assert.deepEqual(await (await choose(token)).json(), { ok: true, alertSent: true })
+  assert.equal((await sessionApi.GET(req('/api/admin/session', { cookie }))).status, 401, 'session fermée')
+  const alert = mailsSent().at(-1)
+  assert.match(alert.subject, /Mot de passe modifié/)
+  assert.deepEqual(alert.to, ['eduard@example.com'])
+  assert.doesNotMatch(alert.text, /#lien=/)
+  assert.equal((await loginWith(PASSWORD)).status, 401, 'ancien mot de passe')
+  assert.equal((await loginWith(NEW)).status, 200)
+})
+
+test('session ouverte avec l’ancien mot de passe pendant un changement : refusée (version du compte)', async () => {
+  const { sha } = await import('../api/_lib/auth.js')
+  store.db.account.version = 2
+  await store.createSession(sha('jeton'), 'csrf', new Date(Date.now() + 1e6).toISOString(), 1)
+  assert.equal((await sessionApi.GET(req('/api/admin/session', { cookie: `${COOKIE}=jeton` }))).status, 401)
+})
+
+test('mot de passe : 12 caractères minimum, saisi deux fois ; un refus ne consomme pas le lien', async () => {
+  setEnv(ADMIN_MAIL)
+  await askLink()
+  const token = lastToken()
+  assert.equal((await choose(token, 'onze-caract')).status, 400)
+  assert.equal((await choose(token, NEW, `${NEW}x`)).status, 400)
+  assert.equal((await choose(token, 'x'.repeat(201))).status, 400)
+  for (const bad of [undefined, '', 'faux', 'B'.repeat(43), { a: 1 }]) assert.equal((await choose(bad)).status, 400)
+  assert.equal((await choose(token)).status, 200)
+  assert.match(store.db.account.password_hash, /^scrypt\$16384\$8\$5\$/)
+})
+
+test('demandes de lien : 3 par IP et 5 au total par heure, même simultanées ; réponse identique', async () => {
+  setEnv(ADMIN_MAIL)
+  const same = []
+  for (let i = 0; i < 5; i++) same.push(await askLink())
+  assert.equal(mailsSent().length, 3, 'par IP')
+  const other = []
+  for (let i = 0; i < 6; i++) other.push(await askLink({ ip: `192.0.2.${i}` }))
+  assert.equal(mailsSent().length, 5, 'au total')
+  const seen = new Set()
+  for (const r of [...same, ...other]) seen.add(JSON.stringify([r.status, await r.text(), [...r.headers]]))
+  assert.equal(seen.size, 1, 'réponse identique')
+  // rafale simultanée : la limite n'est jamais dépassée
+  store.db.events = []; calls = []
+  await Promise.all(Array.from({ length: 8 }, () => askLink()))
+  assert.ok(mailsSent().length <= 3)
+})
+
+test('envoi impossible : message clair sans détail technique ; origine étrangère refusée', async () => {
+  assert.equal((await askLink()).status, 503, 'ADMIN_MAIL_FROM absent')
+  setEnv({ RESEND_API_KEY: 're_x', MAIL_FROM: 'x <r@cdgtransfertvtc.fr>' })
+  assert.equal((await askLink()).status, 503, 'MAIL_FROM ne remplace pas ADMIN_MAIL_FROM')
+  setEnv(ADMIN_MAIL)
+  for (const o of ['https://evil.example', null]) {
+    assert.equal((await askLink({ origin: o })).status, 403)
+    assert.equal((await choose('C'.repeat(43), NEW, NEW, { origin: o })).status, 403)
+  }
+  assert.equal(calls.length, 0)
+  globalThis.fetch = async () => new Response('{"message":"domain not verified"}', { status: 403 })
+  const res = await quiet(() => askLink())
+  assert.equal(res.status, 502)
+  const { error } = await res.json()
+  assert.match(error, /L’e-mail n’a pas pu être envoyé/)
+  assert.doesNotMatch(error, /Resend|403|domain/i)
+})
+
+test('ADMIN_MAIL_FROM sans MAIL_FROM : les e-mails aux clients restent désactivés', async () => {
+  setEnv(ADMIN_MAIL)
+  assert.equal(features().adminMail, true)
+  assert.equal(features().mail, false)
+  const id = await createBooking()
+  const auth = await signIn()
+  const { mails } = await (await api(bookingApi.PATCH, `/api/admin/booking?id=${id}`, 'PATCH', { status: 'cancelled' }, auth)).json()
+  assert.equal(mails[0].sent, false)
+  assert.equal(mailsSent().length, 0)
+})
+
+test('ADMIN_PASSWORD_HASH ne donne plus accès et n’est plus lu ; moins de 12 fonctions Vercel', async () => {
+  store.db.account = null
+  process.env.ADMIN_PASSWORD_HASH = HASH
+  assert.equal((await loginWith(PASSWORD)).status, 401)
+  const files = readdirSync(new URL('../api', import.meta.url), { recursive: true }).filter(f => f.endsWith('.js'))
+  for (const f of files) assert.doesNotMatch(readFileSync(new URL(`../api/${f}`, import.meta.url), 'utf8'), /ADMIN_PASSWORD_HASH/, f)
+  assert.ok(files.filter(f => !f.startsWith('_lib')).length < 12)
 })

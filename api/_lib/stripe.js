@@ -10,16 +10,12 @@
 // Clés : STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET (variables Vercel).
 // ────────────────────────────────────────────────────────────────────
 import { createHmac, timingSafeEqual } from 'node:crypto'
-import { SITE } from './http.js'
+import { siteBase } from './http.js'
 
 const KIND_LABEL = {
   fr: { deposit: 'Acompte', full: 'Paiement' },
   en: { deposit: 'Deposit', full: 'Payment' },
 }
-
-// Retour client : le site, ou l'aperçu Vercel lors d'un essai
-const siteBase = (env) => (env.PUBLIC_SITE_URL
-  || (env.VERCEL_ENV === 'preview' && env.VERCEL_BRANCH_URL ? `https://${env.VERCEL_BRANCH_URL}` : SITE)).replace(/\/$/, '')
 
 export const LINK_HOURS = 23
 

@@ -5,6 +5,7 @@
 // historique, redéploiement du site).
 import { Fragment, useCallback, useEffect, useMemo, useState } from 'react'
 import { api, setCsrf } from './api.js'
+import { PASSWORD_MIN, PASSWORD_MAX, passwordError } from '../../api/_lib/password-rules.js'
 import { STATUS_LABEL, STATUSES, nextStatuses, VEHICLES } from '../../api/_lib/booking-rules.js'
 
 const VEHICLE_LABEL = { business: 'Classe E', luxe: 'Classe S', van: 'Classe V', eco: 'Tesla' }
@@ -22,7 +23,17 @@ const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); r
 const startOfWeek = (d) => addDays(d, -((d.getDay() + 6) % 7))   // lundi
 const DAYS = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim']
 
+// Jeton du lien reçu par e-mail (/admin#lien=…) : lu puis retiré aussitôt de
+// la barre d'adresse et de l'historique, gardé seulement en mémoire
+function takeToken() {
+  const token = window.location.hash.match(/^#lien=([A-Za-z0-9_-]+)$/)?.[1] ?? ''
+  if (token) window.history.replaceState(null, '', window.location.pathname)
+  return token
+}
+
 export default function App() {
+  const [token, setToken] = useState(takeToken)
+  const [firstLogin, setFirstLogin] = useState(false)
   const [state, setState] = useState('loading')   // loading | off | down | login | in
   const [features, setFeatures] = useState({})
   const [tab, setTab] = useState('list')
@@ -34,16 +45,25 @@ export default function App() {
       const s = await api('/api/admin/session')
       setCsrf(s.csrf); setFeatures(s.features); setState('in')
     } catch (e) {
+      setFirstLogin(!!e.data?.firstLogin)
       setState(e.data?.configured === false ? 'off' : e.status === 401 ? 'login' : 'down')
     }
   }, [])
   useEffect(() => { check() }, [check])
+  // Lien ouvert dans un onglet où l'administration est déjà affichée
+  useEffect(() => {
+    const onHash = () => { const t = takeToken(); if (t) setToken(t) }
+    window.addEventListener('hashchange', onHash)
+    return () => window.removeEventListener('hashchange', onHash)
+  }, [])
+
+  if (token) return <NewPassword token={token} onClose={() => { setToken(''); setCsrf(''); setOpenId(null); setState('loading'); check() }} />
 
   if (state === 'loading') return <p className="p-8 text-silver">Chargement…</p>
   if (state === 'off') return (
     <main className="max-w-lg mx-auto p-8">
       <h1 className="text-2xl text-gold mb-4">Espace d’administration</h1>
-      <p className="text-silver">L’espace d’administration n’est pas encore configuré (base de données ou compte administrateur manquant). Le site public fonctionne normalement.</p>
+      <p className="text-silver">L’espace d’administration n’est pas encore configuré (base de données ou adresse de l’administrateur manquante). Le site public fonctionne normalement.</p>
     </main>
   )
   if (state === 'down') return (
@@ -53,7 +73,7 @@ export default function App() {
       <button type="button" className="btn" onClick={() => { setState('loading'); check() }}>Réessayer</button>
     </main>
   )
-  if (state === 'login') return <Login onDone={check} />
+  if (state === 'login') return firstLogin ? <FirstLogin onHasPassword={check} /> : <Login onDone={check} />
 
   const logout = async () => { try { await api('/api/admin/logout', { method: 'POST' }) } finally { setCsrf(''); setState('login') } }
   return (
@@ -86,7 +106,7 @@ export default function App() {
 }
 
 function FeatureBadges({ f }) {
-  const items = [['stripe', 'Stripe'], ['mail', 'E-mails'], ['deploy', 'Redéploiement'], ['cron', 'Purge RGPD']]
+  const items = [['stripe', 'Stripe'], ['mail', 'E-mails clients'], ['adminMail', 'E-mails admin'], ['deploy', 'Redéploiement'], ['cron', 'Purge RGPD']]
   return (
     <ul className="flex flex-wrap gap-2 text-xs" aria-label="Fonctions">
       {items.map(([k, l]) => (
@@ -117,6 +137,79 @@ function Login({ onDone }) {
         <div><label className="label" htmlFor="password">Mot de passe</label><input id="password" className="input w-full" type="password" autoComplete="current-password" required value={password} onChange={e => setPassword(e.target.value)} /></div>
         {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
         <button className="btn btn-gold w-full justify-center" disabled={busy}>Se connecter</button>
+      </form>
+      <div className="mt-6 border-t border-divider pt-4">
+        <LinkRequest label="Mot de passe oublié" />
+      </div>
+    </main>
+  )
+}
+
+// Tant qu'aucun mot de passe n'existe en base
+function FirstLogin({ onHasPassword }) {
+  return (
+    <main className="max-w-sm mx-auto mt-24 card">
+      <h1 className="text-xl text-gold mb-4">Première connexion</h1>
+      <p className="text-sm text-silver mb-4">Aucun mot de passe n’existe encore. Un lien pour le créer est envoyé à l’adresse de l’administrateur, et à elle seule.</p>
+      <LinkRequest label="Recevoir le lien" gold />
+      <button type="button" className="btn w-full justify-center mt-3" onClick={onHasPassword}>J’ai déjà créé mon mot de passe</button>
+    </main>
+  )
+}
+
+// Demande de lien : aucune adresse à saisir, l'envoi va toujours à ADMIN_EMAIL
+function LinkRequest({ label, gold }) {
+  const [msg, setMsg] = useState('')
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  const ask = async () => {
+    setBusy(true); setMsg(''); setError('')
+    try {
+      await api('/api/admin/password', { method: 'POST' })
+      setMsg('Demande reçue. Le lien arrive à l’adresse de l’administrateur ; il est valable 30 minutes. Rien après quelques minutes ? Regardez dans les indésirables. Les demandes sont limitées : au-delà, attendez une heure.')
+    } catch (e) { setError(e.status ? e.message : 'Connexion impossible. Vérifiez votre accès à Internet.') } finally { setBusy(false) }
+  }
+  return (
+    <>
+      <button type="button" className={`btn w-full justify-center ${gold ? 'btn-gold' : ''}`} disabled={busy} onClick={ask}>{label}</button>
+      {msg && <p role="status" className="mt-3 text-sm text-emerald-300">{msg}</p>}
+      {error && <p role="alert" className="mt-3 text-sm text-red-300">{error}</p>}
+    </>
+  )
+}
+
+// Choix du mot de passe après ouverture du lien reçu par e-mail
+function NewPassword({ token, onClose }) {
+  const [password, setPassword] = useState('')
+  const [confirmation, setConfirmation] = useState('')
+  const [done, setDone] = useState(null)
+  const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
+  const submit = async (e) => {
+    e.preventDefault()
+    const invalid = passwordError(password, confirmation)
+    if (invalid) { setError(invalid); return }
+    setBusy(true); setError('')
+    try { setDone(await api('/api/admin/password', { method: 'PUT', body: { token, password, confirm: confirmation } })); setPassword(''); setConfirmation('') }
+    catch (err) { setError(err.message) }
+    finally { setBusy(false) }
+  }
+  if (done) return (
+    <main className="max-w-sm mx-auto mt-24 card">
+      <h1 className="text-xl text-gold mb-4">Mot de passe enregistré</h1>
+      <p role="status" className="text-sm text-silver mb-4">Toutes les sessions ont été fermées. {done.alertSent ? 'Un e-mail d’alerte vous a été envoyé.' : 'L’e-mail d’alerte n’a pas pu être envoyé.'}</p>
+      <button type="button" className="btn btn-gold w-full justify-center" onClick={onClose}>Aller à la connexion</button>
+    </main>
+  )
+  return (
+    <main className="max-w-sm mx-auto mt-24 card">
+      <h1 className="text-xl text-gold mb-4">Choisir le mot de passe</h1>
+      <form onSubmit={submit} className="space-y-3">
+        <div><label className="label" htmlFor="new-password">Mot de passe ({PASSWORD_MIN} caractères minimum)</label><input id="new-password" className="input w-full" type="password" autoComplete="new-password" required maxLength={PASSWORD_MAX} value={password} onChange={e => setPassword(e.target.value)} /></div>
+        <div><label className="label" htmlFor="confirm-password">Le même mot de passe, une seconde fois</label><input id="confirm-password" className="input w-full" type="password" autoComplete="new-password" required maxLength={PASSWORD_MAX} value={confirmation} onChange={e => setConfirmation(e.target.value)} /></div>
+        {error && <p role="alert" className="text-sm text-red-300">{error}</p>}
+        <button className="btn btn-gold w-full justify-center" disabled={busy}>Enregistrer</button>
+        <button type="button" className="btn w-full justify-center" onClick={onClose}>Retour</button>
       </form>
     </main>
   )

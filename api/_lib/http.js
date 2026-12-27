@@ -8,6 +8,11 @@ import { createHash } from 'node:crypto'
 
 export const SITE = (process.env.PUBLIC_SITE_URL || 'https://cdgtransfertvtc.fr').replace(/\/$/, '')
 
+// Adresse des liens envoyés : le site, ou l'aperçu Vercel lors d'un essai
+// (jamais l'en-tête Host de la requête)
+export const siteBase = (env) => (env.PUBLIC_SITE_URL
+  || (env.VERCEL_ENV === 'preview' && env.VERCEL_BRANCH_URL ? `https://${env.VERCEL_BRANCH_URL}` : SITE)).replace(/\/$/, '')
+
 const BASE_HEADERS = {
   'Content-Type': 'application/json; charset=utf-8',
   'Cache-Control': 'no-store',

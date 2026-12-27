@@ -8,7 +8,7 @@ import DEFAULTS from '../../src/constants/rates-data.json' with { type: 'json' }
 const clone = (v) => (v == null ? v : JSON.parse(JSON.stringify(v)))
 
 export function createMemoryStore() {
-  const db = { bookings: new Map(), events: [], sessions: new Map(), payments: new Map(), settings: null, history: [] }
+  const db = { bookings: new Map(), events: [], sessions: new Map(), payments: new Map(), settings: null, history: [], account: null, link: null }
   return {
     db,
     async init() {},
@@ -38,12 +38,24 @@ export function createMemoryStore() {
     async addEvent(kind, key) { db.events.push({ kind, key, at: new Date().toISOString() }) },
     async countEvents(kind, key, since) { return db.events.filter(e => e.kind === kind && e.key === key && e.at >= since).length },
     async clearEvents(kind, key) { db.events = db.events.filter(e => !(e.kind === kind && e.key === key)) },
-    async createSession(idHash, csrf, expiresAt) { db.sessions.set(idHash, { id_hash: idHash, csrf, expires_at: expiresAt }) },
+    async createSession(idHash, csrf, expiresAt, version) { db.sessions.set(idHash, { id_hash: idHash, csrf, expires_at: expiresAt, version }) },
     async getSession(idHash) {
       const s = db.sessions.get(idHash)
-      return s && s.expires_at > new Date().toISOString() ? clone(s) : null
+      return s && s.expires_at > new Date().toISOString() && s.version === db.account?.version ? clone(s) : null
     },
     async deleteSession(idHash) { db.sessions.delete(idHash) },
+    async getAccount() { return clone(db.account) },
+    async saveAdminLink(tokenHash, kind, expiresAt) { db.link = { token_hash: tokenHash, kind, expires_at: expiresAt } },
+    async hasAdminLink(tokenHash) { return db.link?.token_hash === tokenHash && db.link.expires_at > new Date().toISOString() },
+    async useAdminLink(tokenHash, passwordHash) {
+      const l = db.link
+      if (l?.token_hash !== tokenHash || l.expires_at <= new Date().toISOString()) return false
+      db.link = null
+      if (db.account && l.kind !== 'reset') return false
+      db.account = { password_hash: passwordHash, version: (db.account?.version ?? 0) + 1 }
+      db.sessions.clear()
+      return true
+    },
     async getSettings() { return clone(db.settings ?? DEFAULTS) },
     async saveSettings(next, previous) {
       db.history.unshift({ at: new Date().toISOString(), before: clone(previous), after: clone(next) })
