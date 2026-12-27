@@ -34,6 +34,7 @@ import AddressAutocomplete from './AddressAutocomplete'
 import { PHONE_E164, PHONE_DISPLAY, whatsappLink } from '../../constants/contact'
 import { pagePath } from '../../routes'
 import { LIMITS, PASSENGERS, LUGGAGE, MINOR_AGES, MINOR_UNDER, checkBooking, cleanText, cleanParams, tooFast, rateLimited, recordSend, animalSummary, wheelchairSummary, minorSummary } from '../../utils/bookingGuard'
+import { revealMessage } from '../../utils/revealMessage'
 
 // Date du jour au format AAAA-MM-JJ (heure locale) : date minimale du formulaire
 const todayISO = () => {
@@ -67,7 +68,7 @@ export default function BookingModule({ t, lang }) {
   const [submitted, setSubmitted] = useState(false)
   const [sending,   setSending]   = useState(false)
   const [confirmed, setConfirmed] = useState(false)
-  const [emailError, setEmailError] = useState(false)
+  const [emailError, setEmailError] = useState(0)        // nombre d'échecs d'envoi (0 = aucun)
   const [clientMailOk, setClientMailOk] = useState(true)  // récapitulatif client envoyé ?
   const [errors, setErrors] = useState([])                 // erreurs de saisie
   // Date minimale = aujourd'hui, posée côté navigateur (le HTML pré-généré
@@ -76,6 +77,13 @@ export default function BookingModule({ t, lang }) {
   // Heure d'affichage du formulaire (délai minimal avant envoi)
   const shownAt = useRef(0)
   useEffect(() => { setMinDate(todayISO()); shownAt.current = Date.now() }, [])
+
+  // Confirmation ou échec d'envoi : message amené sous l'en-tête, avec le focus
+  const doneRef = useRef(null)
+  const doneTitleRef = useRef(null)
+  const failRef = useRef(null)
+  useEffect(() => { if (confirmed) revealMessage(doneRef.current, doneTitleRef.current) }, [confirmed])
+  useEffect(() => { if (emailError) revealMessage(failRef.current) }, [emailError])
 
   const selectedVehicle = vehicles.find(v => v.id === form.vehicleId)
   // Numéro de vol / train proposé seulement pour un aéroport ou une gare
@@ -98,7 +106,7 @@ export default function BookingModule({ t, lang }) {
     if (name === 'vehicleId' || name === 'pickup' || name === 'dropoff') reset()
     setSubmitted(false)
     setConfirmed(false)
-    setEmailError(false)
+    setEmailError(0)
     setErrors([])
   }
 
@@ -132,12 +140,22 @@ export default function BookingModule({ t, lang }) {
     // Plus de 3 demandes en 10 min depuis ce navigateur : appel / WhatsApp
     if (rateLimited(Date.now())) {
       setErrors([lbl('errLimit')])
-      setEmailError(true)
+      setEmailError(n => n + 1)
       return
     }
 
     setSending(true)
-    setEmailError(false)
+    setEmailError(0)
+
+    // Enregistrement dans l'espace d'administration (/api/bookings), en plus
+    // de l'e-mail : sans attendre la réponse, une erreur ou une API désactivée
+    // ne change rien pour le visiteur (l'e-mail EmailJS reste la référence).
+    try {
+      fetch('/api/bookings', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, keepalive: true,
+        body: JSON.stringify({ ...form, flightNumber: flightValue, lang, priceSeen: estimatePrice(form.vehicleId, form.pickup, form.dropoff), elapsedMs: Date.now() - shownAt.current }),
+      }).catch(() => {})
+    } catch { /* fetch indisponible */ }
 
     const priceLabel = requestPrice()
 
@@ -169,7 +187,7 @@ export default function BookingModule({ t, lang }) {
       emailjs = (await import('@emailjs/browser')).default
     } catch (err) {
       console.error('EmailJS (chargement) :', err)
-      setEmailError(true)   // → message de secours appel / WhatsApp
+      setEmailError(n => n + 1)   // → message de secours appel / WhatsApp
       setSending(false)
       return
     }
@@ -185,7 +203,7 @@ export default function BookingModule({ t, lang }) {
       recordSend(Date.now())
     } catch (err) {
       console.error('EmailJS (notification) :', err)
-      setEmailError(true)   // → message de secours appel / WhatsApp
+      setEmailError(n => n + 1)   // → message de secours appel / WhatsApp
       setSending(false)
       return
     }
@@ -323,13 +341,13 @@ export default function BookingModule({ t, lang }) {
       <section id="booking" className="py-section px-6 relative">
         <div className="absolute inset-0 bg-canvas-2/50" aria-hidden="true" />
         <div className="relative z-10 max-w-5xl mx-auto">
-          <div className="card-glass p-8 md:p-16 text-center">
+          <div ref={doneRef} className="card-glass p-8 md:p-16 text-center scroll-mt-32">
             <div className="mx-auto mb-8 w-20 h-20 rounded-full border-2 border-gold/60 flex items-center justify-center">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" className="w-10 h-10 text-gold">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 12.75l6 6 9-13.5" />
               </svg>
             </div>
-            <h2 className="font-serif text-3xl md:text-4xl text-gold mb-4">{lbl('success')}</h2>
+            <h2 ref={doneTitleRef} tabIndex={-1} className="font-serif text-3xl md:text-4xl text-gold mb-4 outline-none">{lbl('success')}</h2>
             <p className="text-silver font-sans font-light leading-relaxed mb-2 max-w-md mx-auto">
               {lbl('success2')}
             </p>
@@ -647,6 +665,7 @@ export default function BookingModule({ t, lang }) {
               </div>
             </div>
 
+            <div ref={failRef} tabIndex={-1} className="scroll-mt-32 outline-none">
             {/* ── Erreurs de saisie ── */}
             {errors.length > 0 && (
               <div role="alert" className="mb-4 p-4 border border-red-500/40 bg-red-900/20 text-red-400 text-sm space-y-1">
@@ -655,11 +674,11 @@ export default function BookingModule({ t, lang }) {
             )}
 
             {/* ── Échec d'envoi : message de secours appel / WhatsApp ── */}
-            {emailError && (
+            {emailError > 0 && (
               <div role="alert" className="mb-4 p-4 border border-red-500/40 bg-red-900/20 text-sm">
                 <p className="text-red-400 mb-3">{lbl('error')}</p>
                 <div className="flex flex-wrap gap-3">
-                  <a href={`tel:${PHONE_E164}`} className="btn-outline py-3 px-5">
+                  <a href={`tel:${PHONE_E164}`} className="btn-outline flex-wrap max-w-full py-3 px-5">
                     {lbl('call')} <span className="whitespace-nowrap">{PHONE_DISPLAY}</span>
                   </a>
                   <a href={whatsappLink(whatsappRequest())} target="_blank" rel="noopener noreferrer"
@@ -670,6 +689,8 @@ export default function BookingModule({ t, lang }) {
                 </div>
               </div>
             )}
+
+            </div>
 
             {/* ── Submit ── */}
             <button type="submit"

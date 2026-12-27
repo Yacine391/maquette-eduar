@@ -17,7 +17,7 @@ import { createHash } from 'node:crypto'
 const read = (p) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')
 const vercel = JSON.parse(read('vercel.json'))
 const headers = Object.fromEntries(
-  vercel.headers.find(h => h.source === '/(.*)').headers.map(h => [h.key.toLowerCase(), h.value])
+  vercel.headers.find(h => h.source === '/((?!admin|api/|paiement-recu).*)').headers.map(h => [h.key.toLowerCase(), h.value])
 )
 
 test('la CSP autorise le loader inline par son empreinte sha256', () => {
