@@ -762,3 +762,27 @@ test('course terminée : le solde reçu reste enregistrable, sans changer le pri
   assert.equal((await patch({ price_cents: 15000 })).status, 409, 'prix figé')
   assert.equal(remainingCents({ price_cents: null, paid_cents: 0 }), 0, 'sur devis')
 })
+
+// ── Démarrage des fonctions ──────────────────────────────────────────
+test('tables : créées une fois, puis une seule requête au démarrage ; rejouées si une table manque', async () => {
+  const { createPgStore } = await import('../api/_lib/pg-store.js')
+  let comment = null, missing = 0, queries = []
+  const sql = async () => []
+  sql.query = async (q, params) => {
+    queries.push(q)
+    if (q.startsWith('SELECT obj_description')) return [{ id: comment, tables: params[0].length - missing }]
+    if (q.startsWith('COMMENT')) comment = q.match(/'(.+)'/)[1]
+    return []
+  }
+  const start = async () => { queries = []; await createPgStore('', sql).init(); return queries.length }
+  assert.ok(await start() > 10, 'base vide')
+  assert.equal(await start(), 1, 'tables à jour')
+  missing = 1
+  assert.ok(await start() > 10, 'table manquante')
+  missing = 0; comment = 'cdgtv ancien'
+  assert.ok(await start() > 10, 'schéma modifié')
+})
+
+test('vercel.json : fonctions à Francfort, près de la base', () => {
+  assert.deepEqual(JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8')).regions, ['fra1'])
+})

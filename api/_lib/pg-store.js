@@ -1,7 +1,10 @@
 // ── Stockage Postgres (Neon, via la variable DATABASE_URL) ───────────
 // Tables créées automatiquement au premier appel (CREATE … IF NOT EXISTS).
+// Ensuite, une seule requête au démarrage : l'empreinte du schéma, gardée en
+// commentaire de la table bookings, dit si les tables sont déjà à jour.
 // Requêtes paramétrées uniquement (gabarits sql`…`) : pas d'injection SQL.
 // ────────────────────────────────────────────────────────────────────
+import { createHash } from 'node:crypto'
 import { neon } from '@neondatabase/serverless'
 import DEFAULTS from '../../src/constants/rates-data.json' with { type: 'json' }
 
@@ -43,6 +46,19 @@ const SCHEMA = [
   `CREATE TABLE IF NOT EXISTS settings_history (id serial PRIMARY KEY, at timestamptz NOT NULL DEFAULT now(), before jsonb, after jsonb NOT NULL)`,
 ]
 
+// Change dès qu'une ligne de SCHEMA change : le schéma est alors rejoué
+const SCHEMA_ID = `cdgtv ${createHash('sha256').update(SCHEMA.join(';')).digest('hex').slice(0, 16)}`
+const TABLES = SCHEMA.map(q => q.match(/^CREATE TABLE IF NOT EXISTS (\w+)/)?.[1]).filter(Boolean)
+
+async function ensureSchema(sql) {
+  const [found] = await sql.query(`SELECT obj_description(to_regclass('bookings'), 'pg_class') AS id,
+    (SELECT count(to_regclass(t))::int FROM unnest($1::text[]) AS t) AS tables`, [TABLES])
+  if (found?.id === SCHEMA_ID && found.tables === TABLES.length) return
+  for (const q of SCHEMA) await sql.query(q)
+  // Simple repère : un échec (deux démarrages simultanés) ne bloque rien
+  await sql.query(`COMMENT ON TABLE bookings IS '${SCHEMA_ID}'`).catch(() => {})
+}
+
 const iso = (v) => (v instanceof Date ? v.toISOString() : v)
 const row = (r) => (r ? Object.fromEntries(Object.entries(r).map(([k, v]) => [k, iso(v)])) : null)
 
@@ -52,7 +68,7 @@ const UPDATABLE = ['status', 'price_cents', 'notes', 'review_mail_sent_at', 'can
 export function createPgStore(url, sql = neon(url)) {
   let ready = null
   // Échec (base injoignable) non mémorisé : l'appel suivant réessaie
-  const init = () => (ready ??= (async () => { for (const q of SCHEMA) await sql.query(q) })()
+  const init = () => (ready ??= ensureSchema(sql)
     .catch((err) => { ready = null; throw err }))
 
   return {

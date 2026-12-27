@@ -24,7 +24,7 @@ Visiteur ──► site statique (dist/, inchangé) ──► EmailJS (comme ava
 Administrateur ──► /admin (application React séparée, CSP dédiée, noindex)
 ```
 
-- **Base de données : Neon Postgres via la Marketplace Vercel** — la plus simple : un clic dans Vercel crée la base et la variable `DATABASE_URL`, sans second compte à administrer. Tables créées automatiquement au premier appel.
+- **Base de données : Neon Postgres via la Marketplace Vercel** — la plus simple : un clic dans Vercel crée la base et la variable `DATABASE_URL`, sans second compte à administrer. Tables créées automatiquement au premier appel, puis simple contrôle (une requête) à chaque démarrage : le schéma n'est rejoué que s'il a changé ou si une table manque. Fonctions exécutées à Francfort (`regions: fra1` dans `vercel.json`), près de la base.
 - Pas de SDK Stripe ni Resend : appels REST par `fetch`, signature du webhook vérifiée par HMAC SHA-256. Une seule dépendance ajoutée : `@neondatabase/serverless`.
 - `/admin` : build Vite distinct (`vite.admin.config.js`), lancé après le pré-rendu ; aucun octet de l'admin n'est chargé par les pages publiques. Exclu du sitemap, `Disallow` dans robots.txt, `noindex` (balise + en-tête `X-Robots-Tag`), `Cache-Control: no-store`.
 - Chaque fonction dont la clé manque est **désactivée proprement** (réponse 503, badge « non configuré » dans l'admin) ; le site public continue de marcher, EmailJS reste la référence pour les demandes.

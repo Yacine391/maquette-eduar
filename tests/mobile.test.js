@@ -40,10 +40,24 @@ test('admin : un tableau défilant contient ses éléments sr-only (sinon la pag
   for (const cls of read('admin/src/App.jsx').match(/className="[^"]*overflow-x-auto[^"]*"/g)) assert.match(cls, /\brelative\b/)
 })
 
-test('message après envoi : amené en haut puis focus, sans second défilement', () => {
-  const calls = []
-  revealMessage({ scrollIntoView: (o) => calls.push(['scroll', o]) }, { focus: (o) => calls.push(['focus', o]) })
-  assert.deepEqual(calls, [['scroll', { block: 'start', behavior: 'instant' }], ['focus', { preventScroll: true }]])
+test('message après envoi : amené en haut puis focus, corrigé si la page glisse encore, sauf geste du visiteur', () => {
+  const run = (gesture) => {
+    const calls = [], timers = [], listeners = new Map()
+    let top = 0
+    const win = { setTimeout: (f) => timers.push(f), addEventListener: (e, f) => listeners.set(e, f), removeEventListener: (e) => listeners.delete(e) }
+    const el = { isConnected: true, getBoundingClientRect: () => ({ top }), scrollIntoView: (o) => { calls.push(['scroll', o]); top = 128 } }
+    revealMessage(el, { focus: (o) => calls.push(['focus', o]) }, win)
+    const scroll = ['scroll', { block: 'start', behavior: 'instant' }]
+    assert.deepEqual(calls, [scroll, ['focus', { preventScroll: true }]])
+    timers[0]()
+    assert.equal(calls.length, 2, 'rien si la position est bonne')
+    top = 60   // élan résiduel
+    if (gesture) listeners.get('wheel')()
+    timers[1](); timers[2]()
+    assert.equal(calls.length, gesture ? 2 : 3)
+    assert.equal(listeners.size, 0, 'écouteurs retirés')
+  }
+  run(false); run(true)
   revealMessage(null)
   const form = read('src/components/BookingModule/index.jsx')
   assert.match(form, /if \(confirmed\) revealMessage\(/)
