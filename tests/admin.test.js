@@ -87,7 +87,7 @@ test('sans clés : chaque fonction est désactivée (503), sans erreur', async (
   delete globalThis.__CDGTV_TEST_STORE__
   setEnv({ ADMIN_EMAIL: '', ADMIN_PASSWORD_HASH: '' })
   delete process.env.ADMIN_EMAIL; delete process.env.ADMIN_PASSWORD_HASH
-  assert.deepEqual(features(), { database: false, admin: false, stripe: false, mail: false, deploy: false, cron: false })
+  assert.deepEqual(features(), { database: false, admin: false, stripe: false, stripeTest: false, mail: false, deploy: false, cron: false })
   assert.equal((await bookingsApi.POST(req('/api/bookings', { method: 'POST', body: validBooking() }))).status, 503)
   assert.equal((await loginApi.POST(req('/api/admin/login', { method: 'POST', body: { email: 'a@b.fr', password: 'x' } }))).status, 503)
   assert.equal((await sessionApi.GET(req('/api/admin/session'))).status, 503)
@@ -98,7 +98,7 @@ test('sans clés : chaque fonction est désactivée (503), sans erreur', async (
 
 // ── Authentification ─────────────────────────────────────────────────
 test('mot de passe : hachage scrypt salé, vérification en temps constant', () => {
-  assert.match(HASH, /^scrypt\$16384\$8\$1\$[A-Za-z0-9+/=]+\$[A-Za-z0-9+/=]+$/)
+  assert.match(HASH, /^scrypt\$16384\$8\$5\$[A-Za-z0-9+/=]+\$[A-Za-z0-9+/=]+$/)
   assert.notEqual(hashPassword(PASSWORD), HASH, 'sel aléatoire')
   assert.ok(verifyPassword(PASSWORD, HASH))
   assert.ok(!verifyPassword('mauvais', HASH))
@@ -211,7 +211,7 @@ test('Terminée : e-mail de remerciement avec le lien d’avis Google, une seule
   const id = await createBooking({ lang: 'en' })
   const { cookie, csrf } = await signIn()
   for (const s of ['confirmed', 'deposit_paid', 'completed']) {
-    const res = await bookingApi.PATCH(req(`/api/admin/booking?id=${id}`, { method: 'PATCH', body: { status: s }, cookie, csrf }))
+    const res = await bookingApi.PATCH(req(`/api/admin/booking?id=${id}`, { method: 'PATCH', body: { status: s, ...(s === 'deposit_paid' ? { manual_cents: 2970 } : {}) }, cookie, csrf }))
     assert.equal(res.status, 200, s)
   }
   const mails = calls.filter(c => c.url.includes('resend.com'))
@@ -377,6 +377,9 @@ test('purge RGPD : demandes non suivies > 1 an, courses > 3 ans ; route protég�
   const old = (d) => new Date(now - d * 864e5).toISOString()
   assert.ok(shouldPurge({ status: 'new', created_at: old(400), ride_at: old(390) }, now))
   assert.ok(!shouldPurge({ status: 'completed', created_at: old(400), ride_at: old(390) }, now))
+  assert.ok(shouldPurge({ status: 'cancelled', paid_cents: 0, created_at: old(400), ride_at: old(390) }, now), 'annulée sans paiement')
+  assert.ok(!shouldPurge({ status: 'cancelled', paid_cents: 2970, created_at: old(400), ride_at: old(390) }, now), 'annulée mais payée')
+  assert.ok(!shouldPurge({ status: 'new', created_at: old(400), ride_at: old(-30) }, now), 'course encore à venir')
   assert.ok(shouldPurge({ status: 'completed', created_at: old(1200), ride_at: old(1100) }, now))
   setEnv({ CRON_SECRET: 'cron-secret' })
   const id = await createBooking()
@@ -453,4 +456,115 @@ test('POST /api/bookings : mineur seul refusé en dessous de 12 ans, accepté de
   const ok = await post({ minor: 'yes', minorAge: '12' })
   assert.equal(ok.status, 201)
   assert.equal(store.db.bookings.get((await ok.json()).id).unaccompanied_minor, 'Oui – 12 ans, autorisation parentale à fournir')
+})
+
+// ── Mise en ligne : clés absentes, panne de base, double paiement ────
+const STRIPE_ENV = { STRIPE_SECRET_KEY: 'rk_test_x', STRIPE_WEBHOOK_SECRET: 'whsec_test' }
+const api = (handler, path, method, body, auth) => handler(req(path, { method, body, ...auth }))
+
+test('sans clés Stripe : aucun bouton de paiement en ligne, « Acompte payé » saisi à la main avec son montant', async () => {
+  const id = await createBooking()
+  const auth = await signIn()
+  const url = `/api/admin/booking?id=${id}`
+  assert.equal((await (await bookingApi.GET(req(url, auth))).json()).deposit_cents, 2970, 'acompte proposé')
+  assert.equal((await api(bookingApi.PATCH, url, 'PATCH', { status: 'deposit_paid' }, auth)).status, 400, 'montant exigé')
+  assert.equal(store.db.bookings.get(id).status, 'new')
+  const res = await api(bookingApi.PATCH, url, 'PATCH', { status: 'deposit_paid', manual_cents: 2970 }, auth)
+  const { booking } = await res.json()
+  assert.deepEqual([booking.status, booking.paid_cents, booking.manual_cents], ['deposit_paid', 2970, 2970])
+  assert.equal(calls.length, 0, 'aucun appel externe')
+  const app = readFileSync(new URL('../admin/src/App.jsx', import.meta.url), 'utf8')
+  assert.match(app, /\{features\.stripe && !closed && <div/, 'boutons Stripe masqués sans clés')
+})
+
+test('clé Stripe de test (secrète ou restreinte) signalée, clé réelle non', () => {
+  const on = (k) => features({ DATABASE_URL: 'x', STRIPE_SECRET_KEY: k, STRIPE_WEBHOOK_SECRET: 'whsec' })
+  for (const k of ['sk_test_a', 'rk_test_a']) assert.equal(on(k).stripeTest, true, k)
+  for (const k of ['sk_live_a', 'rk_live_a']) { assert.equal(on(k).stripeTest, false, k); assert.equal(on(k).stripe, true, k) }
+  assert.match(readFileSync(new URL('../admin/src/App.jsx', import.meta.url), 'utf8'), /features\.stripeTest && \([\s\S]{0,200}MODE TEST/)
+})
+
+test('base en panne : l’API répond 503 proprement, Stripe pourra renvoyer son événement', async () => {
+  setEnv({ ...STRIPE_ENV, CRON_SECRET: 'c' })
+  const down = async () => { throw new Error('connexion refusée') }
+  globalThis.__CDGTV_TEST_STORE__ = new Proxy({}, { get: (_, k) => (k === 'then' ? undefined : down) })
+  const log = console.error; console.error = () => {}
+  try {
+    const payload = JSON.stringify({ type: 'checkout.session.completed', data: { object: { id: 'cs_test_1', payment_status: 'paid', amount_total: 1 } } })
+    const all = [
+      bookingsApi.POST(req('/api/bookings', { method: 'POST', body: validBooking() })),
+      loginApi.POST(req('/api/admin/login', { method: 'POST', body: { email: 'eduard@example.com', password: PASSWORD } })),
+      sessionApi.GET(req('/api/admin/session', { cookie: `${COOKIE}=x` })),
+      webhookApi.POST(req('/api/stripe/webhook', { method: 'POST', body: payload, headers: { 'stripe-signature': signPayload(payload, 'whsec_test') } })),
+      purgeApi.GET(req('/api/cron/purge', { headers: { authorization: 'Bearer c' } })),
+    ]
+    for (const p of all) {
+      const res = await p
+      assert.equal(res.status, 503)
+      assert.doesNotMatch(await res.text(), /connexion refusée/, 'aucun détail technique')
+    }
+  } finally { console.error = log }
+})
+
+test('base en panne : le formulaire n’attend jamais l’API avant l’e-mail EmailJS', () => {
+  const form = readFileSync(new URL('../src/components/BookingModule/index.jsx', import.meta.url), 'utf8')
+  assert.match(form, /\n {6}fetch\('\/api\/bookings'/)
+  assert.doesNotMatch(form, /await fetch\('\/api\/bookings'/)
+  assert.match(form, /\}\)\.catch\(\(\) => \{\}\)/)
+})
+
+test('stockage Postgres : une panne au premier appel n’est pas mémorisée', async () => {
+  const { createPgStore } = await import('../api/_lib/pg-store.js')
+  let up = false
+  const sql = async () => []
+  sql.query = async () => { if (!up) throw new Error('panne'); return [] }
+  const pg = createPgStore('', sql)
+  await assert.rejects(pg.getSettings(), /panne/)
+  up = true
+  assert.deepEqual(await pg.getSettings(), DEFAULTS)
+})
+
+test('liens Stripe : l’ancien lien est fermé avant d’en créer un autre ; refus s’il vient d’être payé', async () => {
+  setEnv(STRIPE_ENV)
+  const id = await createBooking()
+  const auth = await signIn()
+  const link = (kind) => api(linkApi.POST, '/api/admin/payment-link', 'POST', { id, kind }, auth)
+  assert.equal((await link('deposit')).status, 200)
+  const [first] = store.db.payments.keys()
+  assert.equal((await link('full')).status, 200)
+  assert.ok(calls.some(c => c.url === `https://api.stripe.com/v1/checkout/sessions/${first}/expire` && c.init.method === 'POST'))
+  assert.equal(store.db.payments.get(first).status, 'expired')
+  assert.equal([...store.db.payments.values()].filter(p => p.status === 'open').length, 1, 'un seul lien payable')
+  // seuls appels à Stripe : création et expiration de sessions (droit « Checkout Sessions : écriture »)
+  for (const c of calls) assert.match(c.url, /^https:\/\/api\.stripe\.com\/v1\/checkout\/sessions(\/[^/]+\/expire)?$/)
+  // Stripe refuse de fermer le lien (déjà payé) : aucun nouveau lien
+  const fake = globalThis.fetch
+  globalThis.fetch = async (u, i) => (String(u).endsWith('/expire') ? new Response('{}', { status: 400 }) : fake(u, i))
+  const n = store.db.payments.size
+  assert.equal((await link('deposit')).status, 409)
+  assert.equal(store.db.payments.size, n)
+  // acompte reçu par virement alors que le lien n'a pas pu être fermé : enregistré, avec avertissement
+  const res = await (await api(bookingApi.PATCH, `/api/admin/booking?id=${id}`, 'PATCH', { status: 'deposit_paid', manual_cents: 2970 }, auth)).json()
+  assert.match(res.warning, /lien de paiement précédent/)
+})
+
+test('paiement Stripe et saisie manuelle s’additionnent, aucun n’écrase l’autre ; événement différé accepté une fois', async () => {
+  setEnv(STRIPE_ENV)
+  const id = await createBooking()
+  const auth = await signIn()
+  await api(linkApi.POST, '/api/admin/payment-link', 'POST', { id, kind: 'deposit' }, auth)
+  const [sid] = store.db.payments.keys()
+  const send = (type, status = 'paid') => {
+    const p = JSON.stringify({ type, data: { object: { id: sid, payment_status: status, amount_total: 2970 } } })
+    return webhookApi.POST(req('/api/stripe/webhook', { method: 'POST', body: p, origin: null, headers: { 'stripe-signature': signPayload(p, 'whsec_test') } }))
+  }
+  await send('checkout.session.completed', 'unpaid')
+  assert.equal(store.db.bookings.get(id).paid_cents, 0)
+  await Promise.all([send('checkout.session.async_payment_succeeded'), send('checkout.session.completed'), send('checkout.session.completed')])
+  assert.equal(store.db.bookings.get(id).paid_cents, 2970)
+  const manual = (c) => api(bookingApi.PATCH, `/api/admin/booking?id=${id}`, 'PATCH', { manual_cents: c }, auth)
+  await manual(5000); await manual(6930)
+  assert.equal(store.db.bookings.get(id).paid_cents, 9900)
+  await manual(0)
+  assert.equal(store.db.bookings.get(id).paid_cents, 2970, 'paiement Stripe conservé')
 })

@@ -1,8 +1,26 @@
 // ── Actions de l'espace d'administration (partagées par les routes) ──
 import { canTransition, mailsForTransition, paymentAmountCents, tablePriceCents } from './booking-rules.js'
 import { buildMail, sendMail } from './mail.js'
-import { createCheckout } from './stripe.js'
-import { features } from './features.js'
+import { createCheckout, expireCheckout, LINK_HOURS } from './stripe.js'
+import { features, isStripeTestKey } from './features.js'
+
+// Ferme les liens Stripe encore payables d'une course (nouveau lien,
+// annulation, acompte reçu autrement) : le client ne peut pas payer deux fois.
+// Renvoie faux si un lien n'a pas pu être fermé (peut-être déjà payé).
+export async function closeOpenLinks(store, bookingId, env = process.env, deps = {}) {
+  if (!features(env).stripe) return true
+  const mode = isStripeTestKey(env.STRIPE_SECRET_KEY) ? 'cs_test_' : 'cs_live_'
+  const limit = new Date(Date.now() - LINK_HOURS * 3600e3).toISOString()
+  let ok = true
+  for (const p of await store.listPayments(bookingId)) {
+    // Déjà payé / fermé / expiré, ou créé avec les clés de l'autre mode
+    if (p.status !== 'open' || p.created_at < limit || !p.session_id.startsWith(mode)) continue
+    if (await expireCheckout(p.session_id, env, deps.fetch)) await store.expirePayment(p.session_id)
+    else ok = false
+  }
+  return ok
+}
+export const LINK_WARNING = 'Un lien de paiement précédent n’a pas pu être fermé : il vient peut-être d’être payé. Vérifiez dans Stripe'
 
 // Changement de statut + e-mails automatiques (envoyés une seule fois)
 export async function changeStatus(store, booking, to, env = process.env, deps = {}) {
@@ -34,6 +52,7 @@ export async function createPaymentLink(store, booking, kind, send, env = proces
   }
   const amount = paymentAmountCents(price, booking.paid_cents, kind, settings.policy.depositPct)
   if (amount.error) return { status: 409, error: amount.error }
+  if (!(await closeOpenLinks(store, booking.id, env, deps))) return { status: 409, error: `${LINK_WARNING}, puis réessayez.` }
   const session = await createCheckout(booking, kind, amount.amount, settings.policy.depositPct, env, deps.fetch)
   if (session.error) return { status: 502, error: session.error }
   await store.insertPayment({ session_id: session.id, booking_id: booking.id, kind, amount_cents: amount.amount, url: session.url })

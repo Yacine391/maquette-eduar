@@ -23,7 +23,7 @@ const startOfWeek = (d) => addDays(d, -((d.getDay() + 6) % 7))   // lundi
 const DAYS = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam', 'Dim']
 
 export default function App() {
-  const [state, setState] = useState('loading')   // loading | off | login | in
+  const [state, setState] = useState('loading')   // loading | off | down | login | in
   const [features, setFeatures] = useState({})
   const [tab, setTab] = useState('list')
   const [openId, setOpenId] = useState(null)
@@ -34,7 +34,7 @@ export default function App() {
       const s = await api('/api/admin/session')
       setCsrf(s.csrf); setFeatures(s.features); setState('in')
     } catch (e) {
-      setState(e.status === 503 ? 'off' : 'login')
+      setState(e.data?.configured === false ? 'off' : e.status === 401 ? 'login' : 'down')
     }
   }, [])
   useEffect(() => { check() }, [check])
@@ -46,11 +46,23 @@ export default function App() {
       <p className="text-silver">L’espace d’administration n’est pas encore configuré (base de données ou compte administrateur manquant). Le site public fonctionne normalement.</p>
     </main>
   )
+  if (state === 'down') return (
+    <main className="max-w-lg mx-auto p-8">
+      <h1 className="text-2xl text-gold mb-4">Espace momentanément indisponible</h1>
+      <p className="text-silver mb-4">La base de données ne répond pas. Les demandes des clients continuent d’arriver par e-mail.</p>
+      <button type="button" className="btn" onClick={() => { setState('loading'); check() }}>Réessayer</button>
+    </main>
+  )
   if (state === 'login') return <Login onDone={check} />
 
   const logout = async () => { try { await api('/api/admin/logout', { method: 'POST' }) } finally { setCsrf(''); setState('login') } }
   return (
     <div className="min-h-screen">
+      {features.stripeTest && (
+        <p role="status" className="bg-amber-400 text-canvas text-center text-sm font-semibold px-4 py-2">
+          MODE TEST — clé Stripe de test : les paiements sont fictifs, n’envoyez pas ces liens à un vrai client.
+        </p>
+      )}
       <header className="border-b border-divider bg-canvas-2">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center gap-3 px-4 py-3">
           <span className="text-gold font-semibold mr-4">CDG TRANSFERT VTC · Admin</span>
@@ -79,7 +91,7 @@ function FeatureBadges({ f }) {
     <ul className="flex flex-wrap gap-2 text-xs" aria-label="Fonctions">
       {items.map(([k, l]) => (
         <li key={k} className={`rounded border px-2 py-0.5 ${f[k] ? 'border-emerald-600 text-emerald-300' : 'border-divider text-silver-dim'}`}>
-          {l} : {f[k] ? 'actif' : 'non configuré'}
+          {l} : {k === 'stripe' && f.stripeTest ? 'test' : f[k] ? 'actif' : 'non configuré'}
         </li>
       ))}
     </ul>
@@ -260,7 +272,7 @@ function BookingDetail({ id, features, onClose, onChange }) {
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
   const [price, setPrice] = useState('')
-  const [paid, setPaid] = useState('')
+  const [manual, setManual] = useState('')
   const [notes, setNotes] = useState('')
   const [send, setSend] = useState(true)
   const [link, setLink] = useState('')
@@ -268,8 +280,8 @@ function BookingDetail({ id, features, onClose, onChange }) {
   const load = useCallback(async () => {
     try {
       const r = await api(`/api/admin/booking?id=${id}`)
-      setData(r); setPrice(r.booking.price_cents != null ? String(r.booking.price_cents / 100) : ''); setPaid(String((r.booking.paid_cents ?? 0) / 100)); setNotes(r.booking.notes ?? '')
-    } catch (e) { setError(e.message) }
+      setData(r); setPrice(r.booking.price_cents != null ? String(r.booking.price_cents / 100) : ''); setManual(String((['new', 'confirmed'].includes(r.booking.status) && !r.booking.paid_cents ? r.deposit_cents ?? 0 : r.booking.manual_cents) / 100)); setNotes(r.booking.notes ?? '')
+    } catch (e) { if (e.status !== 404) setError(e.message) }
   }, [id])
   useEffect(() => { load() }, [load])
   useEffect(() => {
@@ -280,7 +292,7 @@ function BookingDetail({ id, features, onClose, onChange }) {
 
   const run = async (fn, ok) => {
     setBusy(true); setError(''); setMsg('')
-    try { const r = await fn(); setMsg(ok(r)); await load(); onChange() } catch (e) { setError(e.message) } finally { setBusy(false) }
+    try { const r = await fn(); setMsg(ok(r)); if (r.warning) setError(r.warning); await load(); onChange() } catch (e) { setError(e.message) } finally { setBusy(false) }
   }
   const mailInfo = (mails = []) => mails.map(m => `E-mail ${m.type === 'review' ? 'de remerciement' : 'd’annulation'} : ${m.sent ? 'envoyé' : `non envoyé (${m.reason})`}`).join(' · ')
   const toCents = (v) => Math.round(Number(String(v).replace(',', '.')) * 100)
@@ -295,6 +307,8 @@ function BookingDetail({ id, features, onClose, onChange }) {
     ['Zone', ZONE_LABEL[b.zone]],
     ['Langue', b.lang.toUpperCase()], ['Prix', euros(b.price_cents)], ['Payé', euros(b.paid_cents)], ['Reçue le', new Date(b.created_at).toLocaleString('fr-FR')],
   ]
+  const canMail = features.mail && !!b.email
+  const awaiting = ['new', 'confirmed'].includes(b.status)   // acompte attendu
   const closed = ['completed', 'cancelled'].includes(b.status)
   return (
     <Modal onClose={onClose} title={`Course de ${b.name}`}>
@@ -305,9 +319,9 @@ function BookingDetail({ id, features, onClose, onChange }) {
 
       <h3 className="text-gold mb-2">Statut</h3>
       <div className="flex flex-wrap gap-2 mb-4">
-        {nextStatuses(b.status).map(s => (
+        {nextStatuses(b.status).filter(s => s !== 'deposit_paid').map(s => (
           <button key={s} type="button" disabled={busy} className={`btn ${s === 'cancelled' ? 'btn-danger' : 'btn-gold'}`}
-            onClick={() => (s !== 'cancelled' || confirm('Annuler cette course ? Un e-mail d’annulation sera envoyé au client.')) &&
+            onClick={() => (s !== 'cancelled' || confirm(`Annuler cette course ? ${features.mail && b.email ? 'Un e-mail d’annulation sera envoyé au client.' : 'Aucun e-mail ne sera envoyé : prévenez le client.'}`)) &&
               run(() => api(`/api/admin/booking?id=${id}`, { method: 'PATCH', body: { status: s } }), r => `Statut : ${STATUS_LABEL[s]}. ${mailInfo(r.mails)}`)}>
             → {STATUS_LABEL[s]}
           </button>
@@ -323,15 +337,16 @@ function BookingDetail({ id, features, onClose, onChange }) {
       )}
 
       <h3 className="text-gold mb-2">Paiement</h3>
-      {!features.stripe && <p className="text-sm text-silver mb-2">Paiement en ligne non configuré (clés Stripe absentes).</p>}
-      <div className="flex flex-wrap items-center gap-2 mb-2">
+      {features.stripe && !closed && <div className="flex flex-wrap items-center gap-2 mb-2">
         {[['deposit', 'Envoyer le lien d’acompte'], ['full', 'Lien paiement total']].map(([k, l]) => (
-          <button key={k} type="button" className="btn btn-gold" disabled={busy || !features.stripe || closed || b.price_cents == null}
-            onClick={() => run(() => api('/api/admin/payment-link', { method: 'POST', body: { id, kind: k, send } }), r => { setLink(r.url); return `Lien créé : ${euros(r.amount_cents)}. E-mail : ${r.mail.sent ? 'envoyé' : `non envoyé (${r.mail.reason})`}` })}>{l}</button>
+          <button key={k} type="button" className="btn btn-gold" disabled={busy || b.price_cents == null || (k === 'deposit' && b.paid_cents > 0) || b.paid_cents >= b.price_cents}
+            onClick={() => run(() => api('/api/admin/payment-link', { method: 'POST', body: { id, kind: k, send: send && canMail } }), r => { setLink(r.url); return `Lien créé : ${euros(r.amount_cents)}. E-mail : ${r.mail.sent ? 'envoyé' : `non envoyé (${r.mail.reason})`}` })}>{l}</button>
         ))}
-        <label className="text-sm flex items-center gap-1"><input type="checkbox" checked={send} onChange={e => setSend(e.target.checked)} /> envoyer par e-mail</label>
-      </div>
-      {b.price_cents == null && <p className="text-sm text-silver mb-2">Définissez d’abord le prix (course sur devis).</p>}
+        {canMail
+          ? <label className="text-sm flex items-center gap-1"><input type="checkbox" checked={send} onChange={e => setSend(e.target.checked)} /> envoyer par e-mail</label>
+          : <span className="text-sm text-silver">Lien à copier puis à envoyer par WhatsApp ou SMS.</span>}
+      </div>}
+      {features.stripe && !closed && b.price_cents == null && <p className="text-sm text-silver mb-2">Définissez d’abord le prix (course sur devis).</p>}
       {link && (
         <div className="flex gap-2 mb-2">
           <input className="input flex-1" readOnly value={link} aria-label="Lien de paiement" onFocus={e => e.target.select()} />
@@ -340,13 +355,13 @@ function BookingDetail({ id, features, onClose, onChange }) {
       )}
       {data.payments.length > 0 && (
         <ul className="text-sm mb-2">
-          {data.payments.map(p => <li key={p.session_id}>{p.kind === 'deposit' ? 'Acompte' : 'Paiement'} {euros(p.amount_cents)} — {p.status === 'paid' ? 'payé' : 'en attente'} ({new Date(p.created_at).toLocaleString('fr-FR')})</li>)}
+          {data.payments.map(p => <li key={p.session_id}>{p.kind === 'deposit' ? 'Acompte' : 'Paiement'} {euros(p.amount_cents)} — {paymentState(p)} ({new Date(p.created_at).toLocaleString('fr-FR')})</li>)}
         </ul>
       )}
       {!closed && (
-        <form className="flex items-end gap-2 mb-4" onSubmit={e => { e.preventDefault(); run(() => api(`/api/admin/booking?id=${id}`, { method: 'PATCH', body: { paid_cents: toCents(paid || 0) } }), () => 'Montant payé enregistré.') }}>
-          <div><label className="label" htmlFor="paid">Payé hors Stripe (virement, espèces) — total €</label><input id="paid" className="input w-32" inputMode="decimal" value={paid} onChange={e => setPaid(e.target.value)} /></div>
-          <button className="btn" disabled={busy}>Enregistrer</button>
+        <form className="flex items-end gap-2 mb-4" onSubmit={e => { e.preventDefault(); run(() => api(`/api/admin/booking?id=${id}`, { method: 'PATCH', body: { manual_cents: toCents(manual || 0), ...(awaiting ? { status: 'deposit_paid' } : {}) } }), () => (awaiting ? 'Acompte payé enregistré.' : 'Montant reçu enregistré.')) }}>
+          <div><label className="label" htmlFor="manual">{awaiting ? 'Acompte reçu (virement, espèces) — €' : 'Total reçu hors Stripe (virement, espèces) — €'}</label><input id="manual" className="input w-32" inputMode="decimal" value={manual} onChange={e => setManual(e.target.value)} /></div>
+          <button className={`btn ${awaiting ? 'btn-gold' : ''}`} disabled={busy}>{awaiting ? 'Acompte payé' : 'Enregistrer'}</button>
         </form>
       )}
 
@@ -367,6 +382,13 @@ function BookingDetail({ id, features, onClose, onChange }) {
       {error && <p role="alert" className="mt-3 text-sm text-red-300">{error}</p>}
     </Modal>
   )
+}
+
+// Lien Stripe : valable 23 h ; « test » = créé avec une clé de test
+function paymentState(p) {
+  const old = Date.now() - new Date(p.created_at) > 23 * 3600e3
+  const s = p.status === 'paid' ? 'payé' : p.status === 'expired' ? 'lien fermé' : old ? 'lien expiré' : 'en attente'
+  return p.session_id.startsWith('cs_test_') ? `${s}, TEST` : s
 }
 
 function Modal({ children, onClose, title = 'Course' }) {

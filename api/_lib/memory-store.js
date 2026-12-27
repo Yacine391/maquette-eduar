@@ -2,6 +2,7 @@
 // Même interface que pg-store.js. Jamais utilisé en production.
 // ────────────────────────────────────────────────────────────────────
 import { randomUUID } from 'node:crypto'
+import { isExpired } from './booking-rules.js'
 import DEFAULTS from '../../src/constants/rates-data.json' with { type: 'json' }
 
 const clone = (v) => (v == null ? v : JSON.parse(JSON.stringify(v)))
@@ -13,7 +14,7 @@ export function createMemoryStore() {
     async init() {},
     async insertBooking(rec) {
       const now = new Date().toISOString()
-      const b = { id: randomUUID(), status: 'new', created_at: now, updated_at: now, price_cents: null, paid_cents: 0,
+      const b = { id: randomUUID(), status: 'new', created_at: now, updated_at: now, price_cents: null, paid_cents: 0, manual_cents: 0,
         notes: null, animal: 'Non', wheelchair: 'Non', unaccompanied_minor: 'Non', review_mail_sent_at: null, cancel_mail_sent_at: null, completed_at: null, cancelled_at: null, ...clone(rec) }
       db.bookings.set(b.id, b)
       return clone(b)
@@ -52,17 +53,31 @@ export function createMemoryStore() {
     async insertPayment(p) { db.payments.set(p.session_id, { status: 'open', paid_at: null, created_at: new Date().toISOString(), ...clone(p) }) },
     async getPayment(sessionId) { return clone(db.payments.get(sessionId) ?? null) },
     async listPayments(bookingId) { return [...db.payments.values()].filter(p => p.booking_id === bookingId).map(clone) },
-    // Vrai seulement au premier passage (webhook rejoué = sans effet)
-    async markPaymentPaid(sessionId, amount) {
+    // Crédite la course au premier passage seulement (webhook rejoué = null)
+    async recordPayment(sessionId, amount) {
       const p = db.payments.get(sessionId)
-      if (!p || p.status === 'paid') return false
+      if (!p || p.status === 'paid') return null
       Object.assign(p, { status: 'paid', paid_at: new Date().toISOString(), amount_cents: amount })
-      return true
+      const b = db.bookings.get(p.booking_id)
+      b.paid_cents += amount
+      if (['new', 'confirmed'].includes(b.status)) b.status = 'deposit_paid'
+      return clone(b)
+    },
+    async expirePayment(sessionId) {
+      const p = db.payments.get(sessionId)
+      if (p?.status === 'open') p.status = 'expired'
+    },
+    async setManualPaid(id, cents) {
+      const b = db.bookings.get(id)
+      if (!b) return null
+      b.paid_cents += cents - b.manual_cents
+      b.manual_cents = cents
+      return clone(b)
     },
     async purge({ pendingBefore, rideBefore }) {
       let n = 0
       for (const b of [...db.bookings.values()]) {
-        if ((b.status === 'new' && b.created_at < pendingBefore) || b.ride_at < rideBefore) { await this.deleteBooking(b.id); n++ }
+        if (isExpired(b, { pendingBefore, rideBefore })) { await this.deleteBooking(b.id); n++ }
       }
       const old = new Date(Date.now() - 864e5).toISOString()
       db.events = db.events.filter(e => e.at >= old)

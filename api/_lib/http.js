@@ -54,4 +54,14 @@ export function ipHash(request) {
   return createHash('sha256').update(`cdgtv:${ip}`).digest('hex').slice(0, 32)
 }
 
+// Base injoignable ou erreur imprévue : réponse 503 propre (sans détail
+// technique), message court dans les journaux Vercel. Stripe renvoie son
+// événement après un 503 : aucun paiement n'est perdu.
+export const guard = (handler) => async (request) => {
+  try { return await handler(request) } catch (err) {
+    console.error(`API ${new URL(request.url).pathname} : ${String(err?.message ?? err).slice(0, 200)}`)
+    return fail(503, 'Base de données momentanément injoignable : réessayez dans quelques minutes')
+  }
+}
+
 export const methodNotAllowed = () => fail(405, 'Méthode non autorisée')

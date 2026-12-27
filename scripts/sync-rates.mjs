@@ -51,7 +51,9 @@ async function main() {
   let data
   try {
     const { createPgStore } = await import('../api/_lib/pg-store.js')
-    data = await createPgStore(process.env.DATABASE_URL).getSettings()
+    // 20 s au plus : une base qui ne répond pas ne bloque pas le build
+    const timeout = new Promise((_, no) => setTimeout(() => no(new Error('délai dépassé')), 20000).unref())
+    data = await Promise.race([createPgStore(process.env.DATABASE_URL).getSettings(), timeout])
   } catch (err) {
     console.warn(`sync-rates : base injoignable (${err.message}), tarifs versionnés utilisés`)
     return

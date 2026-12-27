@@ -2,18 +2,18 @@
 //   GET : tarifs, acompte %, attente incluse, historique
 //   PUT : enregistrement + historique + redéploiement du site (Deploy Hook)
 //         pour que les pages statiques reprennent les nouveaux tarifs.
-import { json, fail, readJson } from '../_lib/http.js'
+import { json, fail, readJson, guard } from '../_lib/http.js'
 import { requireAdmin } from '../_lib/auth.js'
 import { validateRates, validatePolicy } from '../_lib/booking-rules.js'
 import { features } from '../_lib/features.js'
 
-export async function GET(request) {
+export const GET = guard(async (request) => {
   const auth = await requireAdmin(request)
   if (auth.response) return auth.response
   return json({ settings: await auth.store.getSettings(), history: await auth.store.listHistory() })
-}
+})
 
-export async function PUT(request) {
+export const PUT = guard(async (request) => {
   const auth = await requireAdmin(request, { write: true })
   if (auth.response) return auth.response
   const body = await readJson(request, 8192)
@@ -33,4 +33,4 @@ export async function PUT(request) {
     } catch (err) { deploy = { triggered: false, reason: err.message } }
   }
   return json({ settings: next, deploy })
-}
+})

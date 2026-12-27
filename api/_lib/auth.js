@@ -15,7 +15,7 @@ import { features } from './features.js'
 export const COOKIE = '__Host-cdgtv_admin'
 export const SESSION_HOURS = 8
 export const LOGIN_LIMIT = { perIp: 5, global: 20, windowMs: 15 * 60 * 1000 }
-const SCRYPT = { N: 16384, r: 8, p: 1, keylen: 64 }
+const SCRYPT = { N: 16384, r: 8, p: 5, keylen: 64 }   // recommandation OWASP
 
 // Format : scrypt$N$r$p$sel(base64)$clé(base64)
 export function hashPassword(password, salt = randomBytes(16)) {

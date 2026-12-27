@@ -13,7 +13,7 @@ export const STATUS_LABEL = {
 }
 // Nouvelle → Confirmée → Acompte payé → Terminée ; annulation possible avant la fin
 const NEXT = {
-  new: ['confirmed', 'cancelled'],
+  new: ['confirmed', 'deposit_paid', 'cancelled'],   // acompte reçu directement (virement)
   confirmed: ['deposit_paid', 'cancelled'],
   deposit_paid: ['completed', 'cancelled'],
   completed: [],
@@ -115,7 +115,9 @@ export function mailsForTransition(booking, to, now = new Date()) {
   return []
 }
 
-// Purge RGPD : demandes non suivies (Nouvelle) après 1 an, courses après 3 ans
+// Purge RGPD : demandes non suivies d'une course (Nouvelle, ou annulée sans
+// paiement) après 1 an — jamais avant la date de la course, qui peut être
+// réservée 18 mois à l'avance —, courses 3 ans après leur date
 export const RETENTION = { pendingDays: 365, rideDays: 3 * 365 }
 export function purgeCutoffs(now = new Date()) {
   return {
@@ -124,8 +126,11 @@ export function purgeCutoffs(now = new Date()) {
   }
 }
 export function shouldPurge(b, now = new Date()) {
-  const c = purgeCutoffs(now)
-  return (b.status === 'new' && b.created_at < c.pendingBefore) || b.ride_at < c.rideBefore
+  return isExpired(b, purgeCutoffs(now), now)
+}
+export function isExpired(b, { pendingBefore, rideBefore }, now = new Date()) {
+  const unfollowed = b.status === 'new' || (b.status === 'cancelled' && !b.paid_cents)
+  return (unfollowed && b.created_at < pendingBefore && b.ride_at < now.toISOString()) || b.ride_at < rideBefore
 }
 
 // Mise à jour des tarifs : entiers de 1 à 10 000 € par zone et catégorie

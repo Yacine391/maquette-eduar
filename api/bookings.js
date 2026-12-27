@@ -4,14 +4,14 @@
 // champ piège, délai minimal, 5 demandes par IP en 10 min.
 // Sans base de données configurée : 503, le site continue de marcher.
 // ────────────────────────────────────────────────────────────────────
-import { json, fail, readJson, sameOrigin, ipHash, methodNotAllowed } from './_lib/http.js'
+import { json, fail, readJson, sameOrigin, ipHash, methodNotAllowed, guard } from './_lib/http.js'
 import { getStore } from './_lib/store.js'
 import { parseBookingRequest, tablePriceCents } from './_lib/booking-rules.js'
 import { MIN_DELAY_MS } from '../src/utils/bookingGuard.js'
 
 export const LIMIT = { max: 5, windowMs: 10 * 60 * 1000 }
 
-export async function POST(request) {
+export const POST = guard(async (request) => {
   const store = await getStore()
   if (!store) return fail(503, 'Enregistrement désactivé')
   if (!sameOrigin(request)) return fail(403, 'Origine refusée')
@@ -28,6 +28,6 @@ export async function POST(request) {
   await store.addEvent('booking', ip)
   const b = await store.insertBooking({ ...parsed.record, price_cents: tablePriceCents(settings.rates, parsed.record.zone, parsed.record.vehicle) })
   return json({ ok: true, id: b.id }, 201)
-}
+})
 
 export const GET = methodNotAllowed

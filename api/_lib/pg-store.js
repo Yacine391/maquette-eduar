@@ -16,7 +16,7 @@ const SCHEMA = [
     ride_date text NOT NULL, ride_time text NOT NULL, ride_at timestamptz NOT NULL,
     pickup text NOT NULL, dropoff text NOT NULL, flight text,
     vehicle text NOT NULL, passengers int NOT NULL, luggage int NOT NULL, child_seats int NOT NULL,
-    zone text NOT NULL, price_cents int, paid_cents int NOT NULL DEFAULT 0, notes text,
+    zone text NOT NULL, price_cents int, paid_cents int NOT NULL DEFAULT 0, manual_cents int NOT NULL DEFAULT 0, notes text,
     animal text NOT NULL DEFAULT 'Non', wheelchair text NOT NULL DEFAULT 'Non', unaccompanied_minor text NOT NULL DEFAULT 'Non',
     review_mail_sent_at timestamptz, cancel_mail_sent_at timestamptz,
     completed_at timestamptz, cancelled_at timestamptz)`,
@@ -25,6 +25,7 @@ const SCHEMA = [
   "ALTER TABLE bookings ADD COLUMN IF NOT EXISTS animal text NOT NULL DEFAULT 'Non'",
   "ALTER TABLE bookings ADD COLUMN IF NOT EXISTS wheelchair text NOT NULL DEFAULT 'Non'",
   "ALTER TABLE bookings ADD COLUMN IF NOT EXISTS unaccompanied_minor text NOT NULL DEFAULT 'Non'",
+  'ALTER TABLE bookings ADD COLUMN IF NOT EXISTS manual_cents int NOT NULL DEFAULT 0',
   `CREATE TABLE IF NOT EXISTS payments (
     session_id text PRIMARY KEY, booking_id uuid NOT NULL REFERENCES bookings(id) ON DELETE CASCADE,
     kind text NOT NULL, amount_cents int NOT NULL, url text, status text NOT NULL DEFAULT 'open',
@@ -40,12 +41,13 @@ const iso = (v) => (v instanceof Date ? v.toISOString() : v)
 const row = (r) => (r ? Object.fromEntries(Object.entries(r).map(([k, v]) => [k, iso(v)])) : null)
 
 // Colonnes modifiables par l'espace d'administration
-const UPDATABLE = ['status', 'price_cents', 'paid_cents', 'notes', 'review_mail_sent_at', 'cancel_mail_sent_at', 'completed_at', 'cancelled_at']
+const UPDATABLE = ['status', 'price_cents', 'notes', 'review_mail_sent_at', 'cancel_mail_sent_at', 'completed_at', 'cancelled_at']
 
-export function createPgStore(url) {
-  const sql = neon(url)
+export function createPgStore(url, sql = neon(url)) {
   let ready = null
-  const init = () => (ready ??= (async () => { for (const q of SCHEMA) await sql.query(q) })())
+  // Échec (base injoignable) non mémorisé : l'appel suivant réessaie
+  const init = () => (ready ??= (async () => { for (const q of SCHEMA) await sql.query(q) })()
+    .catch((err) => { ready = null; throw err }))
 
   return {
     init,
@@ -128,15 +130,34 @@ export function createPgStore(url) {
       await init()
       return (await sql`SELECT * FROM payments WHERE booking_id = ${bookingId} ORDER BY created_at`).map(row)
     },
-    async markPaymentPaid(sessionId, amount) {
+    // Paiement Stripe : une seule requête (donc atomique) marque la session
+    // payée ET crédite la course ; null si la session était déjà payée.
+    async recordPayment(sessionId, amount) {
       await init()
-      const rows = await sql`UPDATE payments SET status = 'paid', paid_at = now(), amount_cents = ${amount}
-        WHERE session_id = ${sessionId} AND status <> 'paid' RETURNING session_id`
-      return rows.length > 0
+      const [b] = await sql`WITH p AS (
+          UPDATE payments SET status = 'paid', paid_at = now(), amount_cents = ${amount}::int
+          WHERE session_id = ${sessionId} AND status <> 'paid' RETURNING booking_id, amount_cents)
+        UPDATE bookings b SET paid_cents = b.paid_cents + p.amount_cents, updated_at = now(),
+          status = CASE WHEN b.status IN ('new', 'confirmed') THEN 'deposit_paid' ELSE b.status END
+        FROM p WHERE b.id = p.booking_id RETURNING b.*`
+      return row(b)
+    },
+    async expirePayment(sessionId) {
+      await init()
+      await sql`UPDATE payments SET status = 'expired' WHERE session_id = ${sessionId} AND status = 'open'`
+    },
+    // Total reçu hors Stripe : remplace la saisie précédente sans toucher
+    // aux paiements Stripe déjà crédités
+    async setManualPaid(id, cents) {
+      await init()
+      const [b] = await sql`UPDATE bookings SET paid_cents = paid_cents - manual_cents + ${cents}::int, manual_cents = ${cents}::int, updated_at = now()
+        WHERE id = ${id} RETURNING *`
+      return row(b)
     },
     async purge({ pendingBefore, rideBefore }) {
       await init()
-      const rows = await sql`DELETE FROM bookings WHERE (status = 'new' AND created_at < ${pendingBefore}) OR ride_at < ${rideBefore} RETURNING id`
+      const rows = await sql`DELETE FROM bookings WHERE (created_at < ${pendingBefore} AND ride_at < now()
+        AND (status = 'new' OR (status = 'cancelled' AND paid_cents = 0))) OR ride_at < ${rideBefore} RETURNING id`
       await sql`DELETE FROM events WHERE at < now() - interval '1 day'`
       await sql`DELETE FROM sessions WHERE expires_at < now()`
       return rows.length

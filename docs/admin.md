@@ -36,8 +36,14 @@ Administrateur ──► /admin (application React séparée, CSP dédiée, noin
 | 2. Compte administrateur | En local : `npm run admin:password` (mot de passe de 12 caractères min., saisie masquée) | `ADMIN_PASSWORD_HASH` à copier dans Vercel, + `ADMIN_EMAIL` | — |
 | 3. Purge RGPD | Vercel → Environment Variables | `CRON_SECRET` = longue chaîne aléatoire (ex. `openssl rand -hex 32`) | Cron quotidien inclus |
 | 4. Redéploiement après changement de tarifs | Vercel → Settings → Git → **Deploy Hooks** → branche `main` | `VERCEL_DEPLOY_HOOK_URL` | — |
-| 5. Stripe (compte du client) | dashboard.stripe.com → Développeurs → Clés API ; Webhooks → endpoint `https://cdgtransfertvtc.fr/api/stripe/webhook`, événement `checkout.session.completed` | `STRIPE_SECRET_KEY` (clé secrète ou, mieux, **clé restreinte** : Checkout Sessions en écriture), `STRIPE_WEBHOOK_SECRET` (`whsec_…`) | Sans abonnement ; commission par paiement (voir stripe.com/fr/pricing) |
+| 5. Stripe (compte du client) | dashboard.stripe.com → Développeurs → Clés API ; Webhooks → endpoint `https://cdgtransfertvtc.fr/api/stripe/webhook`, événements `checkout.session.completed` et `checkout.session.async_payment_succeeded` | `STRIPE_SECRET_KEY` (**clé restreinte** `rk_…` avec un seul droit : « Checkout Sessions » = Écriture, tout le reste sur « Aucun »), `STRIPE_WEBHOOK_SECRET` (`whsec_…`) | Sans abonnement ; commission par paiement (voir stripe.com/fr/pricing) |
 | 6. E-mails | resend.com → Domains → Add `cdgtransfertvtc.fr` (région UE) → ajouter les DNS ci-dessous | `RESEND_API_KEY`, `MAIL_FROM` = `CDG TRANSFERT VTC <reservations@cdgtransfertvtc.fr>` | Offre gratuite : 3 000 e-mails / mois, 100 / jour |
+
+**Ordre conseillé** : étapes 1 à 3 suffisent pour ouvrir l'admin. Sans clés Stripe : aucun bouton de paiement en ligne, l'acompte reçu (virement…) se saisit dans la fiche (« Acompte payé »). Sans Resend : aucun e-mail automatique depuis l'admin, EmailJS continue comme avant.
+
+**Essai avec une clé de test** (`rk_test_…` ou `sk_test_…` + le secret `whsec_…` du webhook créé en mode test) : bandeau « MODE TEST » dans l'admin, paiements marqués « TEST » (carte `4242 4242 4242 4242`). Les aperçus Vercel sont protégés par la connexion Vercel : Stripe ne peut pas y appeler le webhook (sauf « Protection Bypass for Automation » dans Vercel). Avant le passage en réel, remplacer **les deux** valeurs et supprimer les réservations d'essai.
+
+**Aperçus et base** : si `DATABASE_URL` est aussi cochée pour « Preview », les aperçus écrivent dans la même base que le site, sauf si l'intégration Neon crée une branche par aperçu.
 
 Toutes les variables se saisissent dans **Vercel → Settings → Environment Variables** (Production), jamais dans le code. Après ajout : redéployer.
 
@@ -61,11 +67,11 @@ Ces enregistrements concernent le sous-domaine `send` et la clé DKIM : ils ne t
 ## Fonctionnement
 
 - **Réservations** : le formulaire envoie toujours l'e-mail EmailJS et, en parallèle, `POST /api/bookings` (origine du site, champ piège, délai de 3 s, 5 demandes par IP en 10 min, validation `checkBooking` identique au formulaire). Prix enregistré depuis les tarifs en base (trajets du tableau) ; « sur devis » sinon (prix saisi dans la fiche).
-- **Statuts** : Nouvelle → Confirmée (acompte demandé) → Acompte payé → Terminée, ou Annulée (avant la fin). Le lien d'acompte fait passer une demande « Nouvelle » à « Confirmée » ; le webhook Stripe la fait passer à « Acompte payé » ; un virement se saisit dans la fiche (« Payé hors Stripe »).
-- **Paiement** : session Stripe Checkout avec `price_data` (aucun produit à maintenir), montant = prix en base × acompte % (ou solde), lien valable 23 h, copiable et envoyé par e-mail. Retour client : `/paiement-recu` (page statique bilingue, noindex).
+- **Statuts** : Nouvelle → Confirmée (acompte demandé) → Acompte payé → Terminée, ou Annulée (avant la fin). Le lien d'acompte fait passer une demande « Nouvelle » à « Confirmée » ; le webhook Stripe la fait passer à « Acompte payé » ; un virement se saisit dans la fiche (montant + « Acompte payé »), puis « Total reçu hors Stripe » pour le solde. Les montants manuels (`manual_cents`) et Stripe s'additionnent sans s'écraser.
+- **Paiement** : session Stripe Checkout avec `price_data` (aucun produit à maintenir), montant = prix en base × acompte % (ou solde), lien valable 23 h, copiable et envoyé par e-mail. Un seul lien payable à la fois : l'ancien est fermé chez Stripe avant d'en créer un autre, et aussi en cas d'annulation, de suppression ou d'acompte saisi à la main. Retour client : `/paiement-recu` (page statique bilingue, noindex).
 - **E-mails** (Resend, FR pour une demande en français, EN sinon) : lien de paiement ; « Terminée » → remerciement + lien d'avis Google (une seule fois) ; « Annulée » → confirmation sans demande d'avis, avec remboursement de l'acompte mentionné si l'annulation intervient plus de 24 h avant la course et qu'un acompte a été payé.
 - **Tarifs** : page « Tarifs » (forfaits par zone et catégorie, mise à disposition, acompte %, attente incluse), historique ; à l'enregistrement, le Deploy Hook relance le build, et `scripts/sync-rates.mjs` applique les tarifs de la base au site statique (tableau, estimation, JSON-LD, llms.txt). **Garde-fou** : de nombreux textes citent les prix, l'acompte (30 %) et l'attente (1 h / 20 min) en toutes lettres ; si un montant cité disparaît des tarifs, le build est refusé et le site reste sur la version précédente (message dans les journaux Vercel). Les liens Stripe, eux, utilisent toujours les tarifs en base.
-- **RGPD** : purge quotidienne (demandes restées « Nouvelle » après 1 an, courses 3 ans après leur date), export JSON et suppression depuis la fiche, politique de confidentialité mise à jour (Neon, Stripe, Resend, cookie de session de l'administrateur).
+- **RGPD** : purge quotidienne (demandes restées « Nouvelle » ou annulées sans paiement après 1 an, jamais avant la date de la course ; courses 3 ans après leur date), export JSON et suppression depuis la fiche, politique de confidentialité mise à jour (Neon, Stripe, Resend, cookie de session de l'administrateur).
 
 ## Sécurité
 
@@ -73,9 +79,10 @@ Ces enregistrements concernent le sous-domaine `send` et la clé DKIM : ils ne t
 - Session : jeton aléatoire de 256 bits, empreinte SHA-256 seule en base, cookie `__Host-cdgtv_admin` HttpOnly, Secure, SameSite=Strict, 8 h.
 - CSRF : origine du site + en-tête `X-CSRF-Token` (jeton propre à la session) exigés pour toute écriture.
 - Entrées validées strictement (identifiants UUID, statuts, montants entiers, dates) ; requêtes SQL paramétrées.
-- Webhook : signature Stripe vérifiée (tolérance 5 min), paiement compté une seule fois.
+- Webhook : signature Stripe vérifiée (tolérance 5 min), paiement compté une seule fois : session marquée payée et course créditée dans une même requête SQL.
+- Base en panne : `/api` répond 503 sans détail technique, la demande du client part quand même par EmailJS, Stripe renvoie ses événements plus tard.
 - Aucun secret côté client : l'interface n'appelle que `/api`.
-- En-têtes : CSP dédiée pour `/admin` (`script-src 'self'; style-src 'self'`), CSP fermée pour `/api`, HSTS, `X-Frame-Options: DENY`, `noindex`, `no-store`.
+- En-têtes : CSP dédiée pour `/admin` (`script-src 'self'; style-src 'self'`, Trusted Types, `no-referrer`), CSP fermée pour `/api`, HSTS, `X-Frame-Options: DENY`, `noindex`, `no-store`.
 - Tests : `tests/admin.test.js` (auth, CSRF, limitation, statuts, e-mails, montants, webhook, tarifs, purge, indexation).
 
 ## Développement local
