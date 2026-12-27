@@ -337,6 +337,7 @@ function BookingDetail({ id, features, onClose, onChange }) {
       )}
 
       <h3 className="text-gold mb-2">Paiement</h3>
+      {features.stripeTest && !closed && <p className="mb-2 inline-block rounded bg-amber-400 text-canvas text-xs font-semibold px-2 py-1">MODE TEST — paiements fictifs</p>}
       {features.stripe && !closed && <div className="flex flex-wrap items-center gap-2 mb-2">
         {[['deposit', 'Envoyer le lien d’acompte'], ['full', 'Lien paiement total']].map(([k, l]) => (
           <button key={k} type="button" className="btn btn-gold" disabled={busy || b.price_cents == null || (k === 'deposit' && b.paid_cents > 0) || b.paid_cents >= b.price_cents}
