@@ -48,7 +48,7 @@ Administrateur ──► /admin (application React séparée, CSP dédiée, noin
 
 **Aperçus et base** : si `DATABASE_URL` est aussi cochée pour « Preview », les aperçus écrivent dans la même base que le site, sauf si l'intégration Neon crée une branche par aperçu.
 
-Toutes les variables se saisissent dans **Vercel → Settings → Environment Variables** (Production), jamais dans le code. Après ajout : redéployer.
+Toutes les variables se saisissent dans **Vercel → Settings → Environment Variables**, jamais dans le code : cocher « Production » pour le site, et aussi « Preview » pour essayer sur une préversion. Une variable ajoutée ou modifiée n'est prise en compte qu'au déploiement suivant. L'admin a besoin au minimum de `DATABASE_URL` et `ADMIN_EMAIL` (sinon : « pas encore configuré »).
 
 Variable facultative : `PUBLIC_SITE_URL` (par défaut `https://cdgtransfertvtc.fr`).
 
