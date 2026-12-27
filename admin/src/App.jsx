@@ -6,17 +6,11 @@
 import { Fragment, useCallback, useEffect, useMemo, useState } from 'react'
 import { api, setCsrf } from './api.js'
 import { PASSWORD_MIN, PASSWORD_MAX, passwordError } from '../../api/_lib/password-rules.js'
-import { STATUS_LABEL, STATUSES, nextStatuses, VEHICLES } from '../../api/_lib/booking-rules.js'
+import { STATUS_LABEL, STATUSES, nextStatuses, remainingCents, VEHICLES } from '../../api/_lib/booking-rules.js'
+import { VEHICLE_LABEL, STATUS_COLOR, euros, dFr, useMedia, COMPACT, PHONE, SpecialNeeds, StatusBadge, PhoneLink, BookingCards, ManualPayment } from './ui.jsx'
 
-const VEHICLE_LABEL = { business: 'Classe E', luxe: 'Classe S', van: 'Classe V', eco: 'Tesla' }
 const ZONE_LABEL = { city: 'Paris ↔ Paris', cdg: 'Paris ↔ CDG', orly: 'Paris ↔ Orly', beauvais: 'Paris ↔ Beauvais', quote: 'Sur devis' }
 const ROW_LABEL = { airport: 'CDG / Orly ↔ Paris', city: 'Paris Centre-ville', beauvais: 'Beauvais ↔ Paris', hourly: 'Mise à disposition (€/h)' }
-const STATUS_COLOR = {
-  new: 'border-sky-500 text-sky-300', confirmed: 'border-amber-500 text-amber-300', deposit_paid: 'border-emerald-500 text-emerald-300',
-  completed: 'border-silver text-silver', cancelled: 'border-red-700 text-red-300 line-through',
-}
-const euros = (c) => (c == null ? '—' : `${(c / 100).toLocaleString('fr-FR', { minimumFractionDigits: c % 100 ? 2 : 0 })} €`)
-const dFr = (iso) => iso.split('-').reverse().join('/')
 const pad = (n) => String(n).padStart(2, '0')
 const ymd = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 const addDays = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x }
@@ -85,13 +79,13 @@ export default function App() {
       )}
       <header className="border-b border-divider bg-canvas-2">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center gap-3 px-4 py-3">
-          <span className="text-gold font-semibold mr-4">CDG TRANSFERT VTC · Admin</span>
-          <nav aria-label="Sections" className="flex gap-2">
+          <span className="text-gold font-semibold sm:mr-4">CDG TRANSFERT VTC · Admin</span>
+          <nav aria-label="Sections" className="order-last sm:order-none w-full sm:w-auto flex gap-2">
             {[['list', 'Courses'], ['calendar', 'Calendrier'], ['rates', 'Tarifs']].map(([k, l]) => (
               <button key={k} type="button" className={`btn ${tab === k ? 'btn-gold' : ''}`} aria-current={tab === k ? 'page' : undefined} onClick={() => setTab(k)}>{l}</button>
             ))}
           </nav>
-          <FeatureBadges f={features} />
+          <FeatureBadges f={features} className="hidden sm:flex" />
           <button type="button" className="btn ml-auto" onClick={logout}>Déconnexion</button>
         </div>
       </header>
@@ -99,16 +93,18 @@ export default function App() {
         {tab === 'list' && <BookingList onOpen={setOpenId} refresh={refresh} />}
         {tab === 'calendar' && <Calendar onOpen={setOpenId} refresh={refresh} />}
         {tab === 'rates' && <Rates features={features} />}
+        {/* Téléphone : état des services en bas, pour voir les courses tout de suite */}
+        <FeatureBadges f={features} className="flex sm:hidden mt-8" />
       </main>
       {openId && <BookingDetail id={openId} features={features} onClose={() => setOpenId(null)} onChange={() => setRefresh(r => r + 1)} />}
     </div>
   )
 }
 
-function FeatureBadges({ f }) {
+function FeatureBadges({ f, className }) {
   const items = [['stripe', 'Stripe'], ['mail', 'E-mails clients'], ['adminMail', 'E-mails admin'], ['deploy', 'Redéploiement'], ['cron', 'Purge RGPD']]
   return (
-    <ul className="flex flex-wrap gap-2 text-xs" aria-label="Fonctions">
+    <ul className={`${className} flex-wrap gap-2 text-xs`} aria-label="Fonctions">
       {items.map(([k, l]) => (
         <li key={k} className={`rounded border px-2 py-0.5 ${f[k] ? 'border-emerald-600 text-emerald-300' : 'border-divider text-silver-dim'}`}>
           {l} : {k === 'stripe' && f.stripeTest ? 'test' : f[k] ? 'actif' : 'non configuré'}
@@ -229,26 +225,8 @@ function useBookings(params, refresh) {
   return data
 }
 
-// Besoins particuliers signalés (animal, fauteuil, mineur) : libellés courts
-function SpecialNeeds({ b }) {
-  const items = [
-    b.animal && b.animal !== 'Non' && ['Animal', b.animal],
-    b.wheelchair === 'Oui' && ['Fauteuil', 'Fauteuil roulant pliant'],
-    b.unaccompanied_minor && b.unaccompanied_minor !== 'Non' && ['Mineur seul', b.unaccompanied_minor],
-  ].filter(Boolean)
-  if (!items.length) return null
-  return (
-    <span className="ml-1 inline-flex flex-wrap gap-1 align-middle">
-      {items.map(([label, title]) => <span key={label} title={title} className="rounded bg-gold/15 text-gold-light px-1 text-[10px]">{label}</span>)}
-    </span>
-  )
-}
-
-function StatusBadge({ s }) {
-  return <span className={`inline-block rounded border px-1.5 text-xs ${STATUS_COLOR[s]}`}>{STATUS_LABEL[s]}</span>
-}
-
 function BookingList({ onOpen, refresh }) {
+  const compact = useMedia(COMPACT)
   const [status, setStatus] = useState('')
   const [from, setFrom] = useState(ymd(new Date()))
   const [to, setTo] = useState('')
@@ -256,19 +234,19 @@ function BookingList({ onOpen, refresh }) {
   return (
     <section aria-labelledby="h-list">
       <h1 id="h-list" className="text-xl text-gold mb-3">Courses</h1>
-      <div className="flex flex-wrap gap-3 mb-4 items-end">
-        <div><label className="label" htmlFor="f-status">Statut</label>
-          <select id="f-status" className="input" value={status} onChange={e => setStatus(e.target.value)}>
+      <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-3 mb-4 items-end">
+        <div className="min-w-0"><label className="label" htmlFor="f-status">Statut</label>
+          <select id="f-status" className="input w-full" value={status} onChange={e => setStatus(e.target.value)}>
             <option value="">Tous</option>
             {STATUSES.map(s => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}
           </select></div>
-        <div><label className="label" htmlFor="f-from">Du</label><input id="f-from" type="date" className="input" value={from} onChange={e => setFrom(e.target.value)} /></div>
-        <div><label className="label" htmlFor="f-to">Au</label><input id="f-to" type="date" className="input" value={to} onChange={e => setTo(e.target.value)} /></div>
-        <button type="button" className="btn" onClick={() => { setStatus(''); setFrom(''); setTo('') }}>Tout afficher</button>
+        <div className="min-w-0"><label className="label" htmlFor="f-from">Du</label><input id="f-from" type="date" className="input w-full" value={from} onChange={e => setFrom(e.target.value)} /></div>
+        <div className="min-w-0"><label className="label" htmlFor="f-to">Au</label><input id="f-to" type="date" className="input w-full" value={to} onChange={e => setTo(e.target.value)} /></div>
+        <button type="button" className="btn justify-center" onClick={() => { setStatus(''); setFrom(''); setTo('') }}>Tout afficher</button>
       </div>
       {error && <p role="alert" className="text-red-300">{error}</p>}
-      {loading ? <p className="text-silver">Chargement…</p> : !list.length ? <p className="text-silver">Aucune course.</p> : (
-        <div className="overflow-x-auto">
+      {loading ? <p className="text-silver">Chargement…</p> : !list.length ? <p className="text-silver">Aucune course.</p> : compact ? <BookingCards list={list} onOpen={onOpen} /> : (
+        <div className="relative overflow-x-auto">
           <table className="w-full text-sm">
             <thead><tr className="text-left text-silver border-b border-divider">
               <th className="py-2 pr-3">Date</th><th className="pr-3">Client</th><th className="pr-3">Trajet</th><th className="pr-3">Véhicule</th><th className="pr-3">Prix</th><th className="pr-3">Statut</th><th><span className="sr-only">Ouvrir</span></th>
@@ -277,7 +255,7 @@ function BookingList({ onOpen, refresh }) {
               {list.map(b => (
                 <tr key={b.id} className="border-b border-divider align-top">
                   <td className="py-2 pr-3 whitespace-nowrap">{dFr(b.ride_date)} {b.ride_time}</td>
-                  <td className="pr-3">{b.name}<br /><span className="text-silver">{b.phone}</span></td>
+                  <td className="pr-3">{b.name}<br /><PhoneLink phone={b.phone} /></td>
                   <td className="pr-3">{b.pickup} → {b.dropoff}</td>
                   <td className="pr-3">{VEHICLE_LABEL[b.vehicle]}<SpecialNeeds b={b} /></td>
                   <td className="pr-3 whitespace-nowrap">{euros(b.price_cents)}</td>
@@ -294,7 +272,8 @@ function BookingList({ onOpen, refresh }) {
 }
 
 function Calendar({ onOpen, refresh }) {
-  const [view, setView] = useState('week')
+  const phone = useMedia(PHONE)
+  const [view, setView] = useState(phone ? 'day' : 'week')   // téléphone : un jour à la fois
   const [cursor, setCursor] = useState(() => new Date())
   const range = useMemo(() => {
     if (view === 'day') return [cursor, addDays(cursor, 1)]
@@ -318,20 +297,24 @@ function Calendar({ onOpen, refresh }) {
     ? cursor.toLocaleDateString('fr-FR', { month: 'long', year: 'numeric' })
     : view === 'week' ? `Semaine du ${range[0].toLocaleDateString('fr-FR')}` : cursor.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
 
+  const stacked = phone && view === 'week'   // semaine sur téléphone : jours l'un sous l'autre
+
   const Item = ({ b }) => (
-    <button type="button" onClick={() => onOpen(b.id)} className={`block w-full text-left text-xs rounded border px-1 py-0.5 mb-1 bg-canvas-3 hover:border-gold ${STATUS_COLOR[b.status]}`}>
-      <span className="font-semibold">{b.ride_time}</span> {b.name} · {VEHICLE_LABEL[b.vehicle]}
-      <SpecialNeeds b={b} />
+    <button type="button" onClick={() => onOpen(b.id)} aria-label={`${b.ride_time} ${b.name}, ${VEHICLE_LABEL[b.vehicle]}, ${STATUS_LABEL[b.status]}`}
+      className={`block w-full text-left rounded border mb-1 bg-canvas-3 hover:border-gold break-words ${phone && view !== 'month' ? 'text-sm px-3 py-2.5' : 'text-xs px-1 py-0.5'} ${STATUS_COLOR[b.status]}`}>
+      <span className="font-semibold">{b.ride_time}</span>
+      {/* Mois sur téléphone : l'heure seule, les cases sont trop étroites */}
+      {!(phone && view === 'month') && <> {b.name} · {VEHICLE_LABEL[b.vehicle]}<SpecialNeeds b={b} /></>}
     </button>
   )
   return (
     <section aria-labelledby="h-cal">
       <div className="flex flex-wrap items-center gap-2 mb-4">
-        <h1 id="h-cal" className="text-xl text-gold mr-4 capitalize">{title}</h1>
+        <h1 id="h-cal" className="w-full sm:w-auto text-xl text-gold sm:mr-4 first-letter:uppercase">{title}</h1>
         <button type="button" className="btn" onClick={() => step(-1)} aria-label="Précédent">‹</button>
         <button type="button" className="btn" onClick={() => setCursor(new Date())}>Aujourd’hui</button>
         <button type="button" className="btn" onClick={() => step(1)} aria-label="Suivant">›</button>
-        <div className="ml-auto flex gap-2" role="group" aria-label="Vue">
+        <div className="sm:ml-auto flex gap-2" role="group" aria-label="Vue">
           {[['day', 'Jour'], ['week', 'Semaine'], ['month', 'Mois']].map(([k, l]) => (
             <button key={k} type="button" className={`btn ${view === k ? 'btn-gold' : ''}`} aria-pressed={view === k} onClick={() => setView(k)}>{l}</button>
           ))}
@@ -341,14 +324,14 @@ function Calendar({ onOpen, refresh }) {
       {view === 'day' ? (
         <div className="card">{(byDay[ymd(cursor)] ?? []).map(b => <Item key={b.id} b={b} />)}{!byDay[ymd(cursor)] && <p className="text-silver">Aucune course ce jour.</p>}</div>
       ) : (
-        <div className="grid grid-cols-7 gap-1">
-          {DAYS.map(d => <div key={d} className="text-xs text-silver text-center">{d}</div>)}
+        <div className={`grid gap-1 ${stacked ? '' : 'grid-cols-7'}`}>
+          {!stacked && DAYS.map(d => <div key={d} className="text-xs text-silver text-center">{d}</div>)}
           {days.map(d => {
             const key = ymd(d)
             const other = view === 'month' && d.getMonth() !== cursor.getMonth()
             return (
-              <div key={key} className={`min-h-24 rounded border border-divider p-1 ${other ? 'opacity-40' : ''} ${key === ymd(new Date()) ? 'border-gold' : ''}`}>
-                <div className="text-xs text-silver mb-1">{d.getDate()}</div>
+              <div key={key} className={`min-w-0 ${stacked ? '' : 'min-h-24'} rounded border border-divider p-1 ${other ? 'opacity-40' : ''} ${key === ymd(new Date()) ? 'border-gold' : ''}`}>
+                <div className="text-xs text-silver mb-1">{stacked ? d.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' }) : d.getDate()}</div>
                 {(byDay[key] ?? []).map(b => <Item key={b.id} b={b} />)}
               </div>
             )
@@ -392,13 +375,14 @@ function BookingDetail({ id, features, onClose, onChange }) {
 
   if (!data) return <Modal onClose={onClose}>{error ? <p role="alert" className="text-red-300">{error}</p> : <p className="text-silver">Chargement…</p>}</Modal>
   const b = data.booking
+  const rest = remainingCents(b)
   const rows = [
-    ['Date', `${dFr(b.ride_date)} à ${b.ride_time} (heure de Paris)`], ['Client', b.name], ['Téléphone', b.phone], ['E-mail', b.email ?? '—'],
+    ['Date', `${dFr(b.ride_date)} à ${b.ride_time} (heure de Paris)`], ['Client', b.name], ['Téléphone', <PhoneLink phone={b.phone} />], ['E-mail', b.email ?? '—'],
     ['Départ', b.pickup], ['Arrivée', b.dropoff], ['Vol / train', b.flight ?? '—'], ['Véhicule', VEHICLE_LABEL[b.vehicle]],
     ['Passagers / bagages', `${b.passengers} / ${b.luggage}`], ['Sièges enfants', b.child_seats],
     ['Animal', b.animal ?? 'Non'], ['Fauteuil roulant pliant', b.wheelchair ?? 'Non'], ['Mineur sans ses parents', b.unaccompanied_minor ?? 'Non'],
     ['Zone', ZONE_LABEL[b.zone]],
-    ['Langue', b.lang.toUpperCase()], ['Prix', euros(b.price_cents)], ['Payé', euros(b.paid_cents)], ['Reçue le', new Date(b.created_at).toLocaleString('fr-FR')],
+    ['Langue', b.lang.toUpperCase()], ['Prix', euros(b.price_cents)], ['Payé', euros(b.paid_cents)], ...(rest > 0 && b.status !== 'cancelled' ? [['Reste à recevoir', euros(rest)]] : []), ['Reçue le', new Date(b.created_at).toLocaleString('fr-FR')],
   ]
   const canMail = features.mail && !!b.email
   const priceEdited = (price ? toCents(price) : null) !== b.price_cents   // prix saisi, pas encore enregistré
@@ -408,7 +392,7 @@ function BookingDetail({ id, features, onClose, onChange }) {
   return (
     <Modal onClose={onClose} title={`Course de ${b.name}`}>
       <p className="mb-3"><StatusBadge s={b.status} /></p>
-      <dl className="grid grid-cols-[10rem_1fr] gap-x-3 gap-y-1 text-sm mb-4">
+      <dl className="grid grid-cols-[7.5rem_minmax(0,1fr)] sm:grid-cols-[10rem_minmax(0,1fr)] gap-x-3 gap-y-1 text-sm mb-4 [overflow-wrap:anywhere]">
         {rows.map(([k, v]) => <Fragment key={k}><dt className="text-silver">{k}</dt><dd>{v}</dd></Fragment>)}
       </dl>
 
@@ -421,11 +405,11 @@ function BookingDetail({ id, features, onClose, onChange }) {
             → {STATUS_LABEL[s]}
           </button>
         ))}
-        {!nextStatuses(b.status).length && <p className="text-sm text-silver">Aucune action : course {STATUS_LABEL[b.status].toLowerCase()}.</p>}
+        {!nextStatuses(b.status).length && <p className="text-sm text-silver">Aucun changement de statut possible : course {STATUS_LABEL[b.status].toLowerCase()}.</p>}
       </div>
 
       {!closed && (
-        <form className="flex items-end gap-2 mb-4" onSubmit={e => { e.preventDefault(); run(() => api(`/api/admin/booking?id=${id}`, { method: 'PATCH', body: { price_cents: price ? toCents(price) : null } }), () => 'Prix enregistré : il sera utilisé pour le prochain lien de paiement.') }}>
+        <form className="flex flex-wrap items-end gap-2 mb-4" onSubmit={e => { e.preventDefault(); run(() => api(`/api/admin/booking?id=${id}`, { method: 'PATCH', body: { price_cents: price ? toCents(price) : null } }), () => 'Prix enregistré : il sera utilisé pour le prochain lien de paiement.') }}>
           <div><label className="label" htmlFor="price">{b.zone === 'quote' ? 'Prix sur devis (€ TTC)' : 'Prix annoncé au client, modifiable (€ TTC)'}</label><input id="price" className="input w-32" inputMode="decimal" value={price} onChange={e => setPrice(e.target.value)} /></div>
           <button className={`btn ${priceEdited ? 'btn-gold' : ''}`} disabled={busy || !priceEdited}>Enregistrer le prix</button>
         </form>
@@ -446,7 +430,7 @@ function BookingDetail({ id, features, onClose, onChange }) {
       {features.stripe && !closed && b.price_cents == null && <p className="text-sm text-silver mb-2">Définissez d’abord le prix (course sur devis).</p>}
       {activeLink && (
         <div className="flex gap-2 mb-2">
-          <input className="input flex-1" readOnly value={link} aria-label="Lien de paiement" onFocus={e => e.target.select()} />
+          <input className="input flex-1 min-w-0" readOnly value={link} aria-label="Lien de paiement" onFocus={e => e.target.select()} />
           <button type="button" className="btn" onClick={() => navigator.clipboard?.writeText(link).then(() => setMsg('Lien copié.'))}>Copier</button>
         </div>
       )}
@@ -455,11 +439,11 @@ function BookingDetail({ id, features, onClose, onChange }) {
           {data.payments.map(p => <li key={p.session_id}>{p.kind === 'deposit' ? 'Acompte' : 'Paiement'} {euros(p.amount_cents)} — {paymentState(p)} ({new Date(p.created_at).toLocaleString('fr-FR')})</li>)}
         </ul>
       )}
-      {!closed && (
-        <form className="flex items-end gap-2 mb-4" onSubmit={e => { e.preventDefault(); run(() => api(`/api/admin/booking?id=${id}`, { method: 'PATCH', body: { manual_cents: toCents(manual || 0), ...(awaiting ? { status: 'deposit_paid' } : {}) } }), () => (awaiting ? 'Acompte payé enregistré.' : 'Montant reçu enregistré.')) }}>
-          <div><label className="label" htmlFor="manual">{awaiting ? 'Acompte reçu (virement, espèces) — €' : 'Total reçu hors Stripe (virement, espèces) — €'}</label><input id="manual" className="input w-32" inputMode="decimal" value={manual} onChange={e => setManual(e.target.value)} /></div>
-          <button className={`btn ${awaiting ? 'btn-gold' : ''}`} disabled={busy}>{awaiting ? 'Acompte payé' : 'Enregistrer'}</button>
-        </form>
+      {b.status !== 'cancelled' && (
+        <ManualPayment awaiting={awaiting} value={manual} onChange={setManual} busy={busy} rest={rest}
+          onSubmit={() => run(() => api(`/api/admin/booking?id=${id}`, { method: 'PATCH', body: { manual_cents: toCents(manual || 0), ...(awaiting ? { status: 'deposit_paid' } : {}) } }), () => (awaiting ? 'Acompte payé enregistré.' : 'Montant reçu enregistré.'))}
+          onBalance={() => confirm(`Enregistrer ${euros(rest)} reçus ? La course sera entièrement payée.`) &&
+            run(() => api(`/api/admin/booking?id=${id}`, { method: 'PATCH', body: { manual_cents: b.manual_cents + rest } }), () => 'Solde enregistré : course entièrement payée.')} />
       )}
 
       <form className="mb-4" onSubmit={e => { e.preventDefault(); run(() => api(`/api/admin/booking?id=${id}`, { method: 'PATCH', body: { notes } }), () => 'Note enregistrée.') }}>
@@ -469,7 +453,7 @@ function BookingDetail({ id, features, onClose, onChange }) {
       </form>
 
       <h3 className="text-gold mb-2">Données personnelles</h3>
-      <div className="flex gap-2">
+      <div className="flex flex-wrap gap-2">
         <a className="btn" href={`/api/admin/booking?id=${id}&export=1`} download>Exporter (JSON)</a>
         <button type="button" className="btn btn-danger" disabled={busy}
           onClick={() => confirm('Supprimer définitivement cette réservation et ses paiements ? Cette action est irréversible.') &&
@@ -491,9 +475,9 @@ function paymentState(p) {
 function Modal({ children, onClose, title = 'Course' }) {
   return (
     <div className="fixed inset-0 z-50 bg-black/70 flex justify-end" role="dialog" aria-modal="true" aria-label={title}>
-      <div className="w-full max-w-2xl h-full overflow-y-auto bg-canvas-2 border-l border-divider p-5">
-        <div className="flex items-center mb-3">
-          <h2 className="text-lg text-gold">{title}</h2>
+      <div className="w-full max-w-2xl h-full overflow-y-auto bg-canvas-2 border-l border-divider p-4 sm:p-5">
+        <div className="flex items-start gap-3 mb-3">
+          <h2 className="min-w-0 text-lg text-gold [overflow-wrap:anywhere]">{title}</h2>
           <button type="button" className="btn ml-auto" onClick={onClose} autoFocus>Fermer</button>
         </div>
         {children}
@@ -503,6 +487,7 @@ function Modal({ children, onClose, title = 'Course' }) {
 }
 
 function Rates({ features }) {
+  const phone = useMedia(PHONE)
   const [data, setData] = useState(null)
   const [form, setForm] = useState(null)
   const [msg, setMsg] = useState('')
@@ -515,6 +500,10 @@ function Rates({ features }) {
   if (!form) return error ? <p role="alert" className="text-red-300">{error}</p> : <p className="text-silver">Chargement…</p>
 
   const setRate = (row, v, value) => setForm(f => ({ ...f, rates: { ...f.rates, [row]: { ...f.rates[row], [v]: value } } }))
+  const rateInput = (row, v, width) => (
+    <input id={`${row}-${v}`} className={`input ${width}`} type="number" inputMode="numeric" min="1" max="10000" step="1" required
+      aria-label={`${ROW_LABEL[row]} — ${VEHICLE_LABEL[v]}`} value={form.rates[row][v]} onChange={e => setRate(row, v, e.target.value)} />
+  )
   const setPolicy = (k, value) => setForm(f => ({ ...f, policy: { ...f.policy, [k]: value } }))
   const save = async (e) => {
     e.preventDefault()
@@ -541,7 +530,16 @@ function Rates({ features }) {
         si un montant cité change, le déploiement est refusé tant que ces textes n’ont pas été mis à jour, et le site reste sur les anciens tarifs.
       </p>
       <form onSubmit={save}>
-        <div className="overflow-x-auto mb-4">
+        {phone ? Object.keys(ROW_LABEL).map(row => (
+          <fieldset key={row} className="card mb-3 p-3">
+            <legend className="px-1 text-sm text-gold">{ROW_LABEL[row]}</legend>
+            <div className="grid grid-cols-2 gap-3">
+              {VEHICLES.map(v => (
+                <div key={v} className="min-w-0"><label className="label" htmlFor={`${row}-${v}`}>{VEHICLE_LABEL[v]}</label>{rateInput(row, v, 'w-full')}</div>
+              ))}
+            </div>
+          </fieldset>
+        )) : <div className="relative overflow-x-auto mb-4">
           <table className="text-sm">
             <thead><tr className="text-silver text-left"><th className="pr-3 py-1">Zone</th>{VEHICLES.map(v => <th key={v} className="pr-3">{VEHICLE_LABEL[v]}</th>)}</tr></thead>
             <tbody>
@@ -549,14 +547,13 @@ function Rates({ features }) {
                 <tr key={row}>
                   <th scope="row" className="pr-3 py-1 text-left font-normal">{ROW_LABEL[row]}</th>
                   {VEHICLES.map(v => (
-                    <td key={v} className="pr-3"><input className="input w-20" type="number" min="1" max="10000" step="1" required
-                      aria-label={`${ROW_LABEL[row]} — ${VEHICLE_LABEL[v]}`} value={form.rates[row][v]} onChange={e => setRate(row, v, e.target.value)} /></td>
+                    <td key={v} className="pr-3">{rateInput(row, v, 'w-20')}</td>
                   ))}
                 </tr>
               ))}
             </tbody>
           </table>
-        </div>
+        </div>}
         <div className="flex flex-wrap gap-4 mb-4">
           {[['depositPct', 'Acompte (%)', 100], ['airportWaitMin', 'Attente incluse aéroport (min)', 600], ['otherWaitMin', 'Attente incluse ailleurs (min)', 600]].map(([k, l, max]) => (
             <div key={k}><label className="label" htmlFor={k}>{l}</label><input id={k} className="input w-28" type="number" min="0" max={max} step="1" required value={form.policy[k]} onChange={e => setPolicy(k, e.target.value)} /></div>

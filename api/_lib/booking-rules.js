@@ -44,6 +44,9 @@ export function announcedPriceCents(seen, currentRates, pastRates, zone, vehicle
   return current !== null && cents !== null && pastRates.some(r => tablePriceCents(r, zone, vehicleId) === cents) ? cents : current
 }
 
+// Solde encore à recevoir (0 si le prix n'est pas défini ou déjà atteint)
+export const remainingCents = (b) => Math.max(0, (b.price_cents ?? 0) - (b.paid_cents ?? 0))
+
 // Montant d'un lien de paiement (centimes), calculé côté serveur uniquement
 export function paymentAmountCents(priceCents, paidCents, kind, depositPct) {
   if (!Number.isInteger(priceCents) || priceCents <= 0) return { error: 'Prix de la course non défini' }

@@ -12,7 +12,7 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { createMemoryStore } from '../api/_lib/memory-store.js'
 import { hashPassword, verifyPassword, COOKIE } from '../api/_lib/auth.js'
 import { features } from '../api/_lib/features.js'
-import { paymentAmountCents, canTransition, mailsForTransition, parisToUtc, shouldPurge, tablePriceCents, validateRates } from '../api/_lib/booking-rules.js'
+import { paymentAmountCents, remainingCents, canTransition, mailsForTransition, parisToUtc, shouldPurge, tablePriceCents, validateRates } from '../api/_lib/booking-rules.js'
 import { verifyWebhook, signPayload, checkoutParams } from '../api/_lib/stripe.js'
 import { buildMail } from '../api/_lib/mail.js'
 import * as bookingsApi from '../api/bookings.js'
@@ -744,4 +744,21 @@ test('ADMIN_PASSWORD_HASH ne donne plus accès et n’est plus lu ; moins de 12 
   const files = readdirSync(new URL('../api', import.meta.url), { recursive: true }).filter(f => f.endsWith('.js'))
   for (const f of files) assert.doesNotMatch(readFileSync(new URL(`../api/${f}`, import.meta.url), 'utf8'), /ADMIN_PASSWORD_HASH/, f)
   assert.ok(files.filter(f => !f.startsWith('_lib')).length < 12)
+})
+
+// ── Course terminée : solde ──────────────────────────────────────────
+test('course terminée : le solde reçu reste enregistrable, sans changer le prix ni le statut', async () => {
+  const id = await createBooking()
+  const auth = await signIn()
+  const patch = async (body) => { const r = await api(bookingApi.PATCH, `/api/admin/booking?id=${id}`, 'PATCH', body, auth); return { status: r.status, ...(await r.json()) } }
+  await patch({ price_cents: 12000 })
+  await patch({ status: 'deposit_paid', manual_cents: 3600 })
+  assert.equal((await patch({ status: 'completed' })).status, 200)
+  assert.equal(remainingCents(store.db.bookings.get(id)), 8400)
+  const { status, booking } = await patch({ manual_cents: 12000 })
+  assert.equal(status, 200)
+  assert.deepEqual([booking.status, booking.price_cents, booking.paid_cents], ['completed', 12000, 12000])
+  assert.equal(remainingCents(booking), 0)
+  assert.equal((await patch({ price_cents: 15000 })).status, 409, 'prix figé')
+  assert.equal(remainingCents({ price_cents: null, paid_cents: 0 }), 0, 'sur devis')
 })
